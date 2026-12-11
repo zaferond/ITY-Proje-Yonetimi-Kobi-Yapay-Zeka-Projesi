@@ -6,7 +6,7 @@ Kullanım (proje kökünden):
     .venv/bin/python teslim/sunum/uret.py --pdfsiz   # yalnız .pptx
 
 Sayılar yonetim/tablolar/ (CSV + ozet.json) dosyalarından okunur; elle sayı yazılmaz.
-Slayt sırası ve başlıklar dersteki örnek sunumu izler (19 slayt, yaklaşık 20 dakika).
+Slayt sırası ve başlıklar dersteki örnek sunumu izler (20 slayt, yaklaşık 20 dakika).
 Gerçekleşen değerler tablolarda "[doldurulacak]" ise sunumda da öyle kalır.
 """
 import csv
@@ -154,10 +154,16 @@ OZEL_AD = ("Gemini", "Claude", "Google", "Esnaf", "Rapor", "Kaynak", "Chrome", "
 
 
 def iki_nokta_sonrasi(metin):
-    """"Etiket: Değer" kalıbında iki noktadan sonraki cümle içi kelimenin ilk harfi küçültülür (özel ad ve kısaltma hariç)."""
-    if len(metin) > 1 and metin[0].isupper() and metin[1].islower() and not metin.startswith(OZEL_AD):
-        return tr_kucuk(metin[0]) + metin[1:]
-    return metin
+    """"Etiket: Değer" kalıbında iki noktadan sonraki cümle büyük harfle başlar (kullanıcı kararı 11.12.2026)."""
+    return cumle_basi(metin)
+
+
+def iki_nokta_buyut(onceki, metin):
+    """Paragrafta iki nokta + boşluktan sonra gelen ilk harfi büyütür (Türkçe i → İ). "14:00" gibi boşluksuz
+    iki nokta etkilenmez. onceki: aynı paragrafta bu parçadan önce yazılmış metin."""
+    if re.search(r":\s*$", onceki):
+        metin = cumle_basi(metin)
+    return re.sub(r"(:\s+)([a-zçğıöşü])", lambda m: m.group(1) + tr_ilk_buyuk(m.group(2)), metin)
 
 
 def tr_kucuk(m):
@@ -370,7 +376,8 @@ def _run_bicim(run, boyut, kalin, renk, italik=False, font=FONT, aralik=None):
 def yazi_cerceve(tf, paragraflar, boyut=13, renk=METIN, kalin=False, hiza=PP_ALIGN.LEFT,
                  dikey=MSO_ANCHOR.TOP, aralik=None, satir=None, font=FONT, italik=False, cumle=True):
     """paragraflar: str | [str | [(metin, {bicim})]]; bicim: b, renk, boyut, i, font, spc.
-    cumle=True: her paragrafın ilk sözcüğü büyük harfle başlar (ayrıntı metinlerinde cümle düzeni)."""
+    cumle=True: her paragrafın ilk sözcüğü büyük harfle başlar (ayrıntı metinlerinde cümle düzeni).
+    İki noktadan sonra gelen cümle her zaman büyük harfle başlar."""
     tf.word_wrap = True
     tf.auto_size = None
     tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
@@ -386,11 +393,14 @@ def yazi_cerceve(tf, paragraflar, boyut=13, renk=METIN, kalin=False, hiza=PP_ALI
             par.line_spacing = satir
         parcalar = [(p, {})] if isinstance(p, str) else p
         ilk = cumle
+        onceki = ""
         for metin, b in parcalar:
             r = par.add_run()
             metin = duz(metin)
             if ilk and any(c.isalnum() for c in metin):
                 metin, ilk = cumle_basi(metin), False
+            metin = iki_nokta_buyut(onceki, metin)
+            onceki += metin
             r.text = metin
             _run_bicim(r, b.get("boyut", boyut), b.get("b", kalin), b.get("renk", renk),
                        b.get("i", italik), b.get("font", font), b.get("spc"))
@@ -469,7 +479,7 @@ def baslik(slide, metin):
     sekil(slide, MSO_SHAPE.RECTANGLE, 0, 0, 25.2, 540, dolgu=TEAL)
     yazi(slide, 0, 16, 25.2, 18, [[(str(SAYFA[0]), {"b": True, "renk": BEYAZ, "boyut": 12})]], hiza=PP_ALIGN.CENTER)
     metin = baslik_duzeni(metin)
-    boyut = 24 if len(metin) <= 56 else 22 if len(metin) <= 64 else 20
+    boyut = 24 if len(metin) <= 56 else 22 if len(metin) <= 64 else 20 if len(metin) <= 74 else 18
     yazi(slide, L, 22, W, 44, [[(metin, {"b": True, "renk": TEAL, "boyut": boyut})]], dikey=MSO_ANCHOR.MIDDLE)
     sekil(slide, MSO_SHAPE.RECTANGLE, L, 71, 44, 3, dolgu=KIREMIT)
 
@@ -541,17 +551,18 @@ def s01_kapak(prs, sl):
     yazi(sl, 56, 448, pw - 96, 40, [[("ITY530 Proje Yönetimi · Dönem Projesi · Grup 9", {"renk": TEAL_SOLUK})],
                                     [("Aralık 2026", {"renk": TEAL_SOLUK})]], boyut=12, aralik=2)
     x = 492
-    yazi(sl, x, 56, 380, 50, [[("İTÜ", {"b": True, "renk": TEAL, "boyut": 40})]])
-    sekil(sl, MSO_SHAPE.RECTANGLE, x, 108, 30, 3, dolgu=KIREMIT)
-    satirlar = [("Anabilim Dalı", ["İşletme Enstitüsü"]),
+    yazi(sl, x, 40, 380, 50, [[("İTÜ", {"b": True, "renk": TEAL, "boyut": 40})]])
+    sekil(sl, MSO_SHAPE.RECTANGLE, x, 92, 30, 3, dolgu=KIREMIT)
+    satirlar = [("Konu", ["Yapay Zeka Destekli Müşteri Talep Asistanı"]),
+                ("Anabilim Dalı", ["İşletme Enstitüsü"]),
                 ("Program", ["İşletme ve Teknoloji Yönetimi"]),
                 ("Danışman", ["Doç. Dr. Ayberk Soyer"]),
                 ("Hazırlayanlar", EKIP)]
-    y = 132
+    y = 110
     for e, degerler in satirlar:
         etiket(sl, x, y, 300, e)
-        yazi(sl, x, y + 18, 360, 22 * len(degerler), [[(d, {})] for d in degerler], boyut=16, renk=METIN, aralik=2)
-        y += 18 + 22 * len(degerler) + 18
+        yazi(sl, x, y + 18, 380, 22 * len(degerler), [[(d, {})] for d in degerler], boyut=16, renk=METIN, aralik=2)
+        y += 18 + 22 * len(degerler) + 14
     balon_motifi(sl, 760, 400, olcek=0.9)
     notlar(sl, ESRA, "Hocam, değerli arkadaşlar, hoş geldiniz. Grup 9 olarak KOBİ'ler için yapay zeka "
            "destekli müşteri talep asistanı, kısa adıyla Esnaf Asistanı projemizi sunacağız. "
@@ -572,7 +583,7 @@ def bolum_maddeleri(slide, x, y, w, maddeler, ikonlar, renk, boyut=12, satir_h=1
 
 
 def s02_yapilabilirlik(prs, sl):
-    baslik(sl, "Proje Yapılabilirliği: Neden Bu Proje Stratejik Bir Zorunluluk?")
+    baslik(sl, "Proje Yapılabilirliği: Neden Bu Yatırım Stratejik Bir Zorunluluk?")
     sw = 548  # sol metin sütunu
     x, y = L, UST - 2
 
@@ -657,76 +668,58 @@ def s03_amac(prs, sl):
     yazi(sl, L, UST + 6, sw, 24, [[("Karşılanacak Temel İhtiyaç", {"b": True, "renk": TEAL, "boyut": 17})]])
     nokta_listesi(sl, L, UST + 52, sw - 10, ALT - UST - 60, [
         "Farklı kanallardan gelen müşteri taleplerini tek bir panelde toplamak ve türüne göre ayırmak.",
-        "Siparişi eksiksiz almak: ürün, adet, tarih gibi bilgileri çıkarıp eksik olanı hemen göstermek.",
-        "Yanıtlanan işi ilgili birime aktarıp tamamlanana kadar izlemek; hiçbir işin unutulmamasını sağlamak."],
-        boyut=15, aralik=22, imge_renk=TEAL)
+        "Siparişi eksiksiz almak, yanıtlanan işi ilgili birime aktarıp tamamlanana kadar izlemek."],
+        boyut=16, aralik=26, imge_renk=TEAL)
     hat(sl, L + sw + 20, UST + 10, L + sw + 20, ALT - 10, renk=KUM_KENAR, kalinlik=1.5)
     x = L + sw + 44
     rw = R - x
     yazi(sl, x, UST + 6, rw, 24, [[("Projenin Ana Beklentileri", {"b": True, "renk": TEAL, "boyut": 17})]])
     hiz = K.get("KPI-5", "")
     beklentiler = [
-        ("✦", "Verimlilik", f"talepler elle işlemeye göre {hiz} işlenir; esnafın zamanı mesajlara değil işine kalır."),
-        ("✓", "Doğruluk", f"talepler doğru türe ayrılır ({K.get('KPI-1', '')}), sipariş bilgileri doğru çıkarılır "
-                          f"({K.get('KPI-2', '')})."),
-        ("⇄", "Uyarlanabilirlik", f"yeni bir işletme kod yazmadan, "
+        ("✦", "Verimlilik", f"Talepler elle işlemeye göre {hiz} işlenir; esnafın zamanı mesajlara değil işine kalır."),
+        ("✓", "Doğruluk", f"Talepler doğru türe ayrılır ({K.get('KPI-1', '')}), sipariş bilgileri eksiksiz çıkarılır; "
+                          "her cevabı esnaf onaylar."),
+        ("⇄", "Uyarlanabilirlik", f"Yeni bir işletme kod yazmadan, "
                                   f"{''.join(c for c in K.get('KPI-3', '') if c.isdigit())} dakikanın altında tanımlanır."),
-        ("☰", "Güven", "hiçbir iş gözden kaçmaz; müşteriye giden her cevabı esnaf onaylar, yalnız anonim veri kullanılır."),
     ]
-    y = UST + 50
+    y = UST + 56
     rh = (ALT - y) / len(beklentiler)
     for s, b, t in beklentiler:
-        ikon(sl, x, y + 2, s, TEAL, d=40, boyut=19)
-        yazi(sl, x + 56, y, rw - 56, rh - 8, [[(b + ": ", {"b": True, "renk": METIN}), (t, {})]], boyut=15, cumle=False)
+        ikon(sl, x, y + 2, s, TEAL, d=46, boyut=21)
+        yazi(sl, x + 62, y, rw - 62, rh - 8, [[(b + ": ", {"b": True, "renk": METIN}), (t, {})]], boyut=16, cumle=False)
         y += rh
-    notlar(sl, ESRA, "Projenin karşılayacağı temel ihtiyaç üç başlıkta: talepleri tek yerde toplamak, siparişi "
-           "eksiksiz almak ve yanıtlanan işi bitene kadar izlemek. Beklentilerimiz verimlilik, doğruluk, "
-           "uyarlanabilirlik ve güven. Bunları ölçülebilir hedeflere bağladık; hedeflerin tamamını başarı kriterleri "
-           "slaytında, sonuçlarını da sunumun sonunda göstereceğiz.")
+    notlar(sl, ESRA, "Projenin karşılayacağı temel ihtiyaç: talepleri tek yerde toplamak, siparişi eksiksiz almak ve "
+           "yanıtlanan işi bitene kadar izlemek. Beklentilerimiz verimlilik, doğruluk ve uyarlanabilirlik; "
+           "bunları ölçülebilir hedeflere bağladık ve başarı kriterleri slaytında göstereceğiz.")
 
 
 def s04_kapsam(prs, sl):
     baslik(sl, "Proje Kapsamı: Projenin Sınırları ve Temel Çıktıları")
-    # üst: başlangıç → bitiş bandı
-    y = UST + 4
-    kart(sl, L, y, W, 64, dolgu=KUM, kenar=None)
-    ikon(sl, L + 16, y + 16, "▶", YESIL, d=32, boyut=14)
-    yazi(sl, L + 58, y + 10, 330, 46, [[("Başlangıç · ", {"b": True, "renk": TEAL}), (OZET["baslangic"], {"b": True, "renk": TEAL})],
-                                      [("Başlatma belgesi, kapsam, sektör seçimi", {"renk": GRI})]], boyut=13, aralik=2)
-    hat(sl, L + 380, y + 32, L + 500, y + 32, renk=KIREMIT, kalinlik=2, ok=True)
-    ikon(sl, L + 512, y + 16, "■", KIREMIT, d=32, boyut=13)
-    yazi(sl, L + 554, y + 10, 310, 46, [[("Bitiş · ", {"b": True, "renk": KIREMIT}), (OZET["bitis"], {"b": True, "renk": KIREMIT})],
-                                       [("Prototip, canlı demo, rapor ve sunum teslimi", {"renk": GRI})]], boyut=13, aralik=2)
-    # orta: kapsam içi kartları
-    y2 = y + 84
-    etiket(sl, L, y2, W, "Kapsama dahil olanlar", renk=TEAL)
-    icler = [("▣", "5 ekran", "Müşteri, talepler, detay, profil, görevler"),
-             ("✦", "Yapay zeka", "Sınıflandırma, bilgi çıkarma, cevap önerisi"),
-             ("⇥", "Görev takibi", "Birime aktarım, iş panosu, bildirim"),
-             ("☰", "2 hazır profil", "Pastane ve butik, örnek konuşmalarla"),
-             ("+", "Canlı uyarlama", "Demoda sıfırdan 3. profil (kuaför)"),
-             ("✓", "Ölçüm", "Örnek mesajlarla doğruluk ve süre ölçümü")]
-    cw, gap = (W - 50) / 6, 10
-    y3 = ALT - 84
-    for i, (s, b, t) in enumerate(icler):
-        x = L + i * (cw + gap)
-        kart(sl, x, y2 + 22, cw, y3 - 14 - (y2 + 22))
-        ikon(sl, x + 14, y2 + 38, s, TEAL, d=34, boyut=16)
-        yazi(sl, x + 14, y2 + 84, cw - 28, 22, [[(baslik_duzeni(b), {"b": True, "renk": METIN})]], boyut=15)
-        yazi(sl, x + 14, y2 + 110, cw - 28, 80, t, boyut=13, renk=GRI)
-    # alt: kapsam dışı (tek kart, üç sütun)
-    kart(sl, L, y3, W, ALT - y3)
-    sekil(sl, MSO_SHAPE.RECTANGLE, L, y3 + 14, 4, ALT - y3 - 28, dolgu=KIREMIT)
-    kart_baslik(sl, L + 20, y3 + 12, W - 40, "Kapsam dışı (2. faz)", KIREMIT, 15)
-    disari = ["Gerçek WhatsApp / Instagram / e-posta bağlantısı", "Sunucu, kullanıcı girişi, çoklu kullanıcı",
-              "Ödeme, stok ve gerçek işletmede pilot"]
-    dw = (W - 40) / 3
-    for i, m in enumerate(disari):
-        nokta_listesi(sl, L + 20 + i * dw, y3 + 40, dw - 12, ALT - y3 - 44, [m], boyut=13, imge_renk=KIREMIT)
-    notlar(sl, ESRA, f"Kapsamı dar tuttuk: beş ekran, yapay zeka ile talep ayrıştırma, birime aktarım ve görev takibi, "
-           f"iki hazır işletme profili ve sıfırdan kurulan üçüncü bir profil. Gerçek WhatsApp ve Instagram bağlantısı "
-           f"onay süreçleri yüzünden takvimi belirsizleştirirdi; bu yüzden 2. faza bıraktık. Proje {OZET['baslangic']} "
-           f"tarihinde başladı, tampon dahil {OZET['bitis']} tarihinde bitecek.")
+    cx, cy, d = 480, 302, 418
+    sekil(sl, MSO_SHAPE.OVAL, cx - d / 2, cy - d / 2, d, d, dolgu=BEYAZ, kenar=TEAL, kalinlik=5)
+    yazi(sl, cx - 160, cy - 172, 320, 60, [[("Esnaf Asistanı", {"b": True, "renk": TEAL, "boyut": 26})],
+                                           [("Prototip Projesi", {"b": True, "renk": TEAL, "boyut": 20})]],
+         hiza=PP_ALIGN.CENTER, satir=0.95)
+    yazi(sl, cx - 160, cy - 100, 320, 20, [[("Proje Kapsamına Dahil Olanlar", {"b": True, "renk": METIN})]],
+         boyut=14, hiza=PP_ALIGN.CENTER)
+    icler = [("5 Ekran", "Müşteri, talepler, talep detayı, işletme profili ve görev panosu."),
+             ("Yapay Zeka", "Talebi sınıflandırma, sipariş bilgisi çıkarma ve cevap önerisi."),
+             ("Görev Takibi", "Talebi ilgili birime aktarma ve tamamlanana kadar izleme."),
+             ("İşletme Profilleri", "Pastane ve butik için hazır profil; demoda sıfırdan kuaför profili."),
+             ("Ölçüm", "Örnek mesajlarla doğruluk ve işleme süresi ölçümü.")]
+    nokta_listesi(sl, cx - 162, cy - 72, 324, 240, [[(b + ": ", {"b": True}), (t, {})] for b, t in icler],
+                  boyut=12, aralik=5, imge_renk=TEAL)
+    # sol: başlangıç, sağ: bitiş
+    yw = 190
+    for x, sem, renk, bas, metin in [
+            (L, "▶", YESIL, f"Başlangıç: {OZET['baslangic']}", "Proje fikrinin netleşmesi, başlatma belgesi, kapsam ve sektör seçimi."),
+            (R - yw, "■", KIREMIT, f"Bitiş: {OZET['bitis']}", "Çalışan prototip, canlı demo, rapor ve sunumun teslim edilmesiyle projenin tamamlanması.")]:
+        ikon(sl, x + yw / 2 - 18, cy - 96, sem, renk, d=36, boyut=15)
+        yazi(sl, x, cy - 50, yw, 110, [[(bas, {"b": True, "renk": renk})], [(metin, {})]], boyut=13, aralik=4,
+             hiza=PP_ALIGN.CENTER)
+    notlar(sl, ESRA, f"Kapsamı dar ve net tuttuk: beş ekran, yapay zeka ile talep ayrıştırma, birime aktarım ve görev takibi, "
+           f"iki hazır işletme profili ve demoda sıfırdan kurulan üçüncü profil. Gerçek WhatsApp ve Instagram bağlantısı "
+           f"kapsam dışında. Proje {OZET['baslangic']} tarihinde başladı, tampon dahil {OZET['bitis']} tarihinde bitecek.")
 
 
 def wbs_yapisi():
@@ -751,44 +744,35 @@ def satir_say(metin, karakter):
 def s06_wbs(prs, sl):
     fazlar = wbs_yapisi()
     gercek = [f for f in fazlar if tr_kucuk(f["ad"]) != "tampon"]
-    tampon = [f for f in fazlar if tr_kucuk(f["ad"]) == "tampon"]
     ana_say = sum(len(f["ana"]) for f in gercek)
     alt_say = sum(len(a["alt"]) for f in gercek for a in f["ana"])
-    baslik(sl, f"Proje Faaliyetleri: Projenin {len(gercek)} Ana Aşaması ve {alt_say} Alt Faaliyeti")
-    yazi(sl, L, UST - 2, W, 20, [[("İş kırılım yapısı: ", {"b": True, "renk": TEAL}),
-                                  (f"proje, yönetimi kolaylaştırmak için {len(gercek)} aşamaya, {ana_say} ana faaliyete ve "
-                                   f"yaklaşık birer iş günlük {alt_say} alt faaliyete ayrıldı.", {})]], boyut=13)
+    baslik(sl, f"Proje Faaliyetleri: Projenin {len(gercek)} Ana Aşaması ve {alt_say} Detaylı Görevi")
+    yazi(sl, L, UST - 2, W, 20, [[("İş Kırılım Yapısı: ", {"b": True, "renk": TEAL}),
+                                  (f"Proje, baştan sona yönetimi kolaylaştırmak için {len(gercek)} ana aşamaya ve "
+                                   f"{ana_say} ana faaliyete ayrılmıştır.", {})]], boyut=14)
     n = len(gercek)
-    gap = 10
-    cw = (W - gap * (n - 1)) / n
-    hy = UST + 28
-    alt_y = ALT - 30
+    cw = W / n
+    hy = UST + 34
     for i, f in enumerate(gercek):
-        x = L + i * (cw + gap)
+        x = L + i * cw
+        if i:
+            hat(sl, x - 6, hy, x - 6, ALT, renk=KUM_KENAR, kalinlik=1.25)
         alts = sum(len(a["alt"]) for a in f["ana"])
-        h = kart(sl, x, hy, cw, 46, dolgu=TEAL, kenar=None)
-        kutu_yazi(h, [[(f"{i + 1}  ", {"b": True, "renk": KIREMIT, "boyut": 18}), (baslik_duzeni(f["ad"]), {"b": True, "boyut": 15})],
-                      [(f"{alts} alt faaliyet", {"renk": TEAL_SOLUK})]], boyut=12, renk=BEYAZ, ic=10,
-                  dikey=MSO_ANCHOR.MIDDLE)
-        kart(sl, x, hy + 52, cw, alt_y - hy - 60, dolgu=BEYAZ)
+        yazi(sl, x + 2, hy - 6, 40, 56, [[(str(i + 1), {"b": True, "renk": KUM_KOYU, "boyut": 44})]])
+        yazi(sl, x + 40, hy + 2, cw - 48, 44, [[(baslik_duzeni(f["ad"]), {"b": True, "renk": TEAL, "boyut": 16})],
+                                               [(f"({alts} görev)", {"renk": GRI})]], boyut=12, aralik=1)
         pars, bas_idx = [], []
         for a in f["ana"]:
-            kr = kritik_mi(a["kod"])
             bas_idx.append(len(pars))
-            pars.append([(kisa(a["kod"]), {"b": True, "renk": KIREMIT if kr else TEAL}),
+            pars.append([(kisa(a["kod"]), {"b": True, "renk": METIN}),
                          (f" · {ANA_K.get(a['kod'], {}).get('Süre', '')} gün", {"renk": GRI})])
-            pars += [[("•  ", {"renk": KUM_KOYU, "b": True}), (kisa(k), {})] for k in a["alt"]]
-        tb = yazi(sl, x + 10, hy + 60, cw - 16, alt_y - hy - 72, pars, boyut=12, aralik=1)
+            pars += [[("•  ", {"renk": KIREMIT, "b": True}), (kisa(k), {})] for k in a["alt"]]
+        tb = yazi(sl, x + 4, hy + 60, cw - 12, ALT - hy - 60, pars, boyut=12, aralik=1)
         for j in bas_idx[1:]:
             tb.text_frame.paragraphs[j].space_before = Pt(10)
-    t = tampon[0]["ana"][0] if tampon and tampon[0]["ana"] else None
-    k = kart(sl, L, alt_y, W, ALT - alt_y, dolgu=KUM, kenar=None)
-    kutu_yazi(k, [[("Kiremit renkli faaliyetler kritik yol üzerindedir: biri gecikirse proje gecikir.", {"renk": KIREMIT}),
-                   (f"   Sonda {ANA_K.get(t['kod'], {}).get('Süre', '')} iş günlük proje tamponu var." if t else "", {})]],
-              boyut=12, dikey=MSO_ANCHOR.MIDDLE, ic=14)
     notlar(sl, ESRA, f"İş kırılım yapısını beş aşamaya böldük: proje yönetimi, analiz, geliştirme, test ve kapanış. "
-           f"Toplam {ana_say} ana faaliyet ve {alt_say} alt faaliyet var; her alt faaliyet yaklaşık bir iş günü. "
-           "Kiremit renkli başlıklar kritik yoldaki faaliyetler. Tamponu faaliyetlere dağıtmadık, sonda tek blok olarak tuttuk.")
+           f"Toplam {ana_say} ana faaliyet ve {alt_say} detaylı görev var; her görev yaklaşık bir iş günü. "
+           "Sonda ayrıca iki iş günlük bir proje tamponu bulunuyor.")
 
 
 def seviyeler():
@@ -856,7 +840,7 @@ def s07_iliskiler(prs, sl):
         boyut=13, aralik=8)
     tx = L + hw + 18
     tw = R - tx
-    etiket(sl, tx, y0 + 2, tw, "Birden çok öncülü olan faaliyetler (örnekler)", renk=TEAL)
+    etiket(sl, tx, y0 + 2, tw, "Kritik bağımlılık zincirleri (örnekler)", renk=TEAL)
     satirlar = [(kisa(k), [kisa(p) for p in onculler(k)]) for k in ANA_K if len(onculler(k)) > 1]
     satirlar += [(kisa(r["Kod"]), [kisa(p.strip()) for p in r["Öncüller"].split(",")])
                  for r in ONCUL if r["#"].strip() and "," in r["Öncüller"] and r["Kod"] == "F4"]
@@ -864,8 +848,8 @@ def s07_iliskiler(prs, sl):
     yy = y0 + 24
     c1 = 190
     sekil(sl, MSO_SHAPE.RECTANGLE, tx, yy, tw, 24, dolgu=TEAL)
-    yazi(sl, tx + 10, yy + 5, c1, 16, [[(baslik_duzeni("Faaliyet"), {"b": True, "renk": BEYAZ})]], boyut=12)
-    yazi(sl, tx + c1 + 10, yy + 5, tw - c1 - 20, 16, [[("Başlamadan önce bitmesi gerekenler", {"b": True, "renk": BEYAZ})]], boyut=12)
+    yazi(sl, tx + 10, yy + 5, c1, 16, [[(baslik_duzeni("Faaliyet adı"), {"b": True, "renk": BEYAZ})]], boyut=12)
+    yazi(sl, tx + c1 + 10, yy + 5, tw - c1 - 20, 16, [[("Öncül Faaliyet(ler)", {"b": True, "renk": BEYAZ})]], boyut=12)
     for i, (ad, on) in enumerate(satirlar):
         ry = yy + 24 + i * 28
         sekil(sl, MSO_SHAPE.RECTANGLE, tx, ry, tw, 28, dolgu=BEYAZ if i % 2 else KUM, kenar=KUM_KENAR, kalinlik=0.5)
@@ -924,7 +908,7 @@ def s08_sureler(prs, sl):
         yazi(sl, lx + bw + 6, y + 15, 90, 16, f"{bas}–{bit}", boyut=11, renk=GRI)
     yazi(sl, X, ALT - 32, XW, 30, "Aşama süresi: aşamadaki ilk işin başlangıcından son işin bitişine kadar geçen iş günü; "
          "aşamalar kısmen paralel yürür.", boyut=11, renk=GRI)
-    notlar(sl, SAIT, f"Faaliyet sürelerini iş günü olarak planladık. Solda kritik yoldaki en uzun işler var; en uzunu "
+    notlar(sl, ESRA, f"Faaliyet sürelerini iş günü olarak planladık. Solda kritik yoldaki en uzun işler var; en uzunu "
            f"{ondalik(sayi(kritik[0]['Süre']), 0)} günlük {tr_kucuk(kisa(kritik[0]['Kod']))}. Sağda beş aşamanın toplam "
            f"süreleri görünüyor; aşamalar kısmen paralel yürüdüğü için toplamları proje süresinden uzun. Süreleri yapay "
            f"zeka destekli geliştirmeye göre planladık: yazılım işleri klasik tahmindeki {ondalik(kl_g, 1)} iş günü yerine "
@@ -953,35 +937,24 @@ def kritik_zincir_metni():
 
 
 def s09_zaman(prs, sl):
-    baslik(sl, f"Proje Zaman Planı: Kritik Yol ve {GUN_SAYISI} İş Günlük Takvim")
-    pw = 196
-    kart(sl, L, UST, pw, ALT - UST, dolgu=TEAL, kenar=None, yuvarlak=0.04)
-    istat = [(str(GUN_SAYISI), "İş günü: toplam süre"), (str(OZET["kritik_yol_suresi_is_gunu"]), "İş günü: kritik yol"),
-             (str(OZET["tampon_is_gunu"]), "İş günü: proje tamponu")]
-    for i, (s, a) in enumerate(istat):
-        y = UST + 18 + i * 98
-        yazi(sl, L + 20, y, pw - 40, 54, [[(s, {"b": True, "renk": BEYAZ if i != 1 else KUM, "boyut": 44})]])
-        yazi(sl, L + 20, y + 56, pw - 40, 20, [[(a, {"renk": TEAL_SOLUK})]], boyut=13)
-    yazi(sl, L + 20, ALT - 84, pw - 40, 70, [[("Başlangıç", {"renk": TEAL_SOLUK})], [(OZET["baslangic"], {"b": True, "renk": BEYAZ, "boyut": 15})],
-                                           [("Planlanan bitiş", {"renk": TEAL_SOLUK})], [(OZET["bitis"], {"b": True, "renk": BEYAZ, "boyut": 15})]],
-         boyut=12)
-    X0, X1 = L + pw + 40, R - 14
+    baslik(sl, f"Proje Zaman Planı: Kritik Yol ve {GUN_SAYISI} İş Günlük Yolculuk")
+    kartlar = [("Toplam Proje Süresi", f"{GUN_SAYISI} iş günü", "◷"), ("Başlangıç Tarihi", OZET["baslangic"], "▶"),
+               ("Planlanan Bitiş Tarihi", OZET["bitis"], "■")]
+    cw = (W - 24) / 3
+    for i, (b, d, s) in enumerate(kartlar):
+        x = L + i * (cw + 12)
+        kart(sl, x, UST - 4, cw, 62, dolgu=BEYAZ, kenar=TEAL, kalinlik=1.5)
+        yazi(sl, x + 16, UST + 4, cw - 70, 18, [[(b, {"b": True, "renk": TEAL})]], boyut=13)
+        yazi(sl, x + 16, UST + 24, cw - 70, 30, [[(d, {"b": True, "renk": METIN, "boyut": 22})]])
+        ikon(sl, x + cw - 48, UST + 11, s, TEAL_ORTA, d=32, boyut=14)
+    X0, X1 = L + 40, R - 10
     gx = (X1 - X0) / GUN_SAYISI
-    etiket(sl, L + pw + 24, UST, 520, "Bolluğu olan faaliyetler (projeyi geciktirmeden kayabilir)", renk=TEAL)
-    kritik_degil = [r for r in ANA if r["Kritik"] != "Evet"]
-    for i, r in enumerate(kritik_degil):
-        y = UST + 24 + i * 26
-        es, ef, lf = sayi(r["Erken Başlama"]), sayi(r["Erken Bitiş"]), sayi(r["Geç Bitiş"])
-        sekil(sl, MSO_SHAPE.RECTANGLE, X0 + es * gx, y, (ef - es) * gx, 17, dolgu=TEAL_ORTA)
-        hat(sl, X0 + ef * gx, y + 8.5, X0 + lf * gx, y + 8.5, renk=GRI, kesik=True)
-        hat(sl, X0 + lf * gx, y + 2, X0 + lf * gx, y + 15, renk=GRI)
-        yazi(sl, X0 + es * gx + 4, y + 1, (ef - es) * gx - 4, 16, [[(BOLLUK_AD.get(r["Kod"], kisa(r["Kod"])), {"b": True, "renk": BEYAZ})]],
-             boyut=12)
-        k = kart(sl, X0 + lf * gx + 8, y - 2, 104, 21, dolgu=TEAL_ACIK, kenar=None, yuvarlak=0.4)
-        kutu_yazi(k, [[(f"{ondalik(sayi(r['Toplam Bolluk']), 0)} gün bolluk", {"b": True, "renk": TEAL})]],
-                  boyut=12, hiza=PP_ALIGN.CENTER, dikey=MSO_ANCHOR.MIDDLE, ic=1)
-    ly = UST + 196
-    etiket(sl, L + pw + 24, ly - 78, 300, "Kritik zincir", renk=KIREMIT)
+    ly = UST + 172
+    # kritik yol açıklama kutusu
+    k = kart(sl, L, UST + 76, 360, 52, dolgu=KIREMIT_ACIK, kenar=KIREMIT, kalinlik=1.25)
+    kutu_yazi(k, [[("Kritik Yol: ", {"b": True, "renk": KIREMIT}),
+                   ("Projenin toplam süresini belirleyen, gecikme payı olmayan (toplam bolluk = 0) faaliyetler zinciri.", {})]],
+              boyut=12, ic=10, dikey=MSO_ANCHOR.MIDDLE)
     hat(sl, X0, ly, X1, ly, renk=KIREMIT, kalinlik=4)
     ayni = {}
     for r in ANA:
@@ -998,29 +971,127 @@ def s09_zaman(prs, sl):
             tamp = r["Kod"] == "T"
             sekil(sl, MSO_SHAPE.OVAL, mx - d / 2, ly + off - d / 2, d, d, dolgu=KUM_KOYU if tamp else KIREMIT, kenar=BEYAZ, kalinlik=2)
             ty = ly + 18 if off == 0 else (ly + off + 16 if off > 0 else ly + off - 50)
-            yazi(sl, mx - 40, ty, 80, 36, kisa(r["Kod"]), boyut=12, hiza=PP_ALIGN.CENTER,
+            yazi(sl, mx - 44, ty, 88, 36, kisa(r["Kod"]), boyut=12, hiza=PP_ALIGN.CENTER,
                  dikey=MSO_ANCHOR.BOTTOM if off < 0 else MSO_ANCHOR.TOP)
-    ay = ly + 92
+    ay = ly + 84
     hat(sl, X0, ay, X1, ay, renk=GRI)
     for g in range(0, GUN_SAYISI + 1):
         hat(sl, X0 + g * gx, ay - 3, X0 + g * gx, ay + 3, renk=GRI)
         yazi(sl, X0 + g * gx - 12, ay + 4, 24, 16, str(g), boyut=12, renk=GRI, hiza=PP_ALIGN.CENTER)
-    yazi(sl, X0 - 44, ay - 8, 36, 16, "gün", boyut=12, renk=GRI, hiza=PP_ALIGN.RIGHT)
-    cy = ay + 30
-    cw = (R - (L + pw + 16) - 12) / 2
-    for i, (bas, renk, metin) in enumerate([
-        ("Kritik Yol", KIREMIT, ["Projenin süresini belirleyen, gecikmeye payı olmayan iş zinciri: " + kritik_zincir_metni()]),
-        ("Bolluk ve Tampon", TEAL, [f"{cumle_basi(adlar([r['Kod'] for r in kritik_degil]))} projeyi geciktirmeden "
-                                    "ertelenebilir; bu esneklik iş yükünü dengelemede kullanıldı. Tampon sonda tek blok."])]):
-        x = L + pw + 16 + i * (cw + 12)
-        kart(sl, x, cy, cw, ALT - cy, dolgu=BEYAZ)
-        sekil(sl, MSO_SHAPE.RECTANGLE, x, cy + 12, 4, ALT - cy - 24, dolgu=renk)
-        kart_baslik(sl, x + 16, cy + 8, cw - 28, bas, renk, 14)
-        yazi(sl, x + 16, cy + 30, cw - 28, ALT - cy - 34, [[(m, {})] for m in metin], boyut=12, aralik=2)
-    notlar(sl, SAIT, f"Kritik yol yöntemiyle (CPM) her işin en erken ve en geç başlama zamanını hesapladık. Kritik yol tampon hariç {OZET['kritik_yol_suresi_is_gunu']} iş günü: "
-           f"başlatma, çekirdek asistan, profil modülü, ekranlar, test ve ardından paralel olarak sunum ile rapor. "
-           f"Proje yönetimi dokümanlarının 5, esnaf görüşmeleri ile test setinin 2'şer gün bolluğu var. "
-           f"Sona {OZET['tampon_is_gunu']} günlük tek bir tampon koyduk; toplam süre {GUN_SAYISI} iş günü.")
+    yazi(sl, L - 6, ay - 8, 40, 16, "gün", boyut=12, renk=GRI, hiza=PP_ALIGN.RIGHT)
+    # bolluğu olan faaliyetler
+    kritik_degil = [r for r in ANA if r["Kritik"] != "Evet"]
+    by = ay + 30
+    yazi(sl, L, by, 100, 40, [[("Bolluğu olan işler", {"b": True, "renk": TEAL})]], boyut=12)
+    for i, r in enumerate(kritik_degil):
+        y = by + i * 24
+        es, ef, lf = sayi(r["Erken Başlama"]), sayi(r["Erken Bitiş"]), sayi(r["Geç Bitiş"])
+        sekil(sl, MSO_SHAPE.RECTANGLE, X0 + es * gx, y, (ef - es) * gx, 17, dolgu=TEAL_ORTA)
+        hat(sl, X0 + ef * gx, y + 8.5, X0 + lf * gx, y + 8.5, renk=GRI, kesik=True)
+        hat(sl, X0 + lf * gx, y + 2, X0 + lf * gx, y + 15, renk=GRI)
+        yazi(sl, X0 + es * gx + 4, y + 1, (ef - es) * gx - 4, 16, [[(BOLLUK_AD.get(r["Kod"], kisa(r["Kod"])), {"b": True, "renk": BEYAZ})]],
+             boyut=12)
+        k = kart(sl, X0 + lf * gx + 8, y - 2, 104, 21, dolgu=TEAL_ACIK, kenar=None, yuvarlak=0.4)
+        kutu_yazi(k, [[(f"{ondalik(sayi(r['Toplam Bolluk']), 0)} gün bolluk", {"b": True, "renk": TEAL})]],
+                  boyut=12, hiza=PP_ALIGN.CENTER, dikey=MSO_ANCHOR.MIDDLE, ic=1)
+    sy = by + len(kritik_degil) * 24 + 8
+    yazi(sl, L, sy, W, ALT - sy, [[("Bolluk (Slack) Kavramı ve Esneklik", {"b": True, "renk": TEAL, "boyut": 14})],
+                                  [("Kritik yolda olmayan faaliyetler, projeyi geciktirmeden ertelenebilir. Bu esneklik iş "
+                                    f"yükünü dengelemede kullanıldı; sonda {OZET['tampon_is_gunu']} iş günlük proje tamponu var.", {})]],
+         boyut=12, aralik=2)
+    notlar(sl, SAIT, f"Kritik yol yöntemiyle her işin en erken ve en geç başlama zamanını hesapladık. Proje {GUN_SAYISI} iş günü "
+           f"sürüyor: {OZET['baslangic']} başlangıç, {OZET['bitis']} bitiş. Kritik yol tampon hariç "
+           f"{OZET['kritik_yol_suresi_is_gunu']} iş günü: başlatma, çekirdek asistan, profil modülü, ekranlar, test ve ardından "
+           "paralel olarak sunum ile rapor. Planlama belgelerinin 5, esnaf görüşmeleri ile test setinin 2'şer gün bolluğu var.")
+
+
+def asamalar():
+    """WBS aşamaları: ad, erken başlama/bitiş günü, tarih aralığı, ana faaliyet kodları."""
+    out = []
+    for f in wbs_yapisi():
+        kodlar = [a["kod"] for a in f["ana"]]
+        rs = [ANA_K[c] for c in kodlar]
+        ilk = min(rs, key=lambda r: sayi(r["Erken Başlama"]))
+        son = max(rs, key=lambda r: sayi(r["Erken Bitiş"]))
+        out.append({"ad": f["ad"], "es": sayi(ilk["Erken Başlama"]), "ef": sayi(son["Erken Bitiş"]),
+                    "bas": ilk["Başlangıç Tarihi"], "bit": son["Bitiş Tarihi"], "kodlar": kodlar,
+                    "tampon": tr_kucuk(f["ad"]) == "tampon"})
+    return out
+
+
+def yogun_hafta():
+    """Dengelenmiş planda ekip toplam saatinin en yüksek olduğu hafta: (no, ilk tarih, son tarih, saat)."""
+    tar, hafta_no = hafta_numaralari()
+    son_k = [k for k in YUK[0] if "sonrası" in k.lower()]
+    top = {}
+    for r, n, d in zip(YUK, hafta_no, tar):
+        t = top.setdefault(n, [d, d, 0.0])
+        t[1] = d
+        t[2] += sum(sayi(r[k]) or 0 for k in son_k)
+    n = max(top, key=lambda k: top[k][2])
+    return n, top[n][0].strftime("%d.%m"), top[n][1].strftime("%d.%m"), top[n][2]
+
+
+def s08b_takvim(prs, sl):
+    baslik(sl, "Proje Takvimine Genel Bakış: Gantt Şeması Analizi")
+    yazi(sl, L, UST - 4, W, 20, [[("Projenin Ana Aşamaları ve Zaman Çizelgesi", {"b": True, "renk": TEAL, "boyut": 15})]])
+    asm = asamalar()
+    X0, X1 = L + 130, R
+    gx = (X1 - X0) / GUN_SAYISI
+    tar, hafta_no = hafta_numaralari()
+    yn, yb, ys, ysaat = yogun_hafta()
+    hy = UST + 24
+    ry, rh = hy + 26, 32
+    alt_y = ry + len(asm) * rh
+    # en yoğun hafta vurgusu
+    idx = [i for i, n in enumerate(hafta_no) if n == yn]
+    sekil(sl, MSO_SHAPE.RECTANGLE, X0 + idx[0] * gx, hy, len(idx) * gx, alt_y - hy + 4, dolgu=KIREMIT_ACIK)
+    for h in sorted(set(hafta_no)):
+        ii = [i for i, n in enumerate(hafta_no) if n == h]
+        b = sekil(sl, MSO_SHAPE.RECTANGLE, X0 + ii[0] * gx + 1, hy, len(ii) * gx - 2, 20, dolgu=KIREMIT if h == yn else TEAL)
+        kutu_yazi(b, [[(f"{h}. Hafta", {"b": True})]], boyut=12 if len(ii) > 1 else 9, renk=BEYAZ,
+                  hiza=PP_ALIGN.CENTER, dikey=MSO_ANCHOR.MIDDLE, ic=0)
+    renkler = [TEAL, TEAL_ORTA, KIREMIT, YESIL, TEAL, KUM_KOYU]
+    for i, a in enumerate(asm):
+        y = ry + i * rh
+        yazi(sl, L, y + 6, 124, 20, [[(baslik_duzeni(a["ad"]), {"b": True, "renk": METIN})]], boyut=13)
+        bw = (a["ef"] - a["es"]) * gx
+        b = sekil(sl, MSO_SHAPE.ROUNDED_RECTANGLE, X0 + a["es"] * gx + 1, y + 4, bw - 2, rh - 8,
+                  dolgu=KUM_KOYU if a["tampon"] else renkler[i % len(renkler)], yuvarlak=0.5)
+        etk = f"{a['bas'][:5]}–{a['bit'][:5]} · {ondalik(a['ef'] - a['es'], 0)} gün"
+        if bw >= 150:
+            kutu_yazi(b, [[(etk, {"b": True})]], boyut=12, renk=BEYAZ, dikey=MSO_ANCHOR.MIDDLE, ic=8)
+        elif X0 + a["ef"] * gx + 140 <= X1:
+            yazi(sl, X0 + a["ef"] * gx + 6, y + 6, 140, 20, [[(etk, {"b": True, "renk": METIN})]], boyut=12)
+        else:
+            yazi(sl, X0 + a["es"] * gx - 146, y + 6, 140, 20, [[(etk, {"b": True, "renk": METIN})]], boyut=12,
+                 hiza=PP_ALIGN.RIGHT)
+    # dört açıklama kartı (örnek sunumdaki çağrı kutuları)
+    paralel = [r["Kod"] for r in ANA if r["Erken Başlama"] == ANA_K["C"]["Erken Başlama"]]
+    hazirlik = [a for a in asm if not a["tampon"]][:2]
+    kartlar = [
+        ("✎", TEAL, "Hazırlık ve Analiz",
+         f"Proje yönetimi ve analiz aşamaları {hazirlik[0]['bas'][:5]}–{max(h['bit'] for h in hazirlik)[:5]} arası: "
+         "Başlatma, planlama belgeleri ve esnaf görüşmeleri."),
+        ("◷", KIREMIT, "En Yoğun Dönem",
+         f"{yn}. hafta ({yb}–{ys}): Kodlama, test seti ve planlama belgeleri aynı haftada; ekip toplam "
+         f"{ondalik(ysaat, 0)} adam-saat."),
+        ("⇉", TEAL_ORTA, "Paralel Yürütülen Faaliyetler",
+         f"{ANA_K['C']['Başlangıç Tarihi'][:5]} tarihinde {adlar(paralel)} birlikte başlıyor."),
+        ("✓", YESIL, "Kritik Yol Teyidi",
+         "Başlatmadan teste kadar yazılım işleri kesintisiz bir zincir; sunum ve rapor paralel, sonda tampon."),
+    ]
+    cy = alt_y + 18
+    cw = (W - 36) / 4
+    for i, (sem, renk, b, t) in enumerate(kartlar):
+        x = L + i * (cw + 12)
+        kart(sl, x, cy, cw, ALT - cy, dolgu=BEYAZ, kenar=renk, kalinlik=1.25)
+        ikon(sl, x + 12, cy + 12, sem, renk, d=30, boyut=14)
+        yazi(sl, x + 50, cy + 12, cw - 58, 34, [[(b, {"b": True, "renk": renk})]], boyut=13, dikey=MSO_ANCHOR.MIDDLE)
+        yazi(sl, x + 12, cy + 52, cw - 24, ALT - cy - 56, t, boyut=12)
+    notlar(sl, SAIT, f"Gantt şemasını aşamalar düzeyinde özetledik. İlk hafta hazırlık ve analiz, ardından geliştirme ve "
+           f"test geliyor. En yoğun dönem {yn}. hafta: kodlama, test seti ve planlama belgeleri aynı haftaya düşüyor. "
+           "Başlatmadan sonra üç iş paralel başlıyor; yazılım işleri ise kesintisiz bir kritik zincir oluşturuyor.")
 
 
 def hafta_numaralari():
@@ -1031,9 +1102,12 @@ def hafta_numaralari():
 
 def s10_gantt(prs, sl):
     baslik(sl, "Proje Görsel Tasarımı: Gantt Şeması ile Proje Takvimine Genel Bakış")
+    yazi(sl, L, UST - 6, W, 20, [[("Gantt Şeması: ", {"b": True, "renk": TEAL}),
+                                  ("Faaliyetlerin zaman içindeki dağılımını, başlangıç ve bitiş tarihlerini, sürelerini ve "
+                                   "birbirleriyle ilişkilerini gösteren görsel plan.", {})]], boyut=13)
     LX, X0, X1 = L, L + 236, R
     gx = (X1 - X0) / GUN_SAYISI
-    hy = UST
+    hy = UST + 20
     tar, hafta_no = hafta_numaralari()
     for h in sorted(set(hafta_no)):
         idx = [i for i, n in enumerate(hafta_no) if n == h]
@@ -1042,44 +1116,41 @@ def s10_gantt(prs, sl):
         kutu_yazi(b, [[(f"{h}. Hafta", {"b": True})]], boyut=12 if w > 50 else 9, renk=BEYAZ,
                   hiza=PP_ALIGN.CENTER, dikey=MSO_ANCHOR.MIDDLE, ic=0)
     for i, t in enumerate(TARIHLER):
-        yazi(sl, X0 + i * gx, hy + 24, gx, 16, t[:5], boyut=12, hiza=PP_ALIGN.CENTER, renk=GRI)
-    ry, rh = hy + 46, 24
+        yazi(sl, X0 + i * gx, hy + 23, gx, 16, t[:5], boyut=11, hiza=PP_ALIGN.CENTER, renk=GRI)
+    ry, rh = hy + 42, 22
     n = len(ANA)
     for i, r in enumerate(ANA):
-        y = ry + i * rh
         if i % 2 == 0:
-            sekil(sl, MSO_SHAPE.RECTANGLE, LX, y, X1 - LX, rh, dolgu=KUM)
+            sekil(sl, MSO_SHAPE.RECTANGLE, LX, ry + i * rh, X1 - LX, rh, dolgu=KUM)
     for i in range(GUN_SAYISI + 1):
         hat(sl, X0 + i * gx, ry, X0 + i * gx, ry + n * rh, renk=KUM_KENAR, kalinlik=0.5)
     for i, r in enumerate(ANA):
         y = ry + i * rh
         kr = kritik_mi(r["Kod"])
-        yazi(sl, LX + 8, y + 4, 226, 18, [[(kisa(r["Kod"]), {"b": kr, "renk": KIREMIT if kr else METIN})]], boyut=12)
+        yazi(sl, LX + 8, y + 3, 226, 18, [[(kisa(r["Kod"]), {"b": kr, "renk": KIREMIT if kr else METIN})]], boyut=12)
         es, ef, lf = sayi(r["Erken Başlama"]), sayi(r["Erken Bitiş"]), sayi(r["Geç Bitiş"])
         tamp = r["Kod"] == "T"
-        b = sekil(sl, MSO_SHAPE.ROUNDED_RECTANGLE, X0 + es * gx + 1, y + 4, (ef - es) * gx - 2, rh - 8,
+        b = sekil(sl, MSO_SHAPE.ROUNDED_RECTANGLE, X0 + es * gx + 1, y + 3, (ef - es) * gx - 2, rh - 6,
                   dolgu=KUM_KOYU if tamp else (KIREMIT if kr else TEAL_ORTA), yuvarlak=0.3)
         if not tamp and lf > ef:
             hat(sl, X0 + ef * gx, y + rh / 2, X0 + lf * gx, y + rh / 2, renk=GRI, kalinlik=1.25, kesik=True)
-            hat(sl, X0 + lf * gx, y + 7, X0 + lf * gx, y + rh - 7, renk=GRI, kalinlik=1.25)
-        kutu_yazi(b, [[(f"{r['Süre']} g", {"b": True})]], boyut=12, renk=BEYAZ, dikey=MSO_ANCHOR.MIDDLE, ic=4)
-    ly = ry + n * rh + 8
+            hat(sl, X0 + lf * gx, y + 6, X0 + lf * gx, y + rh - 6, renk=GRI, kalinlik=1.25)
+        kutu_yazi(b, [[(f"{r['Süre']} g", {"b": True})]], boyut=11, renk=BEYAZ, dikey=MSO_ANCHOR.MIDDLE, ic=4)
+    ly = ry + n * rh + 6
     for i, (c, t) in enumerate([(KIREMIT, "Kritik faaliyet"), (TEAL_ORTA, "Kritik olmayan"), (KUM_KOYU, "Proje tamponu")]):
         sekil(sl, MSO_SHAPE.ROUNDED_RECTANGLE, X0 + i * 140, ly + 3, 16, 12, dolgu=c, yuvarlak=0.3)
         yazi(sl, X0 + i * 140 + 22, ly, 116, 18, t, boyut=12)
     hat(sl, X0 + 420, ly + 9, X0 + 446, ly + 9, renk=GRI, kalinlik=1.25, kesik=True)
     yazi(sl, X0 + 452, ly, 120, 18, "Toplam bolluk", boyut=12)
-    cy = ly + 28
+    cy = ly + 24
+    yn, yb, ys, _ = yogun_hafta()
     paralel = [r["Kod"] for r in ANA if r["Erken Başlama"] == ANA_K["C"]["Erken Başlama"]]
-    kartlar = [("Paralel Başlangıç", f"{cumle_basi(adlar(paralel))} {ANA_K['C']['Başlangıç Tarihi']} tarihinde birlikte başlıyor."),
-               ("Kesintisiz Kritik Zincir", "Yazılım işleri başlatmadan teste kadar kesintisiz; ardından sunum ve rapor paralel. "
-                                            "En yoğun dönem 2. hafta."),
-               ("Tampon", f"{ANA_K['T']['Başlangıç Tarihi']}-{ANA_K['T']['Bitiş Tarihi']} arası; planlanmış iş yok.")]
-    cw = (W - 24) / 3
-    for i, (b, t) in enumerate(kartlar):
-        x = L + i * (cw + 12)
-        kart(sl, x, cy, cw, ALT - cy, dolgu=BEYAZ)
-        yazi(sl, x + 14, cy + 8, cw - 28, ALT - cy - 12, [[(b, {"b": True, "renk": TEAL})], [(t, {})]], boyut=12, aralik=2)
+    yazi(sl, L, cy, W, 18, [[("Şemadan Önemli Çıkarımlar", {"b": True, "renk": TEAL, "boyut": 14})]])
+    nokta_listesi(sl, L, cy + 20, W, ALT - cy - 20, [
+        [("Yoğun Dönem: ", {"b": True}), (f"{yn}. hafta ({yb}–{ys}), kodlama işlerinin ve test hazırlığının en yoğun olduğu dönem.", {})],
+        [("Paralel Faaliyetler: ", {"b": True}), (f"{cumle_basi(adlar(paralel))} {ANA_K['C']['Başlangıç Tarihi'][:5]} tarihinde birlikte başlıyor.", {})],
+        [("Kritik Yolun Teyidi: ", {"b": True}), ("Kiremit renkli kesintisiz zincir, bir önceki slaytta hesaplanan kritik yolu görsel olarak doğruluyor.", {})]],
+        boyut=12, aralik=1)
     notlar(sl, SAIT, "Gantt şeması aynı planı takvim üzerinde gösteriyor. Kiremit renkli çubuklar kritik yol, teal çubukların "
            "sağındaki kesikli çizgiler bolluk. Kodlama işleri kesintisiz bir zincir oluşturuyor; bu yüzden en yoğun dönem "
            "ikinci hafta. Sondaki kum renkli blok proje tamponu.")
@@ -1091,68 +1162,76 @@ def is_dagilimi():
     return {kisi_adi(k): {"sutun": k, "R": [r["Kod"] for r in RACI if "R" in r[k]]} for k in kisiler}
 
 
+# Kişilerin ağırlıklı iş alanı (RACI'de hesap veren oldukları faaliyetlerden; unvan değildir)
+AGIRLIKLI_ALAN = {ZAFER: "Yazılım geliştirme", SAIT: "Planlama, sunum ve demo", ESRA: "Analiz, test ve rapor"}
+
+
 def s11_isgucu(prs, sl):
     baslik(sl, "Proje İş Gücü Planlaması: Ekibin Görev ve Sorumlulukları")
-    dag = is_dagilimi()
     ilk = list(EKIP_SAAT[0].keys())[0]
     saat = {kisi_adi(r[ilk]): r for r in EKIP_SAAT if kisi_adi(r[ilk]) in EKIP}
     toplam_saat = sum(sayi(sutun(r, "adam-saat")) or 0 for r in saat.values())
-    cw = 386
+    # sol: ekip yapısı (örnek sunumdaki organizasyon şeması)
+    bx, bw = L + 20, 210
+    d = kart(sl, bx, UST, bw, 50, dolgu=BEYAZ, kenar=GRI, kalinlik=1.25)
+    kutu_yazi(d, [[("Proje Danışmanı", {"b": True, "renk": METIN})], [("Doç. Dr. Ayberk Soyer", {"renk": GRI})]],
+              boyut=13, hiza=PP_ALIGN.CENTER, dikey=MSO_ANCHOR.MIDDLE)
+    hat(sl, bx + bw / 2, UST + 50, bx + bw / 2, UST + 80, renk=TEAL, kalinlik=1.5)
+    e = kart(sl, bx, UST + 80, bw, 50, dolgu=TEAL, kenar=None)
+    kutu_yazi(e, [[("Proje Ekibi", {"b": True, "renk": BEYAZ})], [("3 eşit üye, ortak karar", {"renk": TEAL_SOLUK})]],
+              boyut=13, hiza=PP_ALIGN.CENTER, dikey=MSO_ANCHOR.MIDDLE)
+    sx = bx + bw + 30
+    hat(sl, bx + bw, UST + 105, sx, UST + 105, renk=TEAL, kalinlik=1.5)
+    s = kart(sl, sx, UST + 80, 150, 50, dolgu=BEYAZ, kenar=TEAL_ORTA, kalinlik=1.25, yuvarlak=0.1)
+    s.line.dash_style = MSO_LINE_DASH_STYLE.DASH
+    kutu_yazi(s, [[("Dış Destek", {"b": True, "renk": TEAL})], [("Yapay zeka araçları", {"renk": GRI})]],
+              boyut=12, hiza=PP_ALIGN.CENTER, dikey=MSO_ANCHOR.MIDDLE)
+    lx = bx + 24
+    hat(sl, lx, UST + 130, lx, UST + 160 + 2 * 62 + 26, renk=TEAL, kalinlik=1.5)
     renkler = [TEAL, KIREMIT, YESIL]
-    ch = (ALT - UST - 2 * 12) / 3
     for i, ad in enumerate(EKIP):
-        y = UST + i * (ch + 12)
+        y = UST + 160 + i * 62
+        hat(sl, lx, y + 26, lx + 26, y + 26, renk=TEAL, kalinlik=1.5)
         r = saat.get(ad, {})
         hs = sayi(sutun(r, "adam-saat")) if r else None
-        kart(sl, L, y, cw, ch, dolgu=BEYAZ)
-        bas = "".join(p[0] for p in [ad.split()[0], ad.split()[-1]])
-        ikon(sl, L + 14, y + 14, bas, renkler[i], d=40, boyut=14, font=FONT, kalin=True)
-        yazi(sl, L + 64, y + 12, cw - 80, 22, [[(ad, {"b": True, "boyut": 16})]])
-        if hs is not None:
-            yazi(sl, L + 64, y + 34, cw - 80, 18, [[(f"{ondalik(hs, 0)} adam-saat", {"b": True, "renk": renkler[i]}),
-                                                    (f"  ·  toplamın %{round(100 * hs / toplam_saat)}'i" if toplam_saat else "",
-                                                     {"renk": GRI})]], boyut=12)
-        kodlar = [k for k in dag.get(ad, {"R": []})["R"] if k != "T"]
-        # iş yükü payı çubuğu (ayrıntı sağdaki RACI tablosunda)
-        bw = cw - 28
-        sekil(sl, MSO_SHAPE.RECTANGLE, L + 14, y + 72, bw, 12, dolgu=KUM)
-        if hs is not None and toplam_saat:
-            sekil(sl, MSO_SHAPE.RECTANGLE, L + 14, y + 72, bw * hs / toplam_saat, 12, dolgu=renkler[i])
-        yazi(sl, L + 14, y + 92, bw, 20, [[(f"{len(kodlar)} faaliyette işi yapan", {"renk": GRI})]], boyut=12)
-    X = L + cw + 20
+        kart(sl, lx + 26, y, 330, 52, dolgu=BEYAZ, kenar=renkler[i], kalinlik=1.5)
+        yazi(sl, lx + 40, y + 7, 310, 20, [[(ad, {"b": True, "boyut": 14})]])
+        yazi(sl, lx + 40, y + 28, 310, 18, [[(AGIRLIKLI_ALAN.get(ad, ""), {"renk": METIN}),
+                                            (f"  ·  {ondalik(hs, 0)} adam-saat" if hs is not None else "", {"renk": GRI})]], boyut=12)
+    yazi(sl, L, ALT - 20, 420, 18, [[(f"Toplam {ondalik(toplam_saat, 0)} adam-saat; ekipte unvan ayrımı yok.", {"renk": GRI})]], boyut=12)
+    # sağ: aşamalara göre görev dağılımı
+    X = L + 450
     TW = R - X
-    cw0 = 214
-    pc = (TW - cw0) / 3
-    y0 = UST
-    hdr = sekil(sl, MSO_SHAPE.RECTANGLE, X, y0, cw0, 40, dolgu=TEAL)
-    kutu_yazi(hdr, [[(baslik_duzeni("Faaliyet (RACI)"), {"b": True})]], boyut=12, renk=BEYAZ, dikey=MSO_ANCHOR.MIDDLE, ic=8)
-    kisiler = list(dag.keys())
-    for j, ad in enumerate(kisiler):
-        h = sekil(sl, MSO_SHAPE.RECTANGLE, X + cw0 + j * pc, y0, pc, 40, dolgu=TEAL, kenar=ZEMIN, kalinlik=0.75)
-        parca = ad.split()
-        kutu_yazi(h, [[(" ".join(parca[:-1]), {"b": True})], [(parca[-1], {"b": True})]], boyut=12, renk=BEYAZ,
-                  hiza=PP_ALIGN.CENTER, dikey=MSO_ANCHOR.MIDDLE, ic=1)
-    renk_harf = {"R": TEAL_ACIK, "A": KIREMIT_ACIK, "C": KUM, "I": BEYAZ}
-    rh = 27
-    for i, r in enumerate(RACI):
-        y = y0 + 40 + i * rh
-        c = sekil(sl, MSO_SHAPE.RECTANGLE, X, y, cw0, rh, dolgu=BEYAZ, kenar=KUM_KENAR, kalinlik=0.5)
-        kutu_yazi(c, [[(kisa(r["Kod"]), {"b": kritik_mi(r["Kod"]), "renk": KIREMIT if kritik_mi(r["Kod"]) else METIN})]], boyut=12,
-                  dikey=MSO_ANCHOR.MIDDLE, ic=8)
-        for j, ad in enumerate(kisiler):
-            v = r[dag[ad]["sutun"]].strip()
-            dol = renk_harf.get("A" if "A" in v else v[:1], BEYAZ)
-            c = sekil(sl, MSO_SHAPE.RECTANGLE, X + cw0 + j * pc, y, pc, rh, dolgu=dol, kenar=KUM_KENAR, kalinlik=0.5)
-            kutu_yazi(c, [[(v, {"b": True})]], boyut=12, hiza=PP_ALIGN.CENTER, dikey=MSO_ANCHOR.MIDDLE, ic=1)
-    ly = y0 + 40 + len(RACI) * rh + 8
-    yazi(sl, X, ly, TW, ALT - ly, [[("R: işi yapan · A: onaylayan (hesap veren) · C: danışılan · I: bilgilendirilen. ", {"renk": GRI}),
-                                    (f"Toplam {ondalik(toplam_saat, 0)} adam-saat. Kiremit: kritik yoldaki faaliyet.",
-                                     {"renk": GRI})]],
-         boyut=12)
-    notlar(sl, SAIT, "Ekipte unvan ayrımı yok; üç kişi eşit proje ekibi üyesi olarak çalıştı. Soldaki kartlarda "
-           "her birimizin planlanan adam-saatini ve toplam iş yükündeki payını görüyorsunuz. Sağdaki RACI matrisi "
-           "her faaliyette kimin yaptığını, kimin onayladığını, kime danışıldığını ve kimin bilgilendirildiğini gösteriyor. "
-           "Her faaliyette tek bir onaylayan olması sorumluluk karmaşasını önlüyor.")
+    yazi(sl, X, UST, TW, 22, [[("Aşamalara Göre Görev Dağılımı", {"b": True, "renk": TEAL, "boyut": 16})]])
+    kol = [("Faaliyet Aşaması", 130), ("Ana Sorumlu", 140), ("Destek Veren", TW - 270)]
+    y = UST + 34
+    x = X
+    for b, w in kol:
+        h = sekil(sl, MSO_SHAPE.RECTANGLE, x, y, w, 30, dolgu=TEAL, kenar=ZEMIN, kalinlik=0.75)
+        kutu_yazi(h, [[(b, {"b": True})]], boyut=13, renk=BEYAZ, dikey=MSO_ANCHOR.MIDDLE, ic=8)
+        x += w
+    raci = {r["Kod"]: r for r in RACI}
+    asm = [a for a in asamalar() if not a["tampon"]]
+    rh = (ALT - y - 30 - 8) / len(asm)
+    for i, a in enumerate(asm):
+        sorumlu = [k for k in EKIP if any("A" in raci.get(c, {}).get(k, "") for c in a["kodlar"])]
+        destek = [k for k in EKIP if k not in sorumlu and any("R" in raci.get(c, {}).get(k, "") for c in a["kodlar"])]
+        yy = y + 30 + i * rh
+        x = X
+        for j, (deg, w) in enumerate([(baslik_duzeni(a["ad"]), kol[0][1]), ("\n".join(sorumlu), kol[1][1]),
+                                      ("\n".join(destek) or "-", kol[2][1])]):
+            c = sekil(sl, MSO_SHAPE.RECTANGLE, x, yy, w, rh, dolgu=KUM if i % 2 == 0 else BEYAZ, kenar=KUM_KENAR, kalinlik=0.5)
+            kutu_yazi(c, [[(p, {"b": j == 0})] for p in deg.split("\n")], boyut=12, dikey=MSO_ANCHOR.MIDDLE, ic=8)
+            x += w
+    notlar(sl, SAIT, "Ekipte unvan ayrımı yok; üç kişi eşit proje ekibi üyesi olarak çalışıyor ve kararlar ortak alınıyor. "
+           "Solda ekip yapısını ve her birimizin ağırlıklı iş alanıyla planlanan adam-saatini görüyorsunuz. Sağdaki tablo "
+           "her aşamada sonuçtan sorumlu olan ve destek veren ekip üyelerini gösteriyor; her aşamada sorumluluk net.")
+
+
+def kullanildigi_isler(kod_listesi):
+    """'C1, C2, D3, G1' → ana faaliyet kısa adları (plan sırasıyla)."""
+    harfler = {k.strip()[0] for k in kod_listesi.split(",") if k.strip()}
+    return [kisa(r["Kod"]) for r in ANA if r["Kod"] in harfler]
 
 
 def s12_kaynak(prs, sl):
@@ -1160,46 +1239,40 @@ def s12_kaynak(prs, sl):
     K = {r["Kod"]: r for r in KAYNAK}
     sifir = [r for r in KAYNAK if r["Maliyet"].startswith("0 TL")]
     abonelik = OZET["diger_tl"] - OZET["api_tl"]
-    cagri = api_deger("Planlanan çağrı sayısı")
-    # kaynak stratejisi (örnek sunumdaki gibi kısa paragraf)
-    etiket(sl, L, UST, W, "Kaynak stratejisi", renk=TEAL)
-    yazi(sl, L, UST + 20, W, 44, [[("Ek maliyeti en aza indirmek için ekibin kendi bilgisayarları ve daha önce geliştirdiği iki "
+    yazi(sl, L, UST - 4, W, 20, [[("Kaynak Stratejisi", {"b": True, "renk": TEAL, "boyut": 15})]])
+    yazi(sl, L, UST + 18, W, 40, [[("Ek maliyeti en aza indirmek için ekibin kendi bilgisayarları ve daha önce geliştirdiği iki "
                                     "sistem yeniden kullanıldı; yapay zeka için Gemini'nin ücretsiz katmanı seçildi. ", {}),
                                    (f"{len(KAYNAK)} kaynaktan {len(sifir)}'i ek maliyetsiz; ", {"b": True}),
                                    ("para harcanan tek kalem kodlama asistanı aboneliği.", {"b": True, "renk": KIREMIT})]],
-         boyut=14)
-    # (kod, ad, sembol, ana değer, açıklama, kenar rengi)
-    ucretli = [("K2", "Gemini API", "✦", tl(OZET["api_tl"]),
-                f"Varsayılan yapay zeka, ücretsiz katman · {cagri} çağrı", YESIL),
-               ("K11", "Claude (Yedek)", "⇄", tl(0),
-                f"Yalnız yedek; {tl(YEDEK_API_TL)} ayrıldı, bütçe dışı", TEAL),
-               ("K8", "Kodlama Asistanı", "✎", tl(abonelik), f"1 ay · {K.get('K8', {}).get('Maliyet', '')}", KIREMIT)]
-    ucretli = [u for u in ucretli if u[0] in K]
-    y1, chh = UST + 80, 150
-    cw = (W - 12 * (len(ucretli) - 1)) / max(1, len(ucretli))
-    for i, (kod, ad, sem, deger, acik, renk) in enumerate(ucretli):
-        r = K[kod]
-        x = L + i * (cw + 12)
-        kart(sl, x, y1, cw, chh, dolgu=BEYAZ, kenar=renk, kalinlik=1.25)
-        ikon(sl, x + 16, y1 + 16, sem, renk, d=34, boyut=17)
-        yazi(sl, x + 60, y1 + 16, cw - 76, 40, [[(ad, {"b": True, "boyut": 15})], [(r["Tür"], {"renk": GRI})]], boyut=12)
-        yazi(sl, x + 16, y1 + 62, cw - 32, 34, [[(deger, {"b": True, "renk": renk, "boyut": 24})]])
-        yazi(sl, x + 16, y1 + 102, cw - 32, 40, [[(acik, {"renk": GRI})]], boyut=12)
-    y2 = y1 + chh + 18
-    etiket(sl, L, y2, 500, "Ek maliyetsiz kaynaklar", renk=TEAL)
-    ucretsiz = [("K1", "Bilgisayarlar", "▣", "3 dizüstü, ekibin kendi"),
-                ("K3", "Yeniden Kullanılan Kod", "⇄", "Ekibin önceki iki sistemi"),
-                ("K6", "Test Verisi", "☑", "Uydurma ve anonim mesajlar"),
-                ("K5", "Tarayıcı ve Araçlar", "◉", "Chrome/Edge, Office, Python")]
-    cw2 = (W - 36) / 4
-    for i, (kod, ad, sem, ozel) in enumerate(ucretsiz):
-        if kod not in K:
-            continue
-        x = L + i * (cw2 + 12)
-        kart(sl, x, y2 + 20, cw2, ALT - y2 - 20, dolgu=KUM, kenar=None)
-        ikon(sl, x + 14, y2 + 36, sem, TEAL, d=32, boyut=16)
-        yazi(sl, x + 56, y2 + 36, cw2 - 66, 40, [[(ad, {"b": True, "boyut": 14})], [(ozel, {"renk": GRI})]], boyut=12)
-        yazi(sl, x + 14, ALT - 40, cw2 - 28, 28, [[(tl(0), {"b": True, "renk": TEAL, "boyut": 20})]])
+         boyut=13)
+    # (kod(lar), ad, sembol, maliyet, renk, amaç)
+    kartlar = [("K8", "Kodlama Asistanı", "✎", tl(abonelik), KIREMIT,
+                "Yapay zeka destekli geliştirmeyle yazılım işlerini hızlandırmak."),
+               ("K2", "Gemini API (Claude yedek)", "✦", tl(OZET["api_tl"]), YESIL,
+                "Talebi sınıflandırmak, bilgi çıkarmak ve cevap önermek; Claude yalnız Gemini kullanılamazsa."),
+               ("K3,K4", "Yeniden Kullanılan Kod", "⇄", tl(0), TEAL,
+                "Ekibin önceki iki sisteminden mimari, veri saklama ve arayüz bileşenleri."),
+               ("K6", "Test Verisi", "☑", "İşçilik içinde", TEAL,
+                "Doğruluk ölçümü için uydurma ve anonim, etiketli müşteri mesajları (KVKK).")]
+    kartlar = [k for k in kartlar if k[0].split(',')[0] in K]
+    y0 = UST + 66
+    gap = 14
+    cw, ch = (W - gap) / 2, (ALT - y0 - gap) / 2
+    for i, (kod, ad, sem, maliyet, renk, amac) in enumerate(kartlar):
+        x, y = L + (i % 2) * (cw + gap), y0 + (i // 2) * (ch + gap)
+        kart(sl, x, y, cw, ch, dolgu=BEYAZ, kenar=KUM_KENAR)
+        ikon(sl, x + 18, y + 18, sem, renk, d=58, boyut=26)
+        yazi(sl, x + 92, y + 14, cw - 210, 24, [[(baslik_duzeni(ad), {"b": True, "renk": TEAL, "boyut": 16})]])
+        m = kart(sl, x + cw - 118, y + 14, 104, 24, dolgu=KIREMIT_ACIK if renk == KIREMIT else TEAL_ACIK, kenar=None, yuvarlak=0.4)
+        kutu_yazi(m, [[(maliyet, {"b": True, "renk": KIREMIT if renk == KIREMIT else TEAL})]], boyut=12,
+                  hiza=PP_ALIGN.CENTER, dikey=MSO_ANCHOR.MIDDLE, ic=2)
+        kodlar = [k for k in kod.split(",") if k in K]
+        isler = kullanildigi_isler(", ".join(K[k]["Kullanıldığı faaliyetler"] for k in kodlar))
+        nokta_listesi(sl, x + 92, y + 46, cw - 106, ch - 52,
+                      [[("Amaç: ", {"b": True}), (amac, {})],
+                       [("Sağlanma: ", {"b": True}), (K[kodlar[0]]["Sağlanma"] + ".", {})],
+                       [("Kullanıldığı işler: ", {"b": True}), (", ".join(isler) + ".", {})]],
+                      boyut=12, aralik=5, imge_renk=renk)
     notlar(sl, SAIT, "Bu projede makinelerin yerini yazılım ve veri alıyor. Stratejimiz ek maliyeti en aza indirmekti: "
            "ekibin kendi bilgisayarlarını ve daha önce geliştirdiğimiz iki sistemi yeniden kullandık. Yapay zeka için "
            f"Gemini'nin ücretsiz katmanını kullandığımızdan API maliyeti {tl(OZET['api_tl'])}; Claude yalnız yedek. "
@@ -1209,37 +1282,22 @@ def s12_kaynak(prs, sl):
 def s13_butce(prs, sl):
     toplam = OZET["toplam_butce_tl"]
     isc, dig = OZET["iscilik_tl"], OZET["diger_tl"]
-    baslik(sl, "Proje Bütçe Planlaması: Bütçenin Kalemlere ve Haftalara Dağılımı")
-    pw = 250
-    kart(sl, L, UST, pw, ALT - UST, dolgu=TEAL, kenar=None, yuvarlak=0.04)
-    ix, iw = L + 20, pw - 40
-    yazi(sl, ix, UST + 18, iw, 18, [[("Toplam planlanan bütçe", {"renk": TEAL_SOLUK})]], boyut=13)
-    yazi(sl, ix, UST + 38, iw, 44, [[(tl(toplam), {"b": True, "renk": BEYAZ, "boyut": 30})]])
-    by = UST + 94
-    sekil(sl, MSO_SHAPE.RECTANGLE, ix, by, iw * isc / toplam, 14, dolgu=KUM)
-    sekil(sl, MSO_SHAPE.RECTANGLE, ix + iw * isc / toplam, by, max(3, iw * dig / toplam), 14, dolgu=KIREMIT)
-    yazi(sl, ix, by + 24, iw, 80, [[("■ ", {"renk": KUM, "font": IKON_FONT}), ("İşçilik ", {"b": True, "renk": BEYAZ}),
-                                    (f"{tl(isc)} (%{round(100 * isc / toplam)})", {"renk": BEYAZ})],
-                                   [("■ ", {"renk": KIREMIT, "font": IKON_FONT}), ("Diğer ", {"b": True, "renk": BEYAZ}),
-                                    (f"{tl(dig)} (%{round(100 * dig / toplam)})", {"renk": BEYAZ})],
-                                   [(f"Yapay zeka {tl(OZET['api_tl'])} · kodlama aboneliği {tl(dig - OZET['api_tl']).replace(' ', chr(160))}", {"renk": TEAL_SOLUK})]],
-         boyut=12, aralik=4)
-    ucret_k = [k for k in EKIP_SAAT[0] if "ücret" in k.lower()]
-    ucret = sorted({r[ucret_k[0]] for r in EKIP_SAAT if ucret_k and r[ucret_k[0]].strip()})
-    etiket(sl, ix, UST + 222, iw, "Varsayımlar", renk=KUM)
-    yazi(sl, ix, UST + 242, iw, ALT - UST - 250,
-         [[(f"Saatlik ücret {', '.join(ucret)} TL (herkes için aynı, ödeme yapılmaz)" if ucret else "Saatlik ücret varsayımsal", {})],
-          [(f"1 USD = {ondalik(OZET['usd_tl_varsayim'], 0)} TL", {})]], boyut=12, renk=BEYAZ, aralik=4)
-    # grafik
-    GX = L + pw + 20
-    GW = R - GX
-    etiket(sl, GX, UST, GW, "Haftalık nakit akışı planı", renk=TEAL)
+    baslik(sl, f"Proje Bütçe Planlaması: {tl(toplam)}'lik Bütçenin Haftalık Dağılımı")
+    k = kart(sl, L, UST - 6, W, 34, dolgu=BEYAZ, kenar=TEAL, kalinlik=2, yuvarlak=0.1)
+    kutu_yazi(k, [[("Toplam Proje Bütçesi: ", {"b": True, "renk": TEAL}), (tl(toplam), {"b": True, "renk": TEAL})]],
+              boyut=18, hiza=PP_ALIGN.CENTER, dikey=MSO_ANCHOR.MIDDLE)
+    hw = (W - 16) / 2
+    for i, (b, v) in enumerate([("Toplam İşçilik Maliyeti", isc), ("Toplam Diğer Maliyetler", dig)]):
+        k = kart(sl, L + i * (hw + 16), UST + 36, hw, 26, dolgu=BEYAZ, kenar=KUM_KOYU, kalinlik=1, yuvarlak=0.1)
+        kutu_yazi(k, [[(b + ": ", {"b": True}), (f"{tl(v)} (~%{max(1, round(100 * v / toplam))})", {})]],
+                  boyut=13, hiza=PP_ALIGN.CENTER, dikey=MSO_ANCHOR.MIDDLE)
+    yazi(sl, L, UST + 72, W, 18, [[("Haftalık Nakit Akışı Planı", {"b": True, "renk": TEAL, "boyut": 14})]])
     haftalar = [r for r in BUTCE_H if r["Hafta"].strip() and "Toplam" not in r["Hafta"]]
     cd = CategoryChartData()
-    cd.categories = [r["Hafta"] + "\n" + duz(r["Tarih aralığı"]).split("-")[0][:5] for r in haftalar]
+    cd.categories = [r["Hafta"] + " (" + duz(r["Tarih aralığı"]).split("-")[0][:5] + ")" for r in haftalar]
     vals = [sayi(sutun(r, "haftalık toplam")) for r in haftalar]
     cd.add_series("Haftalık toplam, TL", vals)
-    gf = sl.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Pt(GX), Pt(UST + 20), Pt(GW), Pt(262), cd)
+    gf = sl.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Pt(L), Pt(UST + 90), Pt(W), Pt(ALT - 86 - (UST + 90)), cd)
     ch = gf.chart
     ch.has_legend = False
     ch.has_title = False
@@ -1247,7 +1305,7 @@ def s13_butce(prs, sl):
     ch.font.name = FONT
     ch.font.color.rgb = METIN
     plot = ch.plots[0]
-    plot.gap_width = 70
+    plot.gap_width = 90
     plot.has_data_labels = True
     dl = plot.data_labels
     dl.number_format = '#,##0" TL"'
@@ -1265,8 +1323,8 @@ def s13_butce(prs, sl):
     va = ch.value_axis
     va.has_major_gridlines = True
     va.major_gridlines.format.line.color.rgb = KUM_KENAR
-    va.tick_labels.font.size = Pt(12)
-    va.tick_labels.number_format = '#,##0'
+    va.tick_labels.font.size = Pt(11)
+    va.tick_labels.number_format = '#,##0" TL"'
     va.tick_labels.number_format_is_linked = False
     va.maximum_scale = max(vals) * 1.2
     va.minimum_scale = 0
@@ -1274,24 +1332,21 @@ def s13_butce(prs, sl):
     va.format.line.fill.background()
     ch.category_axis.tick_labels.font.size = Pt(12)
     ch.category_axis.format.line.color.rgb = KUM_KOYU
-    kum = [sayi(sutun(r, "kümülatif")) for r in haftalar]
-    cy = UST + 296
-    cw = (GW - 24) / 3
-    kartlar = [("En Yüksek Harcama", f"{haftalar[imax]['Hafta']}: {tl(vals[imax])}; kodlama bu haftada.", KIREMIT),
-               ("Kümülatif", " → ".join(dict.fromkeys(f"{round(k / 1000)}" for k in kum)) + " bin TL"
-                + ("; son hafta harcama yok." if vals[-1] == 0 else "."), TEAL),
-               ("Yapay Zeka Maliyeti", f"Gemini ücretsiz: {tl(OZET['api_tl'])}. Claude yedeği {tl(YEDEK_API_TL)}, bütçe dışı.", TEAL)]
-    for i, (b, t, c) in enumerate(kartlar):
-        x = GX + i * (cw + 12)
-        kart(sl, x, cy, cw, ALT - cy, dolgu=KUM, kenar=None)
-        yazi(sl, x + 14, cy + 12, cw - 28, ALT - cy - 16, [[(b, {"b": True, "renk": c, "boyut": 14})], [(t, {})]], boyut=12, aralik=4)
+    ay = ALT - 80
+    yazi(sl, L, ay, W, 18, [[("Bütçe Analizi", {"b": True, "renk": TEAL, "boyut": 14})]])
+    tarih = duz(haftalar[imax]["Tarih aralığı"])
+    yazi(sl, L, ay + 24, W, 56, [
+        [("▲  ", {"renk": KIREMIT, "font": IKON_FONT}), ("En Yüksek Harcama Dönemi: ", {"b": True}),
+         (f"Kodlama işlerinin yoğunlaştığı {haftalar[imax]['Hafta']} ({tarih[:5]}–{tarih.split('-')[-1][:5]}), ", {}),
+         (tl(vals[imax]), {"b": True, "renk": KIREMIT}), (".", {})],
+        [("■  ", {"renk": TEAL, "font": IKON_FONT}), ("Maliyet Yapısı: ", {"b": True}),
+         (f"Bütçenin büyük kısmı ekibin varsayımsal işçilik maliyeti; gerçek para harcaması yalnız {tl(dig - OZET['api_tl'])} "
+          f"kodlama asistanı aboneliği. Gemini ücretsiz katmanı: {tl(OZET['api_tl'])}.", {})]], boyut=12, aralik=4)
     d2 = OZET.get("degisiklik_kaydi", {}).get("degisiklikler", {}).get("2", {})
     notlar(sl, SAIT, f"Planlanan toplam bütçe {tl(toplam)}; 3 Aralık'taki görev takibi eklemesi bütçeyi "
            f"{tl(abs(d2.get('fark_tl', 0)))} artırdı. Bütçenin büyük kısmı adam-saatin varsayımsal ücretle çarpılmasından "
-           f"gelen işçilik maliyeti; gerçek para harcaması yalnız kodlama asistanı aboneliği, çünkü yapay zeka için "
-           f"Gemini'nin ücretsiz katmanını kullandığımızdan API maliyeti {tl(OZET['api_tl'])}. Claude'a geçmek gerekirse "
-           f"{tl(YEDEK_API_TL)} yedek bütçe var ama toplama dahil değil. En yüksek harcama, kodlama işlerinin "
-           f"yoğunlaştığı {haftalar[imax]['Hafta']}.")
+           f"gelen işçilik maliyeti; gerçek para harcaması yalnız kodlama asistanı aboneliği. En yüksek harcama, kodlama "
+           f"işlerinin yoğunlaştığı {haftalar[imax]['Hafta']}; son haftada yalnız tampon olduğu için harcama yok.")
 
 
 def gun_araligi(gunler):
@@ -1322,60 +1377,64 @@ def s14_dengeleme(prs, sl):
     kayd_gun = max([sayi(r["Kaydırma (gün)"]) or 0 for r in DENGE] or [0])
     once_say = sum(len(v) for v in asim.values())
     son_say = sum(len(v) for v in asim_son.values())
-    tek_kisi = sum(1 for v in asim.values() if v) <= 1
-    birim = "gün" if tek_kisi else "kişi-gün"
-    baslik(sl, "Proje Optimizasyonu: Kaynak Yığılmasını Önlemek İçin Dengeleme")
+    baslik(sl, "Proje Optimizasyonu: Kaynak Yığılmasını Önlemek İçin Dengeleme ve Düzgünleştirme")
     gunler = asim.get(hedef, [])
-    cw = (W - 24) / 3
-    ch = 118
-    kartlar = [
-        ("!", KIREMIT, "Planlama zorluğu", [[(f"Erken başlama programında {hedef} ", {}),
-                                             (f"{len(gunler)} günde ({gun_araligi(gunler)}) {ondalik(maxh, 0)} saate kadar"
-                                              if gunler else "", {"b": True, "renk": KIREMIT}),
-                                             (" yükleniyor; kapasite günde 8 saat.", {})]]),
-        ("⇄", TEAL, "Uygulanan strateji", [[("Kaydırma: ", {"b": True}), (f"bolluklu işler en çok {ondalik(kayd_gun, 0)} gün ileri alındı.", {})],
-                                          [("Devretme: ", {"b": True}), (f"kritik olmayan {len(devredilen)} işteki pay diğer iki üyeye verildi.", {})]]),
-        ("✓", YESIL, "Sonuç", [[(f"Günde 8 saati aşan {birim}: ", {}), (str(once_say), {"b": True, "renk": KIREMIT}), (" → ", {}),
-                                (str(son_say), {"b": True, "renk": YESIL}), (". Toplam adam-saat, tampon ve kritik yol aynı.", {})]]),
-    ]
-    for i, (s, c, b, pars) in enumerate(kartlar):
-        x = L + i * (cw + 12)
-        kart(sl, x, UST, cw, ch, dolgu=BEYAZ)
-        ikon(sl, x + 14, UST + 14, s, c, d=30, boyut=15, kalin=True)
-        kart_baslik(sl, x + 52, UST + 18, cw - 64, b, METIN, 15)
-        yazi(sl, x + 14, UST + 54, cw - 28, ch - 58, pars, boyut=12, aralik=4)
-    # alt: önce/sonra birleşik grafik
-    py = UST + ch + 14
-    kart(sl, L, py, W, ALT - py, dolgu=KUM, kenar=None)
-    yazi(sl, L + 18, py + 10, 600, 20, [[(baslik_duzeni(f"{hedef}: günlük iş yükü (saat)"), {"b": True, "renk": TEAL, "boyut": 14})]])
-    lx = L + 520
+    sw = 372
+    y = UST - 4
+
+    def bolum(b, yy):
+        yazi(sl, L, yy, sw, 20, [[(b, {"b": True, "renk": TEAL, "boyut": 15})]])
+        return yy + 22
+
+    y = bolum("Karşılaşılan Planlama Zorluğu", y)
+    yazi(sl, L, y, sw, 66, [[(f"Erken başlama programında {hedef}, kritik yoldaki yazılım işlerinin yanında başka "
+                              f"görevler de aldığı için {len(gunler)} günde ", {}),
+                             (f"{ondalik(maxh, 0)} saate kadar", {"b": True, "renk": KIREMIT}),
+                             (" yükleniyordu; kapasite günde 8 saat.", {})]], boyut=12)
+    y = bolum("Uygulanan Optimizasyon Stratejisi", y + 72)
+    yazi(sl, L, y, sw, 50, "Kritik yolda olmayan ve bolluğu olan işlerin zamanlaması ve iş paylaşımı, iş gücü dağılımını "
+                           "dengelemek için yeniden ayarlandı.", boyut=12)
+    y = bolum("Somut Ayarlamalar", y + 54)
+    nokta_listesi(sl, L, y, sw, 110, [
+        [("Kaydırma: ", {"b": True}), (f"{' ile '.join(kisa(k) if j == 0 else tr_kucuk(kisa(k)[0]) + kisa(k)[1:] for j, k in enumerate(kaydirilan))} işleri bolluk içinde en çok "
+                                        f"{ondalik(kayd_gun, 0)} gün ileri alındı.", {})],
+        [("Devretme: ", {"b": True}), (f"{cumle_basi(adlar(devredilen))} işlerinde {hedef} üzerindeki pay diğer iki "
+                                        "ekip üyesine verildi.", {})]], boyut=12, aralik=6, imge_renk=TEAL)
+    # sağ: önce/sonra grafik
+    GX = L + sw + 24
+    kart(sl, GX, UST - 4, R - GX, ALT - 52 - (UST - 4), dolgu=KUM, kenar=None)
+    yazi(sl, GX + 14, UST + 4, R - GX - 28, 20, [[(f"{hedef}: Günlük İş Yükü (Saat)", {"b": True, "renk": TEAL, "boyut": 13})]])
+    lx = GX + 14
     for i, (c, t) in enumerate([(KUM_KOYU, "Dengeleme öncesi"), (TEAL, "Dengeleme sonrası"), (KIREMIT, "8 saati aşan")]):
-        sekil(sl, MSO_SHAPE.RECTANGLE, lx + i * 125, py + 14, 12, 12, dolgu=c)
-        yazi(sl, lx + i * 125 + 17, py + 11, 108, 18, t, boyut=12)
-    gx0, gx1 = L + 56, R - 20
-    taban, ust = ALT - 34, py + 44
+        sekil(sl, MSO_SHAPE.RECTANGLE, lx + i * 140, UST + 30, 12, 12, dolgu=c)
+        yazi(sl, lx + i * 140 + 17, UST + 27, 120, 18, t, boyut=12)
+    gx0, gx1 = GX + 40, R - 12
+    taban, ust = ALT - 52 - 26, UST + 60
     olcek = (taban - ust) / 12
     for v in (0, 4, 8, 12):
-        yazi(sl, gx0 - 34, taban - v * olcek - 8, 26, 16, str(v), boyut=12, renk=GRI, hiza=PP_ALIGN.RIGHT)
+        yazi(sl, gx0 - 30, taban - v * olcek - 8, 24, 16, str(v), boyut=11, renk=GRI, hiza=PP_ALIGN.RIGHT)
         if v:
             hat(sl, gx0, taban - v * olcek, gx1, taban - v * olcek, renk=KUM_KENAR, kalinlik=0.5)
     hat(sl, gx0, taban, gx1, taban, renk=GRI)
     hat(sl, gx0, taban - 8 * olcek, gx1, taban - 8 * olcek, renk=KIREMIT, kesik=True, kalinlik=1.5)
-    yazi(sl, gx1 - 110, taban - 8 * olcek - 18, 110, 16, [[("kapasite 8 saat", {"renk": KIREMIT, "b": True})]], boyut=12,
+    yazi(sl, gx1 - 110, taban - 8 * olcek - 17, 110, 16, [[("Kapasite 8 saat", {"renk": KIREMIT, "b": True})]], boyut=11,
          hiza=PP_ALIGN.RIGHT)
     gw = (gx1 - gx0) / len(YUK)
-    bw = (gw - 8) / 2
+    bw = (gw - 6) / 2
     k0, k1 = kisi_kolon[hedef]
     for i, r in enumerate(YUK):
-        x = gx0 + i * gw + 4
+        x = gx0 + i * gw + 3
         v0 = sayi(r[k0]) or 0
         v1 = (sayi(r[k1]) or 0) if k1 else 0
         if v0:
             sekil(sl, MSO_SHAPE.RECTANGLE, x, taban - v0 * olcek, bw, v0 * olcek, dolgu=KIREMIT if v0 > 8 else KUM_KOYU)
         if v1:
             sekil(sl, MSO_SHAPE.RECTANGLE, x + bw, taban - v1 * olcek, bw, v1 * olcek, dolgu=KIREMIT if v1 > 8 else TEAL)
-        yazi(sl, gx0 + i * gw, taban + 4, gw, 16, str(r["Gün"]), boyut=12, renk=GRI, hiza=PP_ALIGN.CENTER)
-    ben = hedef == ZAFER  # bu slaytı yükü aşan kişi anlatıyorsa birinci tekil şahıs
+        yazi(sl, gx0 + i * gw, taban + 4, gw, 16, str(r["Gün"]), boyut=11, renk=GRI, hiza=PP_ALIGN.CENTER)
+    yazi(sl, GX, ALT - 42, R - GX, 40, [[("Fayda: ", {"b": True, "renk": YESIL}),
+                                        (f"Günde 8 saati aşan gün sayısı {once_say} → {son_say}; aşırı iş yükü önlendi. "
+                                         "Toplam adam-saat, kritik yol ve proje süresi değişmedi.", {})]], boyut=12)
+    ben = hedef == ZAFER
     notlar(sl, ZAFER, (f"Erken başlama programında ben kritik yoldaki kodlama işlerinin yanında görüşme, test seti ve proje "
                        f"yönetimi dokümanlarında da görevliydim; bu yüzden {len(gunler)} günde 8 saatin üzerine çıkıyordum. "
                        if ben else
@@ -1492,17 +1551,37 @@ def s17_izleme(prs, sl):
     pv = [round(100 * sayi(r["PV kümülatif, TL"]) / bac, 1) for r in KD]
     ev = [sayi(r["EV kümülatif, TL"]) for r in KD]
     ev_var = any(v is not None for v in ev)
-    gh = 250
-    kart(sl, L, UST, W, gh, dolgu=BEYAZ)
+    sw = 372
+    y = UST - 4
+    yazi(sl, L, y, sw, 22, [[("İzleme Metodolojisi", {"b": True, "renk": TEAL, "boyut": 16})]])
+    yazi(sl, L, y + 26, sw, 80, [[("Her ekip üyesi ", {}), ("günlük zaman kaydına", {"b": True}),
+                                  (" faaliyet ve saat girer; ", {}), ("haftalık durum raporlarıyla", {"b": True}),
+                                  (" plan ve gerçekleşen karşılaştırılır. Yapılan işin değeri (kazanılmış değer) planlanan "
+                                   "değer ve harcamayla ölçülür.", {})]], boyut=13)
+    y += 120
+    yazi(sl, L, y, sw, 22, [[("İzleme Sırasında Tespit Edilen Sapma", {"b": True, "renk": TEAL, "boyut": 16})]])
+    nokta_listesi(sl, L, y + 30, sw, ALT - y - 30, [
+        [("Sapma: ", {"b": True}), ("Yazılım ve planlama belgeleri işleri plandan önce başladı (olumlu yönde sapma); "
+                                    "ilk hafta iki plan değişikliği işlendi.", {})],
+        [("Kök Neden: ", {"b": True}), ("Yapay zeka destekli geliştirme işleri hızlandırdı; ücretli API ve görev takibi "
+                                        "ihtiyacı plan değişikliği gerektirdi.", {})],
+        [("Etkilenen Dönem: ", {"b": True}), ("1. hafta (02.12-03.12).", {})],
+        [("Gerçekleşen İlerleme ve Maliyet: ", {"b": True}), yt()]],
+        boyut=13, aralik=8, imge="✱", imge_renk=KIREMIT)
+    # sağ: S-eğrisi
+    GX = L + sw + 24
+    GW = R - GX
+    yazi(sl, GX, UST - 4, GW, 22, [[("Planlanan ve Gerçekleşen İlerleme (S-Eğrisi)", {"b": True, "renk": TEAL, "boyut": 15})]],
+         hiza=PP_ALIGN.CENTER)
     cd = CategoryChartData()
     cd.categories = [r["Tarih"][:5] for r in KD]
     cd.add_series("Planlanan ilerleme", pv)
     if ev_var:
         cd.add_series("Gerçekleşen ilerleme", [round(100 * v / bac, 1) if v is not None else None for v in ev])
-    gf = sl.shapes.add_chart(XL_CHART_TYPE.LINE_MARKERS, Pt(L + 10), Pt(UST + 8), Pt(W - 230), Pt(gh - 14), cd)
+    gf = sl.shapes.add_chart(XL_CHART_TYPE.LINE_MARKERS, Pt(GX), Pt(UST + 22), Pt(GW), Pt(ALT - 64 - (UST + 22)), cd)
     ch = gf.chart
     ch.has_title = False
-    ch.font.size = Pt(12)
+    ch.font.size = Pt(11)
     ch.font.name = FONT
     ch.has_legend = True
     ch.legend.position = XL_LEGEND_POSITION.TOP
@@ -1512,10 +1591,10 @@ def s17_izleme(prs, sl):
     va.maximum_scale, va.minimum_scale, va.major_unit = 100, 0, 25
     va.tick_labels.number_format = '0"%"'
     va.tick_labels.number_format_is_linked = False
-    va.tick_labels.font.size = Pt(12)
+    va.tick_labels.font.size = Pt(11)
     va.major_gridlines.format.line.color.rgb = KUM_KENAR
     va.format.line.fill.background()
-    ch.category_axis.tick_labels.font.size = Pt(12)
+    ch.category_axis.tick_labels.font.size = Pt(10)
     ch.category_axis.format.line.color.rgb = KUM_KOYU
     for i, s in enumerate(ch.plots[0].series):
         c = TEAL if i == 0 else KIREMIT
@@ -1528,45 +1607,18 @@ def s17_izleme(prs, sl):
         s.marker.format.line.color.rgb = c
         if i == 1:
             s.format.line.dash_style = MSO_LINE_DASH_STYLE.DASH
-    # sağ: göstergeler sütunu
-    sx = R - 206
-    kart(sl, sx, UST + 12, 194, gh - 24, dolgu=TEAL, kenar=None)
     son = KD[-1]
-    yazi(sl, sx + 14, UST + 24, 166, gh - 46,
-         [[("Planlanan bütçe", {"renk": TEAL_SOLUK})], [(tl(bac), {"b": True, "renk": BEYAZ, "boyut": 18})],
-          [("Zaman performansı (SPI)", {"renk": TEAL_SOLUK})],
-          [(son["SPI"], {"b": True, "renk": BEYAZ, "boyut": 15}) if son["SPI"] else yt(True, boyut=13)],
-          [("Maliyet performansı (CPI)", {"renk": TEAL_SOLUK})],
-          [(son["CPI"], {"b": True, "renk": BEYAZ, "boyut": 15}) if son["CPI"] else yt(True, boyut=13)],
-          [("1 ve üstü: plana uygun", {"renk": TEAL_SOLUK, "i": True})]], boyut=12, aralik=3)
-    cy = UST + gh + 14
-    cw = (W - 12) / 2
-    kart(sl, L, cy, cw, ALT - cy, dolgu=KUM, kenar=None)
-    kart_baslik(sl, L + 16, cy + 10, cw - 32, "İzleme metodolojisi", TEAL, 14)
-    nokta_listesi(sl, L + 16, cy + 36, cw - 32, ALT - cy - 40, [
-        [("Günlük: ", {"b": True}), ("her ekip üyesi zaman kaydına faaliyet ve saat girer.", {})],
-        [("Haftalık: ", {"b": True}), ("ilerleme yüzdesi, durum raporu, risk güncellemesi.", {})],
-        [("Kazanılmış değer: ", {"b": True}), ("yapılan işin değeri, plan ve harcamayla karşılaştırılır.", {})],
-        [("Kalite: ", {"b": True}), ("her sürüm tarayıcı test betikleri ve ekran görüntüleriyle denetlenir.", {})]],
-        boyut=12, aralik=3, imge_renk=TEAL)
-    x2 = L + cw + 12
-    kart(sl, x2, cy, cw, ALT - cy, dolgu=BEYAZ)
-    kart_baslik(sl, x2 + 16, cy + 10, cw - 32, "İzleme sırasında tespit edilen sapma", KIREMIT, 14)
-    sap = []
-    for p in durum_sapmalari():
-        m = tr_kucuk(p[1][0])
-        if m.startswith("plan değişikliği 2"):
-            p = [p[0], ("kapsama birimler ve görev takibi eklendi.", {})]
-        elif m.startswith("plan değişikliği"):
-            p = [p[0], ("yapay zeka sağlayıcısı Gemini oldu.", {})]
-        sap.append(p)
-    nokta_listesi(sl, x2 + 16, cy + 36, cw - 32, ALT - cy - 40, sap[:3] + [
-        [("Gerçekleşen ilerleme ve maliyet: ", {"b": True}), yt()]], boyut=12, aralik=3)
-    notlar(sl, ZAFER, "İlerlemeyi günlük zaman kaydı ve haftalık durum raporlarıyla izliyoruz. Teal eğri dengelenmiş plana göre "
-           "planlanan kümülatif ilerleme; gerçekleşen eğri zaman kaydındaki saatler ve tamamlanma yüzdelerinden hesaplanıp "
-           "buraya eklenecek. İlk haftada geliştirme ve proje yönetimi dokümanları plandan önce başladı, bu olumlu yönde bir "
-           "sapma; aynı hafta iki plan değişikliği de işlendi ve planlanan eğri güncel bütçeye göre çizildi. "
-           "Proje sonunda SPI ve CPI değerlerini bu slayttan okuyacağız.")
+    k = kart(sl, GX, ALT - 54, GW, 54, dolgu=TEAL, kenar=None, yuvarlak=0.1)
+    kutu_yazi(k, [[("Zaman performansı (SPI): ", {"renk": TEAL_SOLUK}),
+                   (son["SPI"], {"b": True, "renk": BEYAZ}) if son["SPI"] else yt(True),
+                   ("    Maliyet performansı (CPI): ", {"renk": TEAL_SOLUK}),
+                   (son["CPI"], {"b": True, "renk": BEYAZ}) if son["CPI"] else yt(True)],
+                  [("1 ve üstü: Plana uygun · Planlanan bütçe ", {"renk": TEAL_SOLUK, "i": True}),
+                   (tl(bac), {"b": True, "renk": BEYAZ})]], boyut=12, ic=14, dikey=MSO_ANCHOR.MIDDLE, aralik=2)
+    notlar(sl, ZAFER, "İlerlemeyi günlük zaman kaydı ve haftalık durum raporlarıyla izliyoruz. Sağdaki teal eğri planlanan "
+           "kümülatif ilerleme; gerçekleşen eğri zaman kaydı tamamlanınca eklenecek. İlk haftada yazılım ve planlama "
+           "belgeleri işleri plandan önce başladı; bu olumlu yönde bir sapma. Nedeni yapay zeka destekli geliştirme. "
+           "Aynı hafta iki plan değişikliği de işlendi. Proje sonunda SPI ve CPI değerlerini buradan okuyacağız.")
 
 
 # Plan değişikliklerinin slayttaki kısa başlıkları ve ek maddeleri (tam metin: tablo14-degisiklik-kaydi)
@@ -1586,9 +1638,9 @@ def risk_adi(r):
 
 def s18_raporlama(prs, sl):
     baslik(sl, "Proje İlerlemesinin Raporlanması: Şeffaf ve Periyodik Bilgilendirme")
-    etiket(sl, L, UST, W, "Raporlama stratejisi", renk=TEAL)
-    yazi(sl, L, UST + 20, W, 40, "Her hafta sonunda plan ile gerçekleşen karşılaştırılır; durum raporu ekipçe değerlendirilir "
-         "ve gerekirse plan güncellenir. Proje, rapor ve sunumla kapanır.", boyut=14)
+    yazi(sl, L, UST - 4, W, 22, [[("Raporlama Stratejisi", {"b": True, "renk": TEAL, "boyut": 16})]])
+    yazi(sl, L, UST + 22, W, 40, "Proje ekibi, şeffaflığı sağlamak ve plandan sapmaları erken görmek için her hafta sonunda "
+         "durum raporu hazırlar; proje, rapor ve sunumla kapanır.", boyut=14)
     tar, hafta_no = hafta_numaralari()
     hafta_son = {}
     for d, n in zip(tar, hafta_no):
@@ -1597,39 +1649,29 @@ def s18_raporlama(prs, sl):
     for n, d in sorted(hafta_son.items()):
         var = os.path.exists(os.path.join(DURUM, f"hafta-{n}.md"))
         olaylar.append((f"{n}. hafta durum raporu", d.strftime("%d.%m.%Y"), var))
-    olaylar[-1] = ("Kapanış: rapor ve sunum", olaylar[-1][1], False)
-    ty = UST + 140
-    x0, x1 = L + 70, R - 70
+    olaylar[-1] = ("Kapanış: Rapor ve sunum", olaylar[-1][1], False)
+    ty = UST + 150
+    x0, x1 = L + 90, R - 90
     hat(sl, L, ty, R, ty, renk=TEAL_ORTA, kalinlik=3)
     dx = (x1 - x0) / (len(olaylar) - 1)
     for i, (ad, t, var) in enumerate(olaylar):
         x = x0 + i * dx
         son = i == len(olaylar) - 1
-        d = 40 if son else 32
-        ikon(sl, x - d / 2, ty - d / 2, "☰", KIREMIT if son else (YESIL if var else TEAL), d=d, boyut=16 if son else 14)
-        yazi(sl, x - 90, ty + 26, 180, 60, [[(baslik_duzeni(ad), {"b": True})], [(t, {"renk": GRI})],
-                                            [("rapor hazır" if var else "planlandı", {"renk": YESIL if var else GRI, "i": not var})]],
-             boyut=13, hiza=PP_ALIGN.CENTER, aralik=1)
-    cy = ty + 104
-    hat(sl, L, cy - 8, R, cy - 8, renk=KUM_KENAR, kalinlik=1)
-    etiket(sl, L, cy, W, "Her durum raporunda", renk=TEAL)
-    icerik = [("▲", "İlerleme"), ("!", "Sapmalar"), ("◆", f"Riskler ({len(RISK)})"), ("⇄", "Plan değişiklikleri")]
-    cw = W / 4
-    for i, (sem, b) in enumerate(icerik):
-        x = L + i * cw
-        ikon(sl, x, cy + 24, sem, TEAL, d=28, boyut=13)
-        yazi(sl, x + 36, cy + 26, cw - 40, 24, [[(b, {"b": True})]], boyut=14)
-    dy = cy + 74
-    kart(sl, L, dy, W, ALT - dy, dolgu=KUM, kenar=None)
-    yazi(sl, L + 18, dy + 12, W - 36, ALT - dy - 20,
-         [[("Değerlendirme süreci", {"b": True, "renk": TEAL, "boyut": 15})],
+        d = 52 if son else 42
+        ikon(sl, x - d / 2, ty - d / 2, "☰", KIREMIT if son else (YESIL if var else TEAL), d=d, boyut=20 if son else 17)
+        yazi(sl, x - 100, ty + 34, 200, 70, [[(baslik_duzeni(ad), {"b": True})], [(t, {"renk": GRI})],
+                                             [("Rapor hazır" if var else "Planlandı", {"renk": YESIL if var else GRI, "i": not var})]],
+             boyut=14, hiza=PP_ALIGN.CENTER, aralik=1)
+    dy = ALT - 96
+    hat(sl, L, dy - 14, R, dy - 14, renk=KUM_KENAR, kalinlik=1)
+    yazi(sl, L, dy, W, ALT - dy,
+         [[("Değerlendirme Süreci", {"b": True, "renk": TEAL, "boyut": 16})],
           [("Raporlar ekip toplantısında birlikte incelenir; sapma varsa nedeni ve süreye ya da bütçeye etkisi yazılır. "
             "Plan değişikliği gerekiyorsa karar kaydına işlenip zaman planı ve bütçe yeniden hesaplanır.", {})]],
-         boyut=13, aralik=4)
+         boyut=14, aralik=6)
     notlar(sl, ZAFER, "Her hafta sonunda plan ve gerçekleşeni karşılaştıran bir durum raporu hazırlıyoruz; ilk haftanın raporu "
            "hazır, diğerleri takvimde. Her raporda ilerleme yüzdesi, sapmalar, risklerin güncel durumu ve varsa plan "
-           f"değişiklikleri yer alıyor. Toplam {len(RISK)} riski her hafta güncelliyoruz; kapsam kayması riski gerçekleşmiş "
-           "olarak işaretlendi. Proje, rapor ve sunumla kapanacak.")
+           f"değişiklikleri yer alıyor. Toplam {len(RISK)} riski her hafta güncelliyoruz. Proje, rapor ve sunumla kapanacak.")
 
 
 # Değişiklik nedenlerinin slayttaki kısa hali (tam metin: tablo14-degisiklik-kaydi, "Neden")
@@ -1645,7 +1687,7 @@ def s19_guncelleme(prs, sl):
     lw = 330
     by = ALT - 78  # alt bant
     # sol: tespit edilen durum
-    yazi(sl, L, UST, lw, 24, [[("Tespit Edilen Durum", {"b": True, "renk": KIREMIT, "boyut": 17})]])
+    yazi(sl, L, UST, lw, 24, [[("Tespit Edilen Sorun", {"b": True, "renk": KIREMIT, "boyut": 17})]])
     y = UST + 40
     for dk in degs:
         no = str(dk["No"]).strip()
@@ -1692,7 +1734,7 @@ def s19_guncelleme(prs, sl):
 
 
 def s19_sonuclar(prs, sl):
-    baslik(sl, "Proje Sonuçları: Hedefler, Gerçekleşenler ve Kazanımlar")
+    baslik(sl, "Proje Sonuçları: Hedefler, Gerçekleşenler ve Kurumsal Kazanımlar")
     K = {r["Kod"]: r for r in KPI}
     gap = 12
     cw, ch = (W - gap) / 2, 96
@@ -1714,11 +1756,10 @@ def s19_sonuclar(prs, sl):
     kl, yz = sayi(top_gel["Klasik te (PERT), gün"]), sayi(top_gel["YZ destekli plan, gün"])
     gr = sayi(top_gel["Gerçekleşen süre, gün"])
     satirlar = [("Genel Değerlendirme", [yt(), ("  proje sonunda ekipçe yazılacak.", {"renk": GRI})]),
-                ("Kazanım", [("Yapay zeka destekli geliştirme: yazılım işleri klasik tahminde ", {}),
+                ("Kurumsal Kazanım", [("Ekip, yapay zeka destekli geliştirme deneyimi kazandı: Yazılım işleri klasik tahminde ", {}),
                              (f"{ondalik(kl, 1)} iş günü", {"b": True}), (", planda ", {}),
                              (f"{ondalik(yz, 0)} iş günü", {"b": True, "renk": KIREMIT}), ("; gerçekleşen ", {}),
-                             (f"{ondalik(gr, 1 if gr % 1 else 0)} iş günü", {"b": True}) if gr is not None else yt(), (".", {})]),
-                ("Sonraki Adım", [("2. faz: gerçek WhatsApp ve Instagram bağlantısı, ardından gerçek bir işletmede pilot.", {})])]
+                             (f"{ondalik(gr, 1 if gr % 1 else 0)} iş günü", {"b": True}) if gr is not None else yt(), (".", {})])]
     y = UST + 2 * ch + gap + 18
     rh = (ALT - y) / len(satirlar)
     for i, (b, runs) in enumerate(satirlar):
@@ -1729,26 +1770,24 @@ def s19_sonuclar(prs, sl):
     notlar(sl, ZAFER, "Sonuçları dört ana göstergeyle özetliyoruz: süre, bütçe, sınıflandırma doğruluğu ve "
            "yeni işletme kurulum süresi. Ölçülmemiş hiçbir değeri yazmadık; gerçekleşenler test ölçümü, kronometre ve zaman "
            f"kaydı tamamlanınca dolacak. Projenin özgün kazanımı yapay zeka destekli geliştirme: klasik tahminde {ondalik(kl, 1)} "
-           f"iş günü süren yazılım işlerini {ondalik(yz, 0)} iş gününe planladık. Sonraki adım gerçek kanallara bağlanmak ve "
-           "bir işletmede pilot yapmak.")
+           f"iş günü süren yazılım işlerini {ondalik(yz, 0)} iş gününe planladık; bu, ekip için kalıcı bir kazanım.")
 
 
 def s21_tesekkur(prs, sl):
     sekil(sl, MSO_SHAPE.RECTANGLE, 0, 0, 960, 540, dolgu=TEAL)
-    sekil(sl, MSO_SHAPE.RECTANGLE, 72, 132, 48, 4, dolgu=KIREMIT)
-    yazi(sl, 72, 146, 560, 70, [[("Teşekkürler", {"b": True, "renk": BEYAZ, "boyut": 54})]])
-    yazi(sl, 72, 220, 560, 36, [[("Sorular?", {"renk": KUM, "boyut": 24})]])
-    etiket(sl, 72, 300, 300, "Proje ekibi", renk=TEAL_SOLUK)
-    yazi(sl, 72, 320, 400, 80, [[(a, {"renk": BEYAZ})] for a in EKIP], boyut=16, aralik=3)
-    etiket(sl, 72, 410, 300, "Danışman", renk=TEAL_SOLUK)
-    yazi(sl, 72, 430, 400, 24, [[("Doç. Dr. Ayberk Soyer", {"renk": BEYAZ})]], boyut=16)
+    sekil(sl, MSO_SHAPE.RECTANGLE, 72, 140, 48, 4, dolgu=KIREMIT)
+    yazi(sl, 72, 154, 560, 70, [[("Teşekkürler", {"b": True, "renk": BEYAZ, "boyut": 54})]])
+    etiket(sl, 72, 260, 300, "Proje ekibi", renk=TEAL_SOLUK)
+    yazi(sl, 72, 280, 400, 80, [[(a, {"renk": BEYAZ})] for a in EKIP], boyut=18, aralik=3)
+    etiket(sl, 72, 384, 300, "Proje danışmanı", renk=TEAL_SOLUK)
+    yazi(sl, 72, 404, 400, 24, [[("Doç. Dr. Ayberk Soyer", {"renk": BEYAZ})]], boyut=18)
     yazi(sl, 72, 488, 600, 20, [[("Esnaf Asistanı · ITY530 Proje Yönetimi · Grup 9", {"renk": TEAL_SOLUK})]], boyut=12)
     balon_motifi(sl, 640, 190, olcek=1.6, renk1=KUM, renk2=KIREMIT, nokta=TEAL)
     notlar(sl, ZAFER, "Dinlediğiniz için teşekkür ederiz. Esnaf Asistanı'nı üç kişilik bir ekip olarak, gerçek bir proje "
            "gibi planlayıp yürüttük. Sorularınızı memnuniyetle yanıtlarız.")
 
 
-SLAYTLAR = [s01_kapak, s02_yapilabilirlik, s03_amac, s04_kapsam, s06_wbs, s07_iliskiler, s08_sureler,
+SLAYTLAR = [s01_kapak, s02_yapilabilirlik, s03_amac, s04_kapsam, s06_wbs, s07_iliskiler, s08_sureler, s08b_takvim,
             s09_zaman, s10_gantt, s11_isgucu, s12_kaynak, s13_butce, s14_dengeleme, s15_kpi,
             s17_izleme, s18_raporlama, s19_guncelleme, s19_sonuclar, s21_tesekkur]
 
