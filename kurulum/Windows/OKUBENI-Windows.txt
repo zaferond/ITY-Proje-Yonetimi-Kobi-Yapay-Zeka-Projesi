@@ -1,0 +1,48 @@
+﻿Esnaf Asistanı - Windows kurulumu
+=================================
+
+Bu klasörde üç dosya vardır:
+  esnafasistani.html           Uygulamanın kendisi (tek dosya)
+  Esnaf Asistani Kurulum.bat   Kurulum ve ilk açılış
+  Esnaf Asistani.bat           Yalnız açar (kurulumdan sonra isteğe bağlı)
+
+Gerekenler
+  - Windows 10 veya 11
+  - Google Chrome ya da Microsoft Edge (Edge Windows'ta hazır gelir)
+  - İnternet bağlantısı ve bir Google Gemini API anahtarı (ücretsiz)
+  - Yönetici izni GEREKMEZ.
+
+Kurulum
+  1. Zip dosyasını açmadan çalıştırmayın: zip'e sağ tıklayın > "Tümünü ayıkla".
+  2. Çıkan klasörde "Esnaf Asistani Kurulum.bat" dosyasına çift tıklayın.
+     Windows "Bilgisayarınız korundu" uyarısı verirse: "Ek bilgi" > "Yine de çalıştır".
+  3. Kurulum şunları yapar:
+     - Masaüstünüzde KobiYapayZekaProjesi klasörünü oluşturur (masaüstü OneDrive'daysa oraya).
+     - esnafasistani.html dosyasını bu klasöre kopyalar. Dosya zaten varsa ve farklıysa
+       güncellemek isteyip istemediğinizi sorar.
+     - Masaüstüne "Esnaf Asistanı" kısayolunu koyar ve uygulamayı açar.
+     Verileriniz (veritabani.json, yedek klasörü, anahtar.json) hiçbir zaman silinmez
+     ya da değiştirilmez.
+  4. Uygulama açılınca "Klasörü Seç" düğmesiyle masaüstündeki KobiYapayZekaProjesi
+     klasörünü seçin ve tarayıcının izin sorusuna "Dosyaları düzenle"/"İzin ver" deyin.
+  5. Admin > Yapay zeka sağlayıcısı bölümüne Gemini API anahtarınızı yapıştırıp Kaydet'e,
+     sonra "Bağlantıyı Test Et"e basın.
+
+Gemini API anahtarı
+  aistudio.google.com adresinde Google hesabınızla oturum açın > "Get API key" >
+  "Create API key". Anahtar "AIza" ile başlar.
+  Ücretsiz katmanda dakikalık ve günlük istek sınırı vardır; ayrıca gönderilen mesajlar
+  Google tarafından ürün geliştirmede kullanılabilir. Yalnız uydurma/anonim veri kullanın.
+
+Sonraki açılışlar
+  Masaüstündeki "Esnaf Asistanı" kısayoluna çift tıklayın.
+
+Güncelleme
+  Yeni sürüm klasörüyle "Esnaf Asistani Kurulum.bat" dosyasını yeniden çalıştırın ve
+  güncelleme sorusuna E deyin. Verileriniz korunur.
+
+Sorun olursa
+  - "Chrome veya Edge bulunamadı": Microsoft Edge'i Microsoft'un sitesinden yeniden kurun.
+  - Kısayol açılmıyorsa: masaüstündeki KobiYapayZekaProjesi klasöründeki
+    esnafasistani.html dosyasını Chrome ya da Edge'e sürükleyin.
+  - Safari ve Firefox desteklenmez (klasöre kayıt için gereken özellik yok).

@@ -1,0 +1,9 @@
+{
+  "profilId": "pastane",
+  "aciklama": "Yer tutucu: uydurma mesajlar; gerçek kişi verisi yok.",
+  "ornekler": [
+    { "id": "pastane-01", "zaman": "2026-12-03T10:15:00+03:00", "metin": "Merhaba cumartesi 15 kişilik çikolatalı pasta istiyorum üstüne İyi ki doğdun Ece yazsın", "beklenen": { "tur": "siparis", "bilgiler": { "urun": "Çikolatalı Yaş Pasta", "adet": 1, "tarih": "2026-12-05" }, "eksik_bilgiler": ["saat"] }, "zorluk": "kolay" },
+    { "id": "pastane-02", "zaman": "2026-12-03T11:00:00+03:00", "metin": "Glutensiz pastanız var mı?", "beklenen": { "tur": "soru", "bilgiler": {}, "eksik_bilgiler": [] }, "zorluk": "kolay" },
+    { "id": "pastane-03", "zaman": "2026-12-03T12:30:00+03:00", "metin": "dün aldığım pasta bayattı çok üzüldüm", "beklenen": { "tur": "sikayet", "bilgiler": {}, "eksik_bilgiler": [] }, "zorluk": "orta" }
+  ]
+}

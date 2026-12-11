@@ -1,0 +1,12 @@
+{
+  "name": "esnaf-asistani-test",
+  "private": true,
+  "description": "Esnaf Asistanı tarayıcı doğrulama betikleri (yerel Chrome + playwright-core; tarayıcı indirmez).",
+  "type": "module",
+  "scripts": {
+    "test": "node hepsini-calistir.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.48.2"
+  }
+}

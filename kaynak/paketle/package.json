@@ -1,0 +1,12 @@
+{
+  "name": "esnaf-asistani-paketle",
+  "private": true,
+  "description": "@anthropic-ai/sdk'yı tarayıcı IIFE paketine çevirir (kaynak/lib/anthropic-sdk.js, global AnthropicSDK).",
+  "scripts": {
+    "paketle": "esbuild giris.js --bundle --format=iife --global-name=AnthropicSDK --platform=browser --target=chrome110 --minify --legal-comments=eof --outfile=../lib/anthropic-sdk.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.16.0",
+    "esbuild": "0.28.2"
+  }
+}

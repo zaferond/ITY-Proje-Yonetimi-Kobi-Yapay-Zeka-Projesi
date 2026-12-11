@@ -1,0 +1,2 @@
+Geliştiricinin yer tutucu verisi (VERI_SOZLESMESI.md'ye uygun küçük örnekler).
+build.py yalnız veri/ altında ilgili dosya yoksa bunları gömer. Asıl veri analistin veri/ klasöründedir.

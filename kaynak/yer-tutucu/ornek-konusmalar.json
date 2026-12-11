@@ -1,0 +1,16 @@
+{
+  "musteriler": [
+    { "id": "c-001", "profilId": "pastane", "ad": "Ayşe K.", "renk": "#6b8afd" },
+    { "id": "c-002", "profilId": "pastane", "ad": "Burak T.", "renk": "#e07a5f" },
+    { "id": "c-003", "profilId": "butik", "ad": "Selin A.", "renk": "#3d9970" }
+  ],
+  "mesajlar": [
+    { "id": "m-000001", "profilId": "pastane", "musteriId": "c-002", "yon": "gelen", "metin": "Glutensiz pastanız var mı acaba?", "zaman": "2026-12-02T09:12:00+03:00", "talepId": "t-000001" },
+    { "id": "m-000002", "profilId": "pastane", "musteriId": "c-002", "yon": "giden", "metin": "Merhaba Burak Bey, glutensiz pastalarımızı 3 gün önceden siparişle hazırlıyoruz. Hangi gün için düşünüyorsunuz? Tatlı Köşe", "zaman": "2026-12-02T09:20:00+03:00", "talepId": "t-000001" },
+    { "id": "m-000003", "profilId": "butik", "musteriId": "c-003", "yon": "gelen", "metin": "Keten gömleğin M bedeni mavi renkte var mı?", "zaman": "2026-12-02T10:05:00+03:00", "talepId": "t-000002" }
+  ],
+  "talepler": [
+    { "id": "t-000001", "profilId": "pastane", "musteriId": "c-002", "mesajIdleri": ["m-000001", "m-000002"], "tur": "soru", "ozet": "Glutensiz pasta var mı sorusu", "bilgiler": { "urun": null, "adet": null, "tarih": null, "saat": null }, "eksikBilgiler": [], "aciliyet": "dusuk", "durum": "yanitlandi", "cevapOnerisi": "Merhaba Burak Bey, glutensiz pastalarımızı 3 gün önceden siparişle hazırlıyoruz. Hangi gün için düşünüyorsunuz? Tatlı Köşe", "gonderilenCevap": "Merhaba Burak Bey, glutensiz pastalarımızı 3 gün önceden siparişle hazırlıyoruz. Hangi gün için düşünüyorsunuz? Tatlı Köşe", "olusturma": "2026-12-02T09:12:00+03:00", "guncelleme": "2026-12-02T09:20:00+03:00", "ai": { "model": "ornek-veri" } },
+    { "id": "t-000002", "profilId": "butik", "musteriId": "c-003", "mesajIdleri": ["m-000003"], "tur": "soru", "ozet": "Keten gömlek M beden mavi stok sorusu", "bilgiler": { "urun": "Keten Gömlek", "adet": null, "tarih": null, "saat": null, "beden": "M", "renk": "mavi" }, "eksikBilgiler": [], "aciliyet": "dusuk", "durum": "yeni", "cevapOnerisi": "Merhaba Selin Hanım, Keten Gömlek M beden mavi renkte mevcuttur. Sipariş vermek isterseniz teslimat adresinizi paylaşabilirsiniz. Mavi Askı", "gonderilenCevap": null, "olusturma": "2026-12-02T10:05:00+03:00", "guncelleme": "2026-12-02T10:05:00+03:00", "ai": { "model": "ornek-veri" } }
+  ]
+}

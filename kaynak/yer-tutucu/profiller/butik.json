@@ -1,0 +1,30 @@
+{
+  "id": "butik",
+  "ad": "Mavi Askı Butik (yer tutucu)",
+  "sektor": "Giyim butiği",
+  "tanitim": "Kadın giyim butiği; mağaza ve kargo ile satış.",
+  "ton": "kurumsal",
+  "imza": "Mavi Askı",
+  "calismaSaatleri": "Her gün 10:00–21:00",
+  "katalog": [
+    { "ad": "Keten Gömlek", "fiyat": "890 TL", "aciklama": "Yüzde yüz keten", "secenekler": "S, M, L; beyaz, mavi" },
+    { "ad": "Yüksek Bel Pantolon", "fiyat": "1.190 TL", "aciklama": "Kumaş pantolon", "secenekler": "36–44; siyah, bej" }
+  ],
+  "talepTurleri": [
+    { "kod": "siparis", "ad": "Sipariş", "aciklama": "Ürün satın alma isteği" },
+    { "kod": "soru", "ad": "Soru", "aciklama": "Bilgi soruları" },
+    { "kod": "sikayet", "ad": "Şikâyet", "aciklama": "Memnuniyetsizlik" },
+    { "kod": "iade", "ad": "İade", "aciklama": "İade isteği" },
+    { "kod": "diger", "ad": "Diğer", "aciklama": "Diğer mesajlar" },
+    { "kod": "beden_degisimi", "ad": "Beden Değişimi", "aciklama": "Aynı ürünün başka bedenle değişimi" }
+  ],
+  "sss": [ { "soru": "Kargo kaç günde gelir?", "cevap": "Siparişler 1–3 iş gününde kargoya verilir." } ],
+  "kurallar": [ "Teslimden itibaren 14 gün içinde etiketi sökülmemiş ürün iade edilir.", "İade kargo ücreti müşteriye aittir." ],
+  "toplanacakBilgiler": [
+    { "alan": "urun", "etiket": "Ürün", "turler": ["siparis", "iade", "beden_degisimi"], "zorunlu": true },
+    { "alan": "beden", "etiket": "Beden", "turler": ["siparis", "beden_degisimi"], "zorunlu": true },
+    { "alan": "renk", "etiket": "Renk", "turler": ["siparis"], "zorunlu": false },
+    { "alan": "siparis_no", "etiket": "Sipariş no", "turler": ["iade", "beden_degisimi", "sikayet"], "zorunlu": true },
+    { "alan": "adres", "etiket": "Teslimat adresi", "turler": ["siparis"], "zorunlu": true }
+  ]
+}

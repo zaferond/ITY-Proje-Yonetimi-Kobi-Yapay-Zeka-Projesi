@@ -1,0 +1,380 @@
+{
+  "profilId": "pastane",
+  "aciklama": "Uydurma mesajlar; gerçek kişi verisi yok. Etiketleme kuralları veri/gereksinimler.md Ek A'dadır: sorun bildirimi varsa tür şikayet; belirli ürün+tarih için 'yetişir mi' siparis; tarih yalnız talebin konusu olan ileri tarihli teslim/randevu günü; birden çok üründe urun ve adet ilk ürüne göre; adet, siparişte sayı yoksa tekil ürün için 1.",
+  "ornekler": [
+    {
+      "id": "pastane-01",
+      "zaman": "2026-12-03T10:15:00+03:00",
+      "metin": "Merhaba cumartesi 15 kişilik çikolatalı pasta istiyorum üstüne İyi ki doğdun Ece yazsın",
+      "beklenen": {
+        "tur": "siparis",
+        "bilgiler": { "urun": "Çikolatalı Yaş Pasta", "adet": 1, "tarih": "2026-12-05" },
+        "eksik_bilgiler": ["saat"]
+      },
+      "zorluk": "kolay"
+    },
+    {
+      "id": "pastane-02",
+      "zaman": "2026-12-03T11:40:00+03:00",
+      "metin": "İyi günler, 12 Aralık cumartesi için 20 kişilik frambuazlı beyaz çikolatalı pasta sipariş vermek istiyorum. Saat 14:00 gibi gelip alırım.",
+      "beklenen": {
+        "tur": "siparis",
+        "bilgiler": { "urun": "Frambuazlı Beyaz Çikolatalı Pasta", "adet": 1, "tarih": "2026-12-12" },
+        "eksik_bilgiler": []
+      },
+      "zorluk": "kolay"
+    },
+    {
+      "id": "pastane-03",
+      "zaman": "2026-12-03T18:22:00+03:00",
+      "metin": "glutensiz pastanız var mı? kızım çölyak",
+      "beklenen": {
+        "tur": "soru",
+        "bilgiler": {},
+        "eksik_bilgiler": []
+      },
+      "zorluk": "kolay"
+    },
+    {
+      "id": "pastane-04",
+      "zaman": "2026-12-04T09:05:00+03:00",
+      "metin": "Merhaba yarın sabah 10da 2 kutu kurabiye alabilir miyim? isimli olanlardan",
+      "beklenen": {
+        "tur": "siparis",
+        "bilgiler": { "urun": "Butik Kurabiye Kutusu", "adet": 2, "tarih": "2026-12-05" },
+        "eksik_bilgiler": []
+      },
+      "zorluk": "orta"
+    },
+    {
+      "id": "pastane-05",
+      "zaman": "2026-12-04T13:30:00+03:00",
+      "metin": "Dün aldığım san sebastianın içi çiğ gibiydi, ortası akıyordu. Misafirlerin önünde rezil oldum açıkçası 😡",
+      "beklenen": {
+        "tur": "sikayet",
+        "bilgiler": { "urun": "San Sebastian Cheesecake" },
+        "eksik_bilgiler": []
+      },
+      "zorluk": "orta"
+    },
+    {
+      "id": "pastane-06",
+      "zaman": "2026-12-04T16:10:00+03:00",
+      "metin": "slm fiyat ne kadar",
+      "beklenen": {
+        "tur": "soru",
+        "bilgiler": {},
+        "eksik_bilgiler": []
+      },
+      "zorluk": "zor"
+    },
+    {
+      "id": "pastane-07",
+      "zaman": "2026-12-05T10:00:00+03:00",
+      "metin": "Merhaba, nişanımız için pasta tadımına gelmek istiyoruz. Haftaya salı öğleden sonra müsait misiniz? 2 kişi geleceğiz.",
+      "beklenen": {
+        "tur": "tadim_randevusu",
+        "bilgiler": { "tarih": "2026-12-08" },
+        "eksik_bilgiler": ["saat"]
+      },
+      "zorluk": "orta"
+    },
+    {
+      "id": "pastane-08",
+      "zaman": "2026-12-05T12:45:00+03:00",
+      "metin": "Sipariş verdiğim pastayı iptal etmek istiyorum, kaporamı geri alabilir miyim? 9 aralık teslim olacaktı",
+      "beklenen": {
+        "tur": "iade",
+        "bilgiler": { "tarih": "2026-12-09" },
+        "eksik_bilgiler": []
+      },
+      "zorluk": "orta"
+    },
+    {
+      "id": "pastane-09",
+      "zaman": "2026-12-05T15:20:00+03:00",
+      "metin": "pazar gunu 10 kisilik meyveli pasta olurmu acil 🙏🙏",
+      "beklenen": {
+        "tur": "siparis",
+        "bilgiler": { "urun": "Mevsim Meyveli Yaş Pasta", "adet": 1, "tarih": "2026-12-06" },
+        "eksik_bilgiler": ["saat"]
+      },
+      "zorluk": "zor"
+    },
+    {
+      "id": "pastane-10",
+      "zaman": "2026-12-06T11:00:00+03:00",
+      "metin": "Merhaba! 6'lı cupcake kutusundan 3 tane istiyorum, perşembe öğlen 12:30'da alırım. Üzerleri unicorn temalı olabilir mi?",
+      "beklenen": {
+        "tur": "siparis",
+        "bilgiler": { "urun": "Cupcake Kutusu (6'lı)", "adet": 3, "tarih": "2026-12-10" },
+        "eksik_bilgiler": []
+      },
+      "zorluk": "orta"
+    },
+    {
+      "id": "pastane-11",
+      "zaman": "2026-12-06T17:30:00+03:00",
+      "metin": "Profiterolde fındık var mı? Oğlumun fındık alerjisi var",
+      "beklenen": {
+        "tur": "soru",
+        "bilgiler": { "urun": "Profiterol Kutusu" },
+        "eksik_bilgiler": []
+      },
+      "zorluk": "kolay"
+    },
+    {
+      "id": "pastane-12",
+      "zaman": "2026-12-08T09:40:00+03:00",
+      "metin": "Günaydın, bugün aldığım tartolet tabağında 20 yerine 16 tane vardı. Sayınca fark ettim.",
+      "beklenen": {
+        "tur": "sikayet",
+        "bilgiler": { "urun": "Mini Tartolet Tabağı" },
+        "eksik_bilgiler": []
+      },
+      "zorluk": "kolay"
+    },
+    {
+      "id": "pastane-13",
+      "zaman": "2026-12-08T14:15:00+03:00",
+      "metin": "Merhaba 19 aralık cumartesi kızımın doğum günü, 25-30 kişilik figürlü bir tasarım pasta düşünüyoruz, prenses temalı. Fiyat aralığı nedir, ne zamana kadar sipariş vermem lazım?",
+      "beklenen": {
+        "tur": "siparis",
+        "bilgiler": { "urun": "Butik Tasarım Pasta", "adet": 1, "tarih": "2026-12-19" },
+        "eksik_bilgiler": ["saat"]
+      },
+      "zorluk": "zor"
+    },
+    {
+      "id": "pastane-14",
+      "zaman": "2026-12-08T16:50:00+03:00",
+      "metin": "Pastalarınız kaç gün dayanır? Cumadan alsam pazara kalır mı",
+      "beklenen": {
+        "tur": "soru",
+        "bilgiler": {},
+        "eksik_bilgiler": []
+      },
+      "zorluk": "orta"
+    },
+    {
+      "id": "pastane-15",
+      "zaman": "2026-12-09T10:30:00+03:00",
+      "metin": "Merhaba, düğün pastası için tadım yapıyor musunuz? Yapıyorsanız 12'si cumartesi saat 15:00 uygun mu? Nişanlımla geleceğiz",
+      "beklenen": {
+        "tur": "tadim_randevusu",
+        "bilgiler": { "urun": "Katlı Düğün Pastası", "tarih": "2026-12-12" },
+        "eksik_bilgiler": []
+      },
+      "zorluk": "orta"
+    },
+    {
+      "id": "pastane-16",
+      "zaman": "2026-12-09T13:05:00+03:00",
+      "metin": "Ben geçen hafta çikolatalı pasta sipariş etmiştim, teslimat 40 dk geç geldi, pasta da yamulmuştu. Ücretin bir kısmını iade eder misiniz?",
+      "beklenen": {
+        "tur": "sikayet",
+        "bilgiler": { "urun": "Çikolatalı Yaş Pasta" },
+        "eksik_bilgiler": []
+      },
+      "zorluk": "zor"
+    },
+    {
+      "id": "pastane-17",
+      "zaman": "2026-12-10T11:20:00+03:00",
+      "metin": "Merhabalar, şirketimizin yılbaşı kutlaması için 31 Aralık'a 50 adet isimli kurabiye kutusu fiyatı alabilir miyiz? Logo baskısı yapılıyor mu?",
+      "beklenen": {
+        "tur": "siparis",
+        "bilgiler": { "urun": "Butik Kurabiye Kutusu", "adet": 50, "tarih": "2026-12-31" },
+        "eksik_bilgiler": ["saat"]
+      },
+      "zorluk": "orta"
+    },
+    {
+      "id": "pastane-18",
+      "zaman": "2026-12-10T15:45:00+03:00",
+      "metin": "Kartla ödeme alıyor musunuz yoksa sadece nakit mi?",
+      "beklenen": {
+        "tur": "soru",
+        "bilgiler": {},
+        "eksik_bilgiler": []
+      },
+      "zorluk": "kolay"
+    },
+    {
+      "id": "pastane-19",
+      "zaman": "2026-12-10T19:10:00+03:00",
+      "metin": "Merhaba, pastane ekibinizde iş ilanı var mı? Pastacılık bölümü mezunuyum, CV'mi nereye gönderebilirim?",
+      "beklenen": {
+        "tur": "diger",
+        "bilgiler": {},
+        "eksik_bilgiler": []
+      },
+      "zorluk": "kolay"
+    },
+    {
+      "id": "pastane-20",
+      "zaman": "2026-12-11T10:00:00+03:00",
+      "metin": "Dünkü pasta harikaydı, herkes bayıldı, ellerinize sağlık 💕",
+      "beklenen": {
+        "tur": "diger",
+        "bilgiler": {},
+        "eksik_bilgiler": []
+      },
+      "zorluk": "kolay"
+    },
+    {
+      "id": "pastane-21",
+      "zaman": "2026-12-11T12:30:00+03:00",
+      "metin": "pzt günü 2 tane cheesecake alcam 16 dilim lazım saat 5 gibi",
+      "beklenen": {
+        "tur": "siparis",
+        "bilgiler": { "urun": "San Sebastian Cheesecake", "adet": 2, "tarih": "2026-12-14" },
+        "eksik_bilgiler": []
+      },
+      "zorluk": "zor"
+    },
+    {
+      "id": "pastane-22",
+      "zaman": "2026-12-11T17:05:00+03:00",
+      "metin": "Merhaba, vegan pasta yapıyor musunuz? Bir de teslimat Ataşehir'e var mı?",
+      "beklenen": {
+        "tur": "soru",
+        "bilgiler": {},
+        "eksik_bilgiler": []
+      },
+      "zorluk": "orta"
+    },
+    {
+      "id": "pastane-23",
+      "zaman": "2026-12-12T10:40:00+03:00",
+      "metin": "Tadım randevumu iptal etmem gerekiyor, perşembe 14:00'teydi. Haftaya başka bir gün ayarlayabilir miyiz?",
+      "beklenen": {
+        "tur": "tadim_randevusu",
+        "bilgiler": {},
+        "eksik_bilgiler": ["tarih", "saat"]
+      },
+      "zorluk": "zor"
+    },
+    {
+      "id": "pastane-24",
+      "zaman": "2026-12-12T13:00:00+03:00",
+      "metin": "Yarın için 12 kişilik karamelli fındıklı pasta yetişir mi? Sabah 11'de alırım",
+      "beklenen": {
+        "tur": "siparis",
+        "bilgiler": { "urun": "Karamelli Fındıklı Pasta", "adet": 1, "tarih": "2026-12-13" },
+        "eksik_bilgiler": []
+      },
+      "zorluk": "orta"
+    },
+    {
+      "id": "pastane-25",
+      "zaman": "2026-12-13T11:15:00+03:00",
+      "metin": "Merhaba, cumartesi aldığım meyveli pastanın çileklerinde küf vardı. Fotoğrafını ekledim. Paramı iade etmenizi istiyorum.",
+      "beklenen": {
+        "tur": "sikayet",
+        "bilgiler": { "urun": "Mevsim Meyveli Yaş Pasta" },
+        "eksik_bilgiler": []
+      },
+      "zorluk": "orta"
+    },
+    {
+      "id": "pastane-26",
+      "zaman": "2026-12-15T09:30:00+03:00",
+      "metin": "Merhaba 18 Aralık için verdiğim cupcake siparişini iptal edebilir miyim? Kaporam iade olur mu?",
+      "beklenen": {
+        "tur": "iade",
+        "bilgiler": { "urun": "Cupcake Kutusu (6'lı)", "tarih": "2026-12-18" },
+        "eksik_bilgiler": []
+      },
+      "zorluk": "kolay"
+    },
+    {
+      "id": "pastane-27",
+      "zaman": "2026-12-15T14:20:00+03:00",
+      "metin": "Fotoğraflı pasta yapıyor musunuz? Fiyat farkı ne kadar?",
+      "beklenen": {
+        "tur": "soru",
+        "bilgiler": {},
+        "eksik_bilgiler": []
+      },
+      "zorluk": "kolay"
+    },
+    {
+      "id": "pastane-28",
+      "zaman": "2026-12-16T10:05:00+03:00",
+      "metin": "Cuma akşamı 7 gibi teslim olacak şekilde 30 kişilik çikolatalı pasta + 1 kutu profiterol istiyorum. Adrese teslim, Moda'dayız.",
+      "beklenen": {
+        "tur": "siparis",
+        "bilgiler": { "urun": "Çikolatalı Yaş Pasta", "adet": 1, "tarih": "2026-12-18" },
+        "eksik_bilgiler": []
+      },
+      "zorluk": "zor"
+    },
+    {
+      "id": "pastane-29",
+      "zaman": "2026-12-16T15:00:00+03:00",
+      "metin": "Tadım için cumartesi 11:00'e randevu alabilir miyim? 3 kişiyiz",
+      "beklenen": {
+        "tur": "tadim_randevusu",
+        "bilgiler": { "tarih": "2026-12-19" },
+        "eksik_bilgiler": []
+      },
+      "zorluk": "kolay"
+    },
+    {
+      "id": "pastane-30",
+      "zaman": "2026-12-17T12:10:00+03:00",
+      "metin": "?? dün yazdım cevap yok",
+      "beklenen": {
+        "tur": "sikayet",
+        "bilgiler": {},
+        "eksik_bilgiler": []
+      },
+      "zorluk": "zor"
+    },
+    {
+      "id": "pastane-31",
+      "zaman": "2026-12-17T16:40:00+03:00",
+      "metin": "Merhaba, ambalaj tedarikçisi bir firmayız. Pastaneniz için pasta kutusu ve ambalaj fiyat teklifimizi iletmek isteriz.",
+      "beklenen": {
+        "tur": "diger",
+        "bilgiler": {},
+        "eksik_bilgiler": []
+      },
+      "zorluk": "kolay"
+    },
+    {
+      "id": "pastane-32",
+      "zaman": "2026-12-18T10:20:00+03:00",
+      "metin": "Pazar günü kayınvalidemin doğum günü 🎉 8-10 kişilik bişey lazım ama ne alsam bilemedim, çikolatalı mı meyveli mi siz ne önerirsiniz? Üstüne 'Nice yıllara Nurten Hanım' yazılabilir mi",
+      "beklenen": {
+        "tur": "siparis",
+        "bilgiler": { "tarih": "2026-12-20" },
+        "eksik_bilgiler": ["urun", "saat"]
+      },
+      "zorluk": "zor"
+    },
+    {
+      "id": "pastane-33",
+      "zaman": "2026-12-18T14:30:00+03:00",
+      "metin": "Yarın için sipariş ettiğim karamelli pastayı alamayacağız, yolculuk çıktı. İptal edip ücreti iade edebilir misiniz? Sipariş Selin T. adına",
+      "beklenen": {
+        "tur": "iade",
+        "bilgiler": { "urun": "Karamelli Fındıklı Pasta", "tarih": "2026-12-19" },
+        "eksik_bilgiler": []
+      },
+      "zorluk": "orta"
+    },
+    {
+      "id": "pastane-34",
+      "zaman": "2026-12-17T10:00:00+03:00",
+      "metin": "Merhaba, 40 adet makaron yaptırmak istiyorum, pazar günü 13:00'te alırım. Renkleri pastel olsun",
+      "beklenen": {
+        "tur": "siparis",
+        "bilgiler": { "urun": "Makaron", "adet": 40, "tarih": "2026-12-20" },
+        "eksik_bilgiler": []
+      },
+      "zorluk": "orta"
+    }
+  ]
+}

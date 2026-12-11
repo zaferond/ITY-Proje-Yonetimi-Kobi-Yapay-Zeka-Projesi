@@ -1,0 +1,128 @@
+{
+  "id": "pastane",
+  "ad": "Tarçın Sokak Pastanesi",
+  "sektor": "Pastane",
+  "tanitim": "Kadıköy Moda'da butik pasta ve tatlı atölyesi. Yaş pastalar, tasarım ve katlı düğün pastaları, kurabiye ve kutu tatlılar hazırlıyoruz. Gel-al ve Kadıköy, Üsküdar, Ataşehir, Maltepe içine teslimat yapıyoruz. (Uydurma işletme.)",
+  "ton": "samimi",
+  "imza": "Tarçın Sokak Pastanesi",
+  "calismaSaatleri": "Salı–Pazar 09:00–20:00 (Pazartesi kapalı)",
+  "katalog": [
+    {
+      "ad": "Çikolatalı Yaş Pasta",
+      "fiyat": "1.450 TL (8–10 kişilik)",
+      "aciklama": "Kakaolu pandispanya, bitter çikolatalı krema ve çikolata parçaları. Diğer boylar: 12–15 kişilik 2.050 TL, 16–20 kişilik 2.700 TL, 25–30 kişilik 3.900 TL.",
+      "secenekler": "8–10, 12–15, 16–20, 25–30 kişilik"
+    },
+    {
+      "ad": "Frambuazlı Beyaz Çikolatalı Pasta",
+      "fiyat": "1.650 TL (8–10 kişilik)",
+      "aciklama": "Beyaz çikolatalı krema ve frambuaz sosu. Diğer boylar: 12–15 kişilik 2.300 TL, 16–20 kişilik 3.000 TL.",
+      "secenekler": "8–10, 12–15, 16–20 kişilik"
+    },
+    {
+      "ad": "Karamelli Fındıklı Pasta",
+      "fiyat": "1.550 TL (8–10 kişilik)",
+      "aciklama": "Ev yapımı karamel sos ve kavrulmuş fındık. Fındık içerir. Diğer boylar: 12–15 kişilik 2.200 TL, 16–20 kişilik 2.850 TL.",
+      "secenekler": "8–10, 12–15, 16–20 kişilik"
+    },
+    {
+      "ad": "Mevsim Meyveli Yaş Pasta",
+      "fiyat": "1.400 TL (8–10 kişilik)",
+      "aciklama": "Vanilyalı krema ve mevsim meyveleri (aralıkta çilek, muz, kivi, portakal). Diğer boylar: 12–15 kişilik 1.950 TL, 16–20 kişilik 2.600 TL.",
+      "secenekler": "8–10, 12–15, 16–20 kişilik"
+    },
+    {
+      "ad": "Butik Tasarım Pasta",
+      "fiyat": "3.200 TL'den başlar (10–12 kişilik)",
+      "aciklama": "Şeker hamuru kaplı, temalı ve figürlü özel tasarım pasta. Kesin fiyat tema ve figür sayısına göre verilir. En az 3 gün önceden sipariş.",
+      "secenekler": "10–12, 15–20, 25–30 kişilik; tema ve figüre göre"
+    },
+    {
+      "ad": "Katlı Düğün Pastası",
+      "fiyat": "8.500 TL'den başlar (50 kişilik, 2 kat)",
+      "aciklama": "Düğün, nişan ve kına için katlı pasta. En az 10 gün önceden sipariş; öncesinde tadım randevusu önerilir.",
+      "secenekler": "50, 80, 120 kişilik; 2–4 kat"
+    },
+    {
+      "ad": "San Sebastian Cheesecake",
+      "fiyat": "1.300 TL (8 dilim)",
+      "aciklama": "Üstü yanık, ortası akışkan kıvamda (bu kıvam ürünün özelliğidir). Vitrinde dilim satışı 190 TL.",
+      "secenekler": "Bütün (8 dilim) veya dilim"
+    },
+    {
+      "ad": "Glutensiz Limonlu Kek",
+      "fiyat": "650 TL (6–8 dilim)",
+      "aciklama": "Glutensiz unla hazırlanır. Aynı mutfakta üretildiği için eser miktarda gluten içerebilir.",
+      "secenekler": "Tek boy"
+    },
+    {
+      "ad": "Profiterol Kutusu",
+      "fiyat": "480 TL (500 g)",
+      "aciklama": "Çikolata soslu profiterol. Fındık içermez, ancak fındık işlenen mutfakta hazırlanır. 1 kg kutu 900 TL.",
+      "secenekler": "500 g, 1 kg"
+    },
+    {
+      "ad": "Butik Kurabiye Kutusu",
+      "fiyat": "420 TL (12 adet)",
+      "aciklama": "Tereyağlı süslemeli kurabiyeler. İsim veya logo baskısı kutu başına +60 TL. 24'lü kutu 800 TL.",
+      "secenekler": "12'li, 24'lü; isim veya logo baskılı"
+    },
+    {
+      "ad": "Cupcake Kutusu (6'lı)",
+      "fiyat": "560 TL (6 adet)",
+      "aciklama": "Vanilyalı veya çikolatalı cupcake. Temalı süsleme kutu başına +120 TL.",
+      "secenekler": "Vanilyalı, çikolatalı, karışık; temalı süsleme"
+    },
+    {
+      "ad": "Mini Tartolet Tabağı",
+      "fiyat": "950 TL (20 adet)",
+      "aciklama": "Limonlu, frambuazlı ve çikolatalı karışık mini tartoletler.",
+      "secenekler": "20 adet"
+    }
+  ],
+  "talepTurleri": [
+    { "kod": "siparis", "ad": "Sipariş", "aciklama": "Pasta, tatlı veya kutu ürün satın alma ya da özel sipariş isteği. Belirli ürün ve tarih için 'yetişir mi, alabilir miyim' soruları da siparişe girer.", "birim": "mutfak" },
+    { "kod": "soru", "ad": "Soru", "aciklama": "Ürün, fiyat, içerik, alerjen, teslimat veya ödeme hakkında bilgi sorusu.", "birim": null },
+    { "kod": "sikayet", "ad": "Şikayet", "aciklama": "Ürün kalitesi, eksik ürün, gecikme veya hizmetle ilgili sorun bildirimi (para iadesi istense bile).", "birim": "yonetim" },
+    { "kod": "iade", "ad": "İade / iptal", "aciklama": "Sorun bildirmeden sipariş iptali, kapora veya ücret iadesi isteği.", "birim": "satis" },
+    { "kod": "diger", "ad": "Diğer", "aciklama": "Teşekkür, iş başvurusu, tedarikçi teklifi gibi başka türe girmeyen mesajlar.", "birim": null },
+    { "kod": "tadim_randevusu", "ad": "Tadım randevusu", "aciklama": "Düğün, nişan veya tasarım pastası için tadım randevusu alma, değiştirme ya da iptal etme.", "birim": "satis" }
+  ],
+  "birimler": [
+    { "kod": "mutfak", "ad": "Üretim Mutfağı", "aciklama": "Pasta, tatlı ve kutu ürünlerin hazırlanması; pasta yazısı ve süsleme." },
+    { "kod": "paket_teslimat", "ad": "Paketleme ve Teslimat", "aciklama": "Ürünlerin kutulanması, gel-al için hazır edilmesi ve adrese teslimat (Kadıköy, Üsküdar, Ataşehir, Maltepe)." },
+    { "kod": "satis", "ad": "Satış ve Kasa", "aciklama": "Kapora ve ödeme takibi, tadım randevuları, iptal ve kapora iadesi." },
+    { "kod": "yonetim", "ad": "İşletme Sahibi", "aciklama": "Şikayetler, değişim ve ücret iadesi kararları, kurumsal teklifler." }
+  ],
+  "sss": [
+    { "soru": "Glutensiz pastanız var mı?", "cevap": "Glutensiz Limonlu Kek her gün vitrinimizde. Glutensiz çikolatalı veya meyveli yaş pastayı en az 3 gün önceden siparişle hazırlıyoruz (%20 fiyat farkı). Aynı mutfakta çalıştığımız için eser miktarda gluten içerebilir; çölyak hastaları için bunu mutlaka belirtiyoruz." },
+    { "soru": "Vegan ya da şekersiz pasta yapıyor musunuz?", "cevap": "Vegan çikolatalı pastayı en az 3 gün önceden siparişle yapıyoruz (8–10 kişilik 1.700 TL). Tamamen şekersiz ürünümüz yok; daha az şekerli meyveli pasta hazırlayabiliyoruz." },
+    { "soru": "Kaç gün önceden sipariş vermem gerekiyor?", "cevap": "Yaş pastalar en az 2 gün, tasarım pastalar en az 3 gün, katlı düğün pastaları en az 10 gün önceden. Vitrin ürünleri (cheesecake, kek, profiterol, tartolet) stok varsa aynı gün alınabilir." },
+    { "soru": "Teslimat yapıyor musunuz?", "cevap": "Kadıköy ve Üsküdar'a 150 TL, Ataşehir ve Maltepe'ye 250 TL; 2.000 TL ve üzeri siparişlerde teslimat ücretsiz. Teslimat 10:00–19:00 arası, 1 saatlik zaman aralığıyla yapılır. Diğer ilçelere teslimatımız yok." },
+    { "soru": "Hangi ödeme yöntemlerini kabul ediyorsunuz?", "cevap": "Nakit, kredi/banka kartı ve havale/EFT. Özel siparişlerde %30 kapora alıyoruz." },
+    { "soru": "Fotoğraflı pasta yapıyor musunuz?", "cevap": "Evet, yenilebilir kağıda fotoğraf baskısı +250 TL. Fotoğrafı buradan gönderebilirsiniz." },
+    { "soru": "Pastalar ne kadar dayanır?", "cevap": "Buzdolabında (+4 °C) 2 gün. Meyveli pastaların 1 gün içinde tüketilmesini öneriyoruz." },
+    { "soru": "Ürünlerinizde hangi alerjenler var?", "cevap": "Ürünlerimizde süt, yumurta, gluten ve fındık bulunabilir. Karamelli Fındıklı Pasta fındık içerir. Tüm ürünler aynı mutfakta hazırlandığı için eser miktar alerjen içerebilir." },
+    { "soru": "Tadım randevusu nasıl alınır?", "cevap": "Katlı düğün ve tasarım pastaları için Salı–Cumartesi 11:00–17:00 arası, 30 dakikalık tadım yapıyoruz. 3 çeşit tadılır, en fazla 3 kişi katılabilir. Tadım ücreti 400 TL; sipariş verirseniz pasta ücretinden düşülür." },
+    { "soru": "Dilim pasta satıyor musunuz?", "cevap": "Evet, vitrinde günlük dilim pastalar 160–190 TL arası." }
+  ],
+  "kurallar": [
+    "Yaş pasta siparişleri teslim gününden en az 2 gün önce verilir; tasarım pastalar en az 3 gün, katlı düğün pastaları en az 10 gün önceden.",
+    "Pazartesi kapalıyız; pazartesi teslimat ve gel-al yapılmaz.",
+    "Özel siparişler %30 kapora ile kesinleşir; kapora alınmadan siparişe 'onaylandı' denmez.",
+    "İptalde teslimden 48 saat öncesine kadar kapora iade edilir; 48 saatten az kaldıysa kapora iade edilmez.",
+    "Teslimat yalnız Kadıköy, Üsküdar, Ataşehir ve Maltepe'ye, 10:00–19:00 arası yapılır.",
+    "Pasta yazısı ücretsizdir, en fazla 30 karakter olur.",
+    "Şikayette önce özür dilenir ve fotoğraf istenir; değişim veya ücret iadesi kararını işletme sahibi verir, cevapta söz verilmez.",
+    "Profilde olmayan fiyat, ürün, stok veya indirim bilgisi uydurulmaz; 'kontrol edip size dönüyoruz' denir."
+  ],
+  "toplanacakBilgiler": [
+    { "alan": "urun", "etiket": "Ürün", "turler": ["siparis"], "zorunlu": true },
+    { "alan": "adet", "etiket": "Adet", "turler": ["siparis"], "zorunlu": false },
+    { "alan": "tarih", "etiket": "Teslim / randevu tarihi", "turler": ["siparis", "tadim_randevusu"], "zorunlu": true },
+    { "alan": "saat", "etiket": "Teslim / randevu saati", "turler": ["siparis", "tadim_randevusu"], "zorunlu": true },
+    { "alan": "kisi_sayisi", "etiket": "Kişi sayısı", "turler": ["siparis", "tadim_randevusu"], "zorunlu": false },
+    { "alan": "pasta_yazisi", "etiket": "Pasta yazısı", "turler": ["siparis"], "zorunlu": false },
+    { "alan": "teslimat_sekli", "etiket": "Teslimat şekli (gel-al / adrese teslim)", "turler": ["siparis"], "zorunlu": false }
+  ]
+}

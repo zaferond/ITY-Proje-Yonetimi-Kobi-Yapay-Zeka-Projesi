@@ -1,0 +1,17 @@
+.venv/
+.DS_Store
+kaynak/node_modules/
+kaynak/test/node_modules/
+kaynak/test/cikti-*/
+*.lock.json
+anahtar.json
+kaynak/paketle/node_modules/
+!kaynak/test/cikti-ekranlar/
+
+# Dersin örnek rapor ve sunumu (ders materyali; repoya konmaz)
+referans/Proje Yönetimi-Dönem Projesi.pdf
+referans/Proje Yönetimi-Dönem Projesi Sunumu.pdf
+.claude/settings.local.json
+__pycache__/
+_gecici/
+~$*

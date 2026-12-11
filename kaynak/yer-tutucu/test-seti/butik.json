@@ -1,0 +1,8 @@
+{
+  "profilId": "butik",
+  "aciklama": "Yer tutucu: uydurma mesajlar; gerçek kişi verisi yok.",
+  "ornekler": [
+    { "id": "butik-01", "zaman": "2026-12-03T10:15:00+03:00", "metin": "Geçen hafta aldığım keten gömleği iade etmek istiyorum, sipariş no 4512", "beklenen": { "tur": "iade", "bilgiler": { "urun": "Keten Gömlek" }, "eksik_bilgiler": [] }, "zorluk": "kolay" },
+    { "id": "butik-02", "zaman": "2026-12-03T11:00:00+03:00", "metin": "2 tane siyah yüksek bel pantolon 38 beden alabilir miyim", "beklenen": { "tur": "siparis", "bilgiler": { "urun": "Yüksek Bel Pantolon", "adet": 2 }, "eksik_bilgiler": ["adres"] }, "zorluk": "kolay" }
+  ]
+}

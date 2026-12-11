@@ -1,0 +1,30 @@
+{
+  "id": "pastane",
+  "ad": "Tatlı Köşe Pastanesi (yer tutucu)",
+  "sektor": "Pastane",
+  "tanitim": "Mahalle pastanesi; yaş pasta, kurabiye ve özel tasarım pastalar hazırlar.",
+  "ton": "samimi",
+  "imza": "Tatlı Köşe",
+  "calismaSaatleri": "Salı–Pazar 09:00–20:00",
+  "katalog": [
+    { "ad": "Çikolatalı Yaş Pasta", "fiyat": "1.250 TL (8–10 kişilik)", "aciklama": "Bitter çikolata kremalı", "secenekler": "8, 12, 16, 20 kişilik" },
+    { "ad": "Meyveli Yaş Pasta", "fiyat": "1.150 TL (8–10 kişilik)", "aciklama": "Mevsim meyveli", "secenekler": "8, 12, 16 kişilik" }
+  ],
+  "talepTurleri": [
+    { "kod": "siparis", "ad": "Sipariş", "aciklama": "Ürün satın alma veya özel sipariş isteği" },
+    { "kod": "soru", "ad": "Soru", "aciklama": "Ürün, fiyat, çalışma saati gibi bilgi soruları" },
+    { "kod": "sikayet", "ad": "Şikâyet", "aciklama": "Ürün veya hizmetten memnuniyetsizlik" },
+    { "kod": "iade", "ad": "İade", "aciklama": "İade veya iptal isteği" },
+    { "kod": "diger", "ad": "Diğer", "aciklama": "Yukarıdakilere uymayan mesajlar" },
+    { "kod": "tadim_randevusu", "ad": "Tadım Randevusu", "aciklama": "Düğün/nişan pastası için tadım randevusu" }
+  ],
+  "sss": [ { "soru": "Glutensiz pastanız var mı?", "cevap": "Glutensiz pasta 3 gün önceden siparişle hazırlanır." } ],
+  "kurallar": [ "Özel pasta siparişleri en az 2 gün önceden verilir.", "Pazartesi kapalıyız." ],
+  "toplanacakBilgiler": [
+    { "alan": "urun", "etiket": "Ürün", "turler": ["siparis"], "zorunlu": true },
+    { "alan": "tarih", "etiket": "Teslim tarihi", "turler": ["siparis", "tadim_randevusu"], "zorunlu": true },
+    { "alan": "saat", "etiket": "Teslim saati", "turler": ["siparis", "tadim_randevusu"], "zorunlu": true },
+    { "alan": "kisi_sayisi", "etiket": "Kişi sayısı", "turler": ["siparis"], "zorunlu": true },
+    { "alan": "pasta_yazisi", "etiket": "Pasta yazısı", "turler": ["siparis"], "zorunlu": false }
+  ]
+}

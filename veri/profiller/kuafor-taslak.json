@@ -1,0 +1,46 @@
+{
+  "id": "kuafor",
+  "ad": "Ayna Saç Tasarım",
+  "sektor": "Kuaför",
+  "tanitim": "Beşiktaş'ta kadın ve erkek kuaförü. Kesim, fön, boya ve bakım hizmetleri; randevuyla çalışıyoruz. (Uydurma işletme; demoda canlı girilecek taslak.)",
+  "ton": "samimi",
+  "imza": "Ayna Saç Tasarım",
+  "calismaSaatleri": "Salı–Pazar 10:00–20:00 (Pazartesi kapalı)",
+  "katalog": [
+    { "ad": "Kadın Saç Kesimi", "fiyat": "900 TL", "aciklama": "Yıkama ve fön dahil, yaklaşık 45 dk.", "secenekler": "Kısa, orta, uzun saç" },
+    { "ad": "Fön", "fiyat": "450 TL", "aciklama": "Yıkama dahil, yaklaşık 30 dk.", "secenekler": "Düz, dalgalı" },
+    { "ad": "Dip Boya", "fiyat": "1.600 TL", "aciklama": "Yaklaşık 90 dk, fön dahil.", "secenekler": "" },
+    { "ad": "Balyaj", "fiyat": "4.500 TL'den başlar", "aciklama": "Saç uzunluğuna göre fiyat verilir, yaklaşık 3 saat.", "secenekler": "Orta, uzun saç" },
+    { "ad": "Keratin Bakım", "fiyat": "3.000 TL", "aciklama": "Yaklaşık 2 saat.", "secenekler": "" },
+    { "ad": "Erkek Saç Kesimi", "fiyat": "600 TL", "aciklama": "Yıkama dahil, yaklaşık 30 dk.", "secenekler": "" }
+  ],
+  "talepTurleri": [
+    { "kod": "siparis", "ad": "Sipariş", "aciklama": "Ürün veya hediye çeki satın alma isteği.", "birim": "resepsiyon" },
+    { "kod": "soru", "ad": "Soru", "aciklama": "Fiyat, süre, hizmet içeriği gibi bilgi soruları.", "birim": null },
+    { "kod": "sikayet", "ad": "Şikayet", "aciklama": "Hizmet sonucu, bekleme süresi veya personelle ilgili sorun bildirimi.", "birim": "salon" },
+    { "kod": "iade", "ad": "İade / iptal", "aciklama": "Randevu iptali veya ücret iadesi isteği.", "birim": "resepsiyon" },
+    { "kod": "diger", "ad": "Diğer", "aciklama": "Teşekkür, iş başvurusu gibi diğer mesajlar.", "birim": null },
+    { "kod": "randevu", "ad": "Randevu", "aciklama": "Yeni randevu alma veya mevcut randevuyu değiştirme isteği.", "birim": "resepsiyon" }
+  ],
+  "birimler": [
+    { "kod": "resepsiyon", "ad": "Resepsiyon", "aciklama": "Randevu defteri, randevu onayı ve iptali, hediye çeki ve ödemeler." },
+    { "kod": "salon", "ad": "Salon Ekibi", "aciklama": "Kesim, boya ve bakım hizmetini veren kuaförler; hizmet sonrası sorunların çözümü." }
+  ],
+  "sss": [
+    { "soru": "Randevusuz geliyor musunuz?", "cevap": "Yalnız randevuyla çalışıyoruz; boşluk varsa aynı gün randevu verebiliyoruz." },
+    { "soru": "Kartla ödeme var mı?", "cevap": "Nakit ve kredi kartı geçerli." },
+    { "soru": "Boya öncesi test yapıyor musunuz?", "cevap": "İlk boyada randevudan en az 2 gün önce ücretsiz alerji testi yapıyoruz." }
+  ],
+  "kurallar": [
+    "Pazartesi kapalıyız.",
+    "Randevu iptali en geç 3 saat önceden bildirilmelidir.",
+    "Balyaj ve keratin için en az 1 gün önceden randevu alınır.",
+    "Personel müsaitliği kesin söylenmez; 'kontrol edip dönüyoruz' denir."
+  ],
+  "toplanacakBilgiler": [
+    { "alan": "hizmet", "etiket": "Hizmet", "turler": ["randevu"], "zorunlu": true },
+    { "alan": "tarih", "etiket": "Randevu tarihi", "turler": ["randevu"], "zorunlu": true },
+    { "alan": "saat", "etiket": "Randevu saati", "turler": ["randevu"], "zorunlu": true },
+    { "alan": "personel", "etiket": "Tercih edilen personel", "turler": ["randevu"], "zorunlu": false }
+  ]
+}

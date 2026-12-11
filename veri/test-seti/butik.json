@@ -1,0 +1,391 @@
+{
+  "profilId": "butik",
+  "aciklama": "Uydurma mesajlar; gerçek kişi verisi yok. Etiketleme kuralları veri/gereksinimler.md Ek A'dadır: sorun bildirimi varsa tür şikayet; aynı ürünün başka beden/rengi beden_degisimi; belirli ürün için stok/'yetişir mi' siparis; tarih yalnız talebin konusu olan ileri tarihli teslim günü; birden çok üründe urun ve adet ilk ürüne göre; adet, siparişte sayı yoksa tekil ürün için 1.",
+  "ornekler": [
+    {
+      "id": "butik-01",
+      "zaman": "2026-12-03T10:05:00+03:00",
+      "metin": "Merhaba, keten gömlek elbisenin M bedeni haki rengi stokta var mı? Almak istiyorum.",
+      "beklenen": {
+        "tur": "siparis",
+        "bilgiler": { "urun": "Keten Gömlek Elbise", "adet": 1 },
+        "eksik_bilgiler": ["adres"]
+      },
+      "zorluk": "kolay"
+    },
+    {
+      "id": "butik-02",
+      "zaman": "2026-12-03T12:30:00+03:00",
+      "metin": "Kargo kaç günde gelir? İzmir'deyim",
+      "beklenen": {
+        "tur": "soru",
+        "bilgiler": {},
+        "eksik_bilgiler": []
+      },
+      "zorluk": "kolay"
+    },
+    {
+      "id": "butik-03",
+      "zaman": "2026-12-03T15:45:00+03:00",
+      "metin": "Merhabalar, 28 Kasım'da aldığım kaşe kabanı iade etmek istiyorum, üzerimde durmadı. Sipariş no: KB-10231",
+      "beklenen": {
+        "tur": "iade",
+        "bilgiler": { "urun": "Kaşe Kaban" },
+        "eksik_bilgiler": []
+      },
+      "zorluk": "kolay"
+    },
+    {
+      "id": "butik-04",
+      "zaman": "2026-12-04T11:10:00+03:00",
+      "metin": "Palazzo pantolonda 38 ile 40 arasında kaldım, belim 74 kalçam 102. Hangisini önerirsiniz?",
+      "beklenen": {
+        "tur": "soru",
+        "bilgiler": { "urun": "Yüksek Bel Palazzo Pantolon" },
+        "eksik_bilgiler": []
+      },
+      "zorluk": "orta"
+    },
+    {
+      "id": "butik-05",
+      "zaman": "2026-12-04T14:00:00+03:00",
+      "metin": "Siparişim 5 gündür gelmedi!!! Kargo takip numarası da çalışmıyor. KB-10275",
+      "beklenen": {
+        "tur": "sikayet",
+        "bilgiler": {},
+        "eksik_bilgiler": []
+      },
+      "zorluk": "kolay"
+    },
+    {
+      "id": "butik-06",
+      "zaman": "2026-12-04T18:20:00+03:00",
+      "metin": "S beden aldığım triko kazak küçük geldi, M ile değiştirebilir miyim? sipariş no KB-10249",
+      "beklenen": {
+        "tur": "beden_degisimi",
+        "bilgiler": { "urun": "Yün Karışımlı Triko Kazak" },
+        "eksik_bilgiler": []
+      },
+      "zorluk": "kolay"
+    },
+    {
+      "id": "butik-07",
+      "zaman": "2026-12-05T10:30:00+03:00",
+      "metin": "2 adet basic tişört istiyorum biri beyaz biri siyah, ikisi de S",
+      "beklenen": {
+        "tur": "siparis",
+        "bilgiler": { "urun": "Basic Pamuklu Tişört", "adet": 2 },
+        "eksik_bilgiler": ["adres"]
+      },
+      "zorluk": "orta"
+    },
+    {
+      "id": "butik-08",
+      "zaman": "2026-12-05T13:15:00+03:00",
+      "metin": "abiye elbise kiralama yapıyo musunuz",
+      "beklenen": {
+        "tur": "soru",
+        "bilgiler": {},
+        "eksik_bilgiler": []
+      },
+      "zorluk": "orta"
+    },
+    {
+      "id": "butik-09",
+      "zaman": "2026-12-06T12:00:00+03:00",
+      "metin": "Merhaba, yılbaşı için kadife abiye elbisenin bordo rengini 38 beden olarak sipariş etmek istiyorum. 24 Aralık'a kadar elimde olur mu?",
+      "beklenen": {
+        "tur": "siparis",
+        "bilgiler": { "urun": "Kadife Abiye Elbise", "adet": 1, "tarih": "2026-12-24" },
+        "eksik_bilgiler": ["adres"]
+      },
+      "zorluk": "orta"
+    },
+    {
+      "id": "butik-10",
+      "zaman": "2026-12-07T09:50:00+03:00",
+      "metin": "Aldığım mom jeanin dikişi ilk yıkamada söküldü. Bu kaliteyi beklemiyordum.",
+      "beklenen": {
+        "tur": "sikayet",
+        "bilgiler": { "urun": "Yüksek Bel Mom Jean" },
+        "eksik_bilgiler": []
+      },
+      "zorluk": "kolay"
+    },
+    {
+      "id": "butik-11",
+      "zaman": "2026-12-07T11:30:00+03:00",
+      "metin": "İade ettiğim ürünün parası kaç günde hesabıma geçer? Dün kargoya verdim.",
+      "beklenen": {
+        "tur": "soru",
+        "bilgiler": {},
+        "eksik_bilgiler": []
+      },
+      "zorluk": "kolay"
+    },
+    {
+      "id": "butik-12",
+      "zaman": "2026-12-07T16:00:00+03:00",
+      "metin": "Merhaba blazer ceketin L bedeni bana büyük geldi, M'ye değişim yapabilir miyiz? Siyah renk. Sipariş numaram KB-10302",
+      "beklenen": {
+        "tur": "beden_degisimi",
+        "bilgiler": { "urun": "Oversize Blazer Ceket" },
+        "eksik_bilgiler": []
+      },
+      "zorluk": "kolay"
+    },
+    {
+      "id": "butik-13",
+      "zaman": "2026-12-08T10:20:00+03:00",
+      "metin": "kabanın camel rengi XL var mı varsa yolluyalım 🙏 hediye paketi de olsun",
+      "beklenen": {
+        "tur": "siparis",
+        "bilgiler": { "urun": "Kaşe Kaban", "adet": 1 },
+        "eksik_bilgiler": ["adres"]
+      },
+      "zorluk": "zor"
+    },
+    {
+      "id": "butik-14",
+      "zaman": "2026-12-08T13:40:00+03:00",
+      "metin": "Merhaba, satın aldığım saten eteği iade etmek istiyorum. Etiketini kestim ama hiç giymedim, olur mu?",
+      "beklenen": {
+        "tur": "iade",
+        "bilgiler": { "urun": "Saten Midi Etek" },
+        "eksik_bilgiler": ["siparis_no"]
+      },
+      "zorluk": "orta"
+    },
+    {
+      "id": "butik-15",
+      "zaman": "2026-12-08T17:25:00+03:00",
+      "metin": "Selam ya geçen ay aldığım hırkayı iade edebilir miyim hiç giymedim",
+      "beklenen": {
+        "tur": "iade",
+        "bilgiler": { "urun": "Örme Hırka" },
+        "eksik_bilgiler": ["siparis_no"]
+      },
+      "zorluk": "orta"
+    },
+    {
+      "id": "butik-16",
+      "zaman": "2026-12-09T11:00:00+03:00",
+      "metin": "Mağazanızda bu hafta sonu indirim olacak mı? Black friday gibi bişey?",
+      "beklenen": {
+        "tur": "soru",
+        "bilgiler": {},
+        "eksik_bilgiler": []
+      },
+      "zorluk": "orta"
+    },
+    {
+      "id": "butik-17",
+      "zaman": "2026-12-09T14:30:00+03:00",
+      "metin": "Merhabalar 1 adet keten gömlek elbise lacivert L ve 1 adet palazzo pantolon siyah 40 sipariş vermek istiyorum. Toplam ne kadar tutar, kargo ücretli mi?",
+      "beklenen": {
+        "tur": "siparis",
+        "bilgiler": { "urun": "Keten Gömlek Elbise", "adet": 1 },
+        "eksik_bilgiler": ["adres"]
+      },
+      "zorluk": "zor"
+    },
+    {
+      "id": "butik-18",
+      "zaman": "2026-12-09T18:05:00+03:00",
+      "metin": "Elbise kargoda hasar görmüş, kutusu ezik içinden yırtık çıktı. Değişim mi iade mi ne yapacağız bilmiyorum. KB-10311",
+      "beklenen": {
+        "tur": "sikayet",
+        "bilgiler": {},
+        "eksik_bilgiler": []
+      },
+      "zorluk": "zor"
+    },
+    {
+      "id": "butik-19",
+      "zaman": "2026-12-10T10:40:00+03:00",
+      "metin": "Merhaba, beden tablonuzu paylaşabilir misiniz? Normalde 38 giyiyorum, blazerlar nasıl kalıp?",
+      "beklenen": {
+        "tur": "soru",
+        "bilgiler": { "urun": "Oversize Blazer Ceket" },
+        "eksik_bilgiler": []
+      },
+      "zorluk": "orta"
+    },
+    {
+      "id": "butik-20",
+      "zaman": "2026-12-10T15:15:00+03:00",
+      "metin": "Teşekkürler, siparişim bugün elime ulaştı, paketleme çok şıktı 👏",
+      "beklenen": {
+        "tur": "diger",
+        "bilgiler": {},
+        "eksik_bilgiler": []
+      },
+      "zorluk": "kolay"
+    },
+    {
+      "id": "butik-21",
+      "zaman": "2026-12-11T09:30:00+03:00",
+      "metin": "Bugün sipariş versem cumartesiye elime geçer mi? Triko kazak bordo M istiyorum",
+      "beklenen": {
+        "tur": "siparis",
+        "bilgiler": { "urun": "Yün Karışımlı Triko Kazak", "adet": 1, "tarih": "2026-12-12" },
+        "eksik_bilgiler": ["adres"]
+      },
+      "zorluk": "orta"
+    },
+    {
+      "id": "butik-22",
+      "zaman": "2026-12-11T13:00:00+03:00",
+      "metin": "Kapıda ödeme var mı? Bir de taksit yapıyor musunuz",
+      "beklenen": {
+        "tur": "soru",
+        "bilgiler": {},
+        "eksik_bilgiler": []
+      },
+      "zorluk": "kolay"
+    },
+    {
+      "id": "butik-23",
+      "zaman": "2026-12-11T16:45:00+03:00",
+      "metin": "Siparişimde yanlış ürün geldi, ben ekru keten elbise istemiştim haki gönderilmiş. Doğrusunu ne zaman gönderirsiniz? KB-10340",
+      "beklenen": {
+        "tur": "sikayet",
+        "bilgiler": { "urun": "Keten Gömlek Elbise" },
+        "eksik_bilgiler": []
+      },
+      "zorluk": "orta"
+    },
+    {
+      "id": "butik-24",
+      "zaman": "2026-12-12T11:20:00+03:00",
+      "metin": "Merhaba mağazada işe alım yapıyor musunuz? Satış danışmanı olarak başvurmak istiyorum",
+      "beklenen": {
+        "tur": "diger",
+        "bilgiler": {},
+        "eksik_bilgiler": []
+      },
+      "zorluk": "kolay"
+    },
+    {
+      "id": "butik-25",
+      "zaman": "2026-12-12T14:10:00+03:00",
+      "metin": "mom jean 28 beden açık mavi 2 tane alıcam biri hediye, ayrı paketlenebilir mi?",
+      "beklenen": {
+        "tur": "siparis",
+        "bilgiler": { "urun": "Yüksek Bel Mom Jean", "adet": 2 },
+        "eksik_bilgiler": ["adres"]
+      },
+      "zorluk": "orta"
+    },
+    {
+      "id": "butik-26",
+      "zaman": "2026-12-13T10:00:00+03:00",
+      "metin": "aldığım pantolonun boyu uzun, 1 beden küçüğünü alabilir miyim? sipariş no yok mağazadan aldım fişi var",
+      "beklenen": {
+        "tur": "beden_degisimi",
+        "bilgiler": {},
+        "eksik_bilgiler": ["urun", "beden", "siparis_no"]
+      },
+      "zorluk": "zor"
+    },
+    {
+      "id": "butik-27",
+      "zaman": "2026-12-14T11:45:00+03:00",
+      "metin": "Merhaba, 10 gün önce iade için kargoya verdim, hala para yatmadı, kimse de cevap vermiyor. Çok mağdur oldum.",
+      "beklenen": {
+        "tur": "sikayet",
+        "bilgiler": {},
+        "eksik_bilgiler": []
+      },
+      "zorluk": "orta"
+    },
+    {
+      "id": "butik-28",
+      "zaman": "2026-12-14T15:30:00+03:00",
+      "metin": "Kaşe kabanı iade etmek istiyorum ama yerine aynı modelin siyahını almak istiyorum, mümkün mü? KB-10358",
+      "beklenen": {
+        "tur": "beden_degisimi",
+        "bilgiler": { "urun": "Kaşe Kaban" },
+        "eksik_bilgiler": ["beden"]
+      },
+      "zorluk": "zor"
+    },
+    {
+      "id": "butik-29",
+      "zaman": "2026-12-15T10:10:00+03:00",
+      "metin": "Siparişimi iptal etmek istiyorum, henüz kargoya verilmediyse. KB-10377",
+      "beklenen": {
+        "tur": "iade",
+        "bilgiler": {},
+        "eksik_bilgiler": ["urun"]
+      },
+      "zorluk": "orta"
+    },
+    {
+      "id": "butik-30",
+      "zaman": "2026-12-15T13:50:00+03:00",
+      "metin": "👋 bu elbise hala var mı",
+      "beklenen": {
+        "tur": "soru",
+        "bilgiler": {},
+        "eksik_bilgiler": []
+      },
+      "zorluk": "zor"
+    },
+    {
+      "id": "butik-31",
+      "zaman": "2026-12-16T11:25:00+03:00",
+      "metin": "Merhaba, ofisimiz için 6 adet siyah blazer ceket almak istiyoruz, bedenler 2 S, 3 M, 1 L. Kurumsal fatura kesiyor musunuz? Haftaya cuma teslim olabilir mi?",
+      "beklenen": {
+        "tur": "siparis",
+        "bilgiler": { "urun": "Oversize Blazer Ceket", "adet": 6, "tarih": "2026-12-25" },
+        "eksik_bilgiler": ["adres"]
+      },
+      "zorluk": "zor"
+    },
+    {
+      "id": "butik-32",
+      "zaman": "2026-12-17T14:40:00+03:00",
+      "metin": "Pazartesi aldığım triko kazak tüy yapıyor, 2 kere giydim sadece. Değiştirin ya da paramı iade edin.",
+      "beklenen": {
+        "tur": "sikayet",
+        "bilgiler": { "urun": "Yün Karışımlı Triko Kazak" },
+        "eksik_bilgiler": []
+      },
+      "zorluk": "zor"
+    },
+    {
+      "id": "butik-33",
+      "zaman": "2026-12-18T10:30:00+03:00",
+      "metin": "iyi günler hediye aldığım tişörtün bedeni olmamış, fişi yok ama etiketi duruyor. XS'i L ile değiştirebilir miyiz",
+      "beklenen": {
+        "tur": "beden_degisimi",
+        "bilgiler": { "urun": "Basic Pamuklu Tişört" },
+        "eksik_bilgiler": ["siparis_no"]
+      },
+      "zorluk": "orta"
+    },
+    {
+      "id": "butik-34",
+      "zaman": "2026-12-18T15:20:00+03:00",
+      "metin": "Merhaba, 9 Aralık'ta teslim aldığım örme hırkayı iade etmek istiyorum, düşündüğüm gibi durmadı. Sipariş no KB-10322. İade kargo kodunu iletir misiniz?",
+      "beklenen": {
+        "tur": "iade",
+        "bilgiler": { "urun": "Örme Hırka" },
+        "eksik_bilgiler": []
+      },
+      "zorluk": "kolay"
+    },
+    {
+      "id": "butik-35",
+      "zaman": "2026-12-16T18:00:00+03:00",
+      "metin": "Merhaba, moda üzerine blog yazıyorum. Yeni koleksiyonunuzla ilgili bir işbirliği yapmak isterim, kiminle görüşebilirim?",
+      "beklenen": {
+        "tur": "diger",
+        "bilgiler": {},
+        "eksik_bilgiler": []
+      },
+      "zorluk": "kolay"
+    }
+  ]
+}

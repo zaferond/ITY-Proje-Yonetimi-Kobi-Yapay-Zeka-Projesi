@@ -1,0 +1,118 @@
+{
+  "id": "butik",
+  "ad": "Kumru Butik",
+  "sektor": "Butik (kadın giyim)",
+  "tanitim": "Nişantaşı'nda kadın giyim butiği. Mağaza, Instagram ve WhatsApp üzerinden satış yapıyor, Türkiye geneline kargo gönderiyoruz. (Uydurma işletme.)",
+  "ton": "kurumsal",
+  "imza": "Kumru Butik Müşteri Hizmetleri",
+  "calismaSaatleri": "Pazartesi–Cumartesi 10:00–19:00 (Pazar kapalı; pazar günü gelen mesajlar pazartesi yanıtlanır)",
+  "katalog": [
+    {
+      "ad": "Keten Gömlek Elbise",
+      "fiyat": "2.490 TL",
+      "aciklama": "%100 keten, midi boy, kemerli. Normal kalıp.",
+      "secenekler": "Beden: S, M, L, XL · Renk: Ekru, Haki, Lacivert"
+    },
+    {
+      "ad": "Yüksek Bel Palazzo Pantolon",
+      "fiyat": "1.790 TL",
+      "aciklama": "Akışkan kumaş, bol paça, yüksek bel. Normal kalıp; boy 108 cm.",
+      "secenekler": "Beden: 36, 38, 40, 42, 44 · Renk: Siyah, Bej, Taş"
+    },
+    {
+      "ad": "Oversize Blazer Ceket",
+      "fiyat": "3.690 TL",
+      "aciklama": "Astarlı, bol kesim blazer. Bol kalıptır; kendi bedeninizi ya da bir küçük bedeni öneriyoruz.",
+      "secenekler": "Beden: S, M, L · Renk: Siyah, Vizon, Ekose"
+    },
+    {
+      "ad": "Yün Karışımlı Triko Kazak",
+      "fiyat": "1.990 TL",
+      "aciklama": "%30 yün karışımlı, balıkçı yaka. Normal kalıp. Hassas programda 30 °C yıkanır.",
+      "secenekler": "Beden: S, M, L · Renk: Krem, Bordo, Antrasit"
+    },
+    {
+      "ad": "Saten Midi Etek",
+      "fiyat": "1.590 TL",
+      "aciklama": "Saten görünümlü, beli lastikli midi etek.",
+      "secenekler": "Beden: XS, S, M, L · Renk: Şampanya, Zümrüt, Siyah"
+    },
+    {
+      "ad": "Kaşe Kaban",
+      "fiyat": "6.490 TL",
+      "aciklama": "%50 yün kaşe, diz boyu, astarlı. Normal kalıp; altına kalın kazak giyilecekse bir büyük beden önerilir.",
+      "secenekler": "Beden: S, M, L, XL · Renk: Camel, Siyah, Gri"
+    },
+    {
+      "ad": "Basic Pamuklu Tişört",
+      "fiyat": "590 TL",
+      "aciklama": "%100 pamuk, bisiklet yaka. Normal kalıp.",
+      "secenekler": "Beden: XS, S, M, L, XL · Renk: Beyaz, Siyah, Gri, Pudra"
+    },
+    {
+      "ad": "Yüksek Bel Mom Jean",
+      "fiyat": "1.590 TL",
+      "aciklama": "%100 pamuk denim, yüksek bel, bilekte biten boy.",
+      "secenekler": "Beden (bel): 26, 27, 28, 29, 30, 31, 32 · Renk: Açık Mavi, Koyu Mavi, Siyah"
+    },
+    {
+      "ad": "Örme Hırka",
+      "fiyat": "1.390 TL",
+      "aciklama": "Kalın örme, düğmeli, cepli hırka. Hafif bol kalıp.",
+      "secenekler": "Beden: S, M, L · Renk: Ekru, Yeşil, Kahve"
+    },
+    {
+      "ad": "Kadife Abiye Elbise",
+      "fiyat": "4.290 TL",
+      "aciklama": "Kadife, uzun kollu, midi boy abiye. Normal kalıp. Kiralama yapılmaz.",
+      "secenekler": "Beden: 36, 38, 40, 42 · Renk: Siyah, Lacivert, Bordo"
+    }
+  ],
+  "talepTurleri": [
+    { "kod": "siparis", "ad": "Sipariş", "aciklama": "Ürün satın alma isteği; belirli ürün, beden veya renk için stok ve 'yetişir mi' soruları da siparişe girer.", "birim": "depo" },
+    { "kod": "soru", "ad": "Soru", "aciklama": "Kargo, ödeme, beden ve kalıp, iade süreci gibi bilgi soruları.", "birim": null },
+    { "kod": "sikayet", "ad": "Şikayet", "aciklama": "Kusurlu, hasarlı veya yanlış ürün, kargo gecikmesi ya da hizmetle ilgili sorun bildirimi (iade veya değişim istense bile).", "birim": "yonetim" },
+    { "kod": "iade", "ad": "İade / iptal", "aciklama": "Sorun bildirmeden ürün iadesi veya sipariş iptali isteği.", "birim": "satis" },
+    { "kod": "diger", "ad": "Diğer", "aciklama": "Teşekkür, iş başvurusu, işbirliği teklifi gibi başka türe girmeyen mesajlar.", "birim": null },
+    { "kod": "beden_degisimi", "ad": "Beden / renk değişimi", "aciklama": "Satın alınmış ürünün aynı modelin başka beden veya rengiyle değiştirilmesi isteği.", "birim": "depo" }
+  ],
+  "birimler": [
+    { "kod": "depo", "ad": "Depo ve Paketleme", "aciklama": "Stok kontrolü, ürün ayırma ve paketleme; iade ve değişim ürünlerinin kontrolü." },
+    { "kod": "kargo", "ad": "Kargo", "aciklama": "Kargoya teslim, takip numarası, geciken veya kaybolan gönderinin takibi." },
+    { "kod": "satis", "ad": "Satış ve Kasa", "aciklama": "Ödeme bağlantısı, iade kodu, ücret iadesi ve fatura işlemleri." },
+    { "kod": "yonetim", "ad": "İşletme Sahibi", "aciklama": "Şikayetler, kural dışı kararlar, toplu alım ve iş birliği teklifleri." }
+  ],
+  "sss": [
+    { "soru": "Kargo kaç günde gelir?", "cevap": "Siparişler 1–2 iş günü içinde kargoya verilir. İstanbul içi teslim genellikle ertesi iş günü, diğer iller 1–3 iş günüdür. Cumartesi ve pazar kargo çıkışı yapılmaz." },
+    { "soru": "Kargo ücreti ne kadar?", "cevap": "2.000 TL ve üzeri siparişlerde kargo ücretsizdir; altındaki siparişlerde 120 TL'dir." },
+    { "soru": "İade nasıl yapılır?", "cevap": "Teslim tarihinden itibaren 14 gün içinde, kullanılmamış, etiketi sökülmemiş ve faturalı ürünler iade edilebilir. Sipariş numaranızı ilettiğinizde anlaşmalı kargo için ücretsiz iade kodu oluşturulur." },
+    { "soru": "Para iadesi ne zaman yapılır?", "cevap": "İade ürün depomuza ulaşıp kontrol edildikten sonra 3 iş günü içinde ödeme yaptığınız yönteme iade edilir. Tutarın hesabınıza yansıması bankanıza göre 2–10 iş günü sürebilir." },
+    { "soru": "Beden değişimi yapıyor musunuz?", "cevap": "Teslimden itibaren 14 gün içinde, stok olması koşuluyla beden veya renk değişimi yapılır; ilk değişimde kargo ücretsizdir. Mağazadan alınan ürünler fişle mağazada değiştirilir." },
+    { "soru": "Ürünleriniz nasıl kalıp?", "cevap": "Ürünlerimiz genel olarak normal kalıptır. Oversize Blazer Ceket bol kesimdir; kendi bedeninizi ya da bir küçük bedeni öneriyoruz. Ölçülerinizi (göğüs, bel, basen) iletirseniz beden önerisinde bulunuruz." },
+    { "soru": "Kapıda ödeme veya taksit var mı?", "cevap": "Kapıda ödeme seçeneğimiz bulunmamaktadır. Kredi kartına vade farksız 3 taksit ve havale/EFT ile ödeme yapılabilir." },
+    { "soru": "Hediye paketi yapıyor musunuz?", "cevap": "Hediye paketi ücretsizdir; isterseniz not kartı da eklenir. Birden fazla ürün ayrı ayrı paketlenebilir." },
+    { "soru": "Kurumsal fatura kesiyor musunuz?", "cevap": "Evet, kurumsal fatura kesilmektedir. 5 adet ve üzeri toplu alımlarda stok ve teslim tarihi mağaza müdürünün onayıyla bildirilir." },
+    { "soru": "Abiye kiralama veya yurt dışına gönderim var mı?", "cevap": "Kiralama hizmetimiz ve yurt dışı gönderimimiz bulunmamaktadır." }
+  ],
+  "kurallar": [
+    "İade, teslim tarihinden itibaren 14 gün içinde; kullanılmamış, etiketi sökülmemiş ve faturalı ürünlerde kabul edilir. Etiketi sökülmüş ürün, kusurlu değilse iade alınmaz.",
+    "Beden veya renk değişimi 14 gün içinde ve stok varsa yapılır; ilk değişimde kargo ücretsizdir.",
+    "İade ve değişimde sipariş numarası (KB-xxxxx) veya mağaza fişi istenir.",
+    "Siparişler 1–2 iş günü içinde kargoya verilir; cumartesi ve pazar kargo çıkışı yoktur. Teslim tarihi için kesin söz verilmez, tahmini süre belirtilir.",
+    "Para iadesi, ürün depoya ulaşıp kontrol edildikten sonra 3 iş günü içinde ödeme yöntemine yapılır.",
+    "Kusurlu, hasarlı veya yanlış gönderilen üründe kargo ücreti işletmeye aittir; müşteriden fotoğraf istenir ve talep öncelikli işlenir.",
+    "Profilde olmayan stok, fiyat veya indirim bilgisi tahmin edilmez; 'kontrol ederek bilgi vereceğiz' denir.",
+    "Müşteriye 'siz' diye hitap edilir, emoji kullanılmaz; kart bilgisi mesajla istenmez, ödeme bağlantısıyla alınır."
+  ],
+  "toplanacakBilgiler": [
+    { "alan": "urun", "etiket": "Ürün", "turler": ["siparis", "iade", "beden_degisimi"], "zorunlu": true },
+    { "alan": "adet", "etiket": "Adet", "turler": ["siparis"], "zorunlu": false },
+    { "alan": "beden", "etiket": "Beden", "turler": ["siparis", "beden_degisimi"], "zorunlu": true },
+    { "alan": "renk", "etiket": "Renk", "turler": ["siparis"], "zorunlu": true },
+    { "alan": "tarih", "etiket": "İstenen teslim tarihi", "turler": ["siparis"], "zorunlu": false },
+    { "alan": "saat", "etiket": "Teslim saati", "turler": ["siparis"], "zorunlu": false },
+    { "alan": "adres", "etiket": "Teslimat adresi", "turler": ["siparis"], "zorunlu": true },
+    { "alan": "siparis_no", "etiket": "Sipariş numarası", "turler": ["iade", "beden_degisimi"], "zorunlu": true },
+    { "alan": "iade_nedeni", "etiket": "İade / değişim nedeni", "turler": ["iade", "beden_degisimi"], "zorunlu": false }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "uretim": "yonetim/cpm.py (plan.json'dan)",
+  "baslangic": "01.12.2026",
+  "bitis": "21.12.2026",
+  "toplam_sure_is_gunu": 15,
+  "tampon_is_gunu": 2,
+  "kritik_yol_suresi_is_gunu": 13,
+  "kritik_yollar": [
+    [
+      "A",
+      "C",
+      "D",
+      "E",
+      "G",
+      "H",
+      "T"
+    ],
+    [
+      "A",
+      "C",
+      "D",
+      "E",
+      "G",
+      "R",
+      "T"
+    ]
+  ],
+  "kritik_alt_faaliyetler": [
+    "A1",
+    "A2",
+    "C1",
+    "C2",
+    "C3",
+    "D1",
+    "D2",
+    "D3",
+    "E1",
+    "E2",
+    "E3",
+    "G1",
+    "G2",
+    "G3",
+    "H1",
+    "H2",
+    "H3",
+    "H4",
+    "R1",
+    "R2",
+    "T1"
+  ],
+  "ana_faaliyetler": {
+    "A": {
+      "es": 0,
+      "ef": 2,
+      "ls": 0,
+      "lf": 2,
+      "tb": 0
+    },
+    "I": {
+      "es": 2,
+      "ef": 6,
+      "ls": 7,
+      "lf": 11,
+      "tb": 5
+    },
+    "B": {
+      "es": 2,
+      "ef": 4,
+      "ls": 4,
+      "lf": 6,
+      "tb": 2
+    },
+    "C": {
+      "es": 2,
+      "ef": 5,
+      "ls": 2,
+      "lf": 5,
+      "tb": 0
+    },
+    "D": {
+      "es": 5,
+      "ef": 7,
+      "ls": 5,
+      "lf": 7,
+      "tb": 0
+    },
+    "E": {
+      "es": 7,
+      "ef": 9,
+      "ls": 7,
+      "lf": 9,
+      "tb": 0
+    },
+    "F": {
+      "es": 4,
+      "ef": 7,
+      "ls": 6,
+      "lf": 9,
+      "tb": 2
+    },
+    "G": {
+      "es": 9,
+      "ef": 11,
+      "ls": 9,
+      "lf": 11,
+      "tb": 0
+    },
+    "H": {
+      "es": 11,
+      "ef": 13,
+      "ls": 11,
+      "lf": 13,
+      "tb": 0
+    },
+    "R": {
+      "es": 11,
+      "ef": 13,
+      "ls": 11,
+      "lf": 13,
+      "tb": 0
+    },
+    "T": {
+      "es": 13,
+      "ef": 15,
+      "ls": 13,
+      "lf": 15,
+      "tb": 0
+    }
+  },
+  "alt_faaliyet_sayisi": 34,
+  "adam_saat": {
+    "Mehmet Zafer Önder": 88.0,
+    "Mehmet Sait Erikel": 72.0,
+    "Esra Dağ": 70.0
+  },
+  "iscilik_tl": 161000.0,
+  "diger_tl": 4800.0,
+  "toplam_butce_tl": 165800.0,
+  "api_cagri": 625,
+  "api_tl": 0.0,
+  "api_saglayici_varsayilan": "Google Gemini (ücretsiz katman)",
+  "api_saglayici_yedek": "Anthropic Claude (claude-opus-5-5)",
+  "yedek_api_tl_butce_disi": 780.0,
+  "degisiklik_kaydi": {
+    "onceki_toplam_tl": 165180.0,
+    "yeni_toplam_tl": 164400.0,
+    "fark_tl": -780.0,
+    "kritik_yol_degismedi": true,
+    "yedek_api_tl": 780.0,
+    "degisiklikler": {
+      "1": {
+        "onceki_toplam_tl": 165180.0,
+        "yeni_toplam_tl": 164400.0,
+        "fark_tl": -780.0,
+        "kritik_yol_degismedi": true
+      },
+      "2": {
+        "onceki_toplam_tl": 164400.0,
+        "yeni_toplam_tl": 165800.0,
+        "fark_tl": 1400.0,
+        "kritik_yol_degismedi": true
+      }
+    },
+    "guncel_toplam_tl": 165800.0
+  },
+  "usd_tl_varsayim": 48.0,
+  "klasik_proje_suresi_is_gunu": 33.5,
+  "klasik_butce_tl": 284083.33,
+  "proje_ozeti_farklari": []
+}

@@ -1,0 +1,283 @@
+{
+  "musteriler": [
+    { "id": "c-001", "profilId": "pastane", "ad": "Zeynep A.", "renk": "#e07a5f" },
+    { "id": "c-002", "profilId": "pastane", "ad": "Mert Y.", "renk": "#6b8afd" },
+    { "id": "c-003", "profilId": "pastane", "ad": "Elif S.", "renk": "#81b29a" },
+    { "id": "c-004", "profilId": "pastane", "ad": "Burak T.", "renk": "#d4a017" },
+    { "id": "c-005", "profilId": "pastane", "ad": "Deniz K.", "renk": "#b56576" },
+    { "id": "c-006", "profilId": "pastane", "ad": "Hande Ö.", "renk": "#3d5a80" },
+    { "id": "c-007", "profilId": "butik", "ad": "Ceren D.", "renk": "#9b5de5" },
+    { "id": "c-008", "profilId": "butik", "ad": "Selin B.", "renk": "#00a6d6" },
+    { "id": "c-009", "profilId": "butik", "ad": "Ayşe K.", "renk": "#e05297" },
+    { "id": "c-010", "profilId": "butik", "ad": "Gizem Ç.", "renk": "#2a9d8f" },
+    { "id": "c-011", "profilId": "butik", "ad": "Nazlı E.", "renk": "#e76f51" },
+    { "id": "c-012", "profilId": "butik", "ad": "Pınar U.", "renk": "#457b9d" }
+  ],
+  "mesajlar": [
+    { "id": "m-000033", "profilId": "pastane", "musteriId": "c-006", "yon": "gelen", "metin": "Merhabalar, çarşamba öğlen ofiste küçük bir kutlama yapacağız. 20 kişilik çikolatalı bir pasta Ataşehir'e gönderebiliyor musunuz? 12.30 gibi orda olması lazım", "zaman": "2026-12-12T16:20:00+03:00", "talepId": "t-000011" },
+    { "id": "m-000034", "profilId": "pastane", "musteriId": "c-006", "yon": "giden", "metin": "Merhaba Hande Hanım! 🎉 Çarşamba (16 Aralık) için 16–20 kişilik Çikolatalı Yaş Pastayı seve seve hazırlarız, fiyatı 2.700 TL. 2.000 TL üzeri olduğu için Ataşehir teslimatı ücretsiz; teslimatı 12:00–13:00 aralığında yapıyoruz. Üstüne yazı ister misiniz? Siparişi %30 kapora (810 TL) ile kesinleştiriyoruz, havale bilgilerini buradan iletebiliriz.\nSevgiler, Tarçın Sokak Pastanesi", "zaman": "2026-12-12T16:48:00+03:00", "talepId": "t-000011" },
+    { "id": "m-000035", "profilId": "pastane", "musteriId": "c-006", "yon": "gelen", "metin": "Harika, yazı olmasın, mum koyacağız 🙂 Kaporayı yarın sabah havale ederim, adres geçen seferki ofis adresimiz", "zaman": "2026-12-12T17:05:00+03:00", "talepId": "t-000011" },
+    { "id": "m-000036", "profilId": "pastane", "musteriId": "c-006", "yon": "giden", "metin": "Kaporanız bize ulaştı, çok teşekkürler! 🎂 Siparişiniz kesinleşti: 16 Aralık Çarşamba, 16–20 kişilik Çikolatalı Yaş Pasta, yazısız, 12:00–13:00 arası ofisinize teslim. Kalan 1.890 TL'yi teslimatta ödeyebilirsiniz.\nSevgiler, Tarçın Sokak Pastanesi", "zaman": "2026-12-13T10:15:00+03:00", "talepId": "t-000011" },
+    { "id": "m-000001", "profilId": "pastane", "musteriId": "c-001", "yon": "gelen", "metin": "Merhaba, 20 Aralık pazar günü oğlumun doğum günü var. 16-20 kişilik karamelli fındıklı pasta sipariş etmek istiyorum, üstüne 'Mutlu yıllar Kerem' yazabilir misiniz?", "zaman": "2026-12-15T09:42:00+03:00", "talepId": "t-000001" },
+    { "id": "m-000002", "profilId": "pastane", "musteriId": "c-001", "yon": "giden", "metin": "Merhaba Zeynep Hanım! 🎂 Kerem'in doğum günü için şimdiden iyi eğlenceler. 20 Aralık Pazar için 16–20 kişilik Karamelli Fındıklı Pastayı hazırlayabiliriz, fiyatı 2.850 TL. 'Mutlu yıllar Kerem' yazısını ücretsiz ekliyoruz. Pastayı saat kaçta almak istersiniz, yoksa adrese mi gönderelim? Küçük bir not: pastamız fındık içeriyor, misafirlerde fındık alerjisi olan varsa haber verin lütfen. Siparişi %30 kapora ile kesinleştiriyoruz.\nSevgiler, Tarçın Sokak Pastanesi", "zaman": "2026-12-15T10:05:00+03:00", "talepId": "t-000001" },
+    { "id": "m-000003", "profilId": "pastane", "musteriId": "c-001", "yon": "gelen", "metin": "Süper 😊 13:00'te gelip alırım, kaporayı bu akşam mağazada öderim", "zaman": "2026-12-15T10:20:00+03:00", "talepId": "t-000001" },
+    { "id": "m-000004", "profilId": "pastane", "musteriId": "c-001", "yon": "giden", "metin": "Harika, not aldık! 20 Aralık Pazar saat 13:00'te gel-al olarak ayırıyoruz. Kaporayı mağazada ödediğinizde siparişiniz kesinleşmiş olacak. Görüşmek üzere 🧁\nSevgiler, Tarçın Sokak Pastanesi", "zaman": "2026-12-15T10:31:00+03:00", "talepId": "t-000001" },
+    { "id": "m-000005", "profilId": "pastane", "musteriId": "c-002", "yon": "gelen", "metin": "Selamlar, glutensiz bir şeyleriniz oluyor mu? Annem çölyak, yarın uğrayıp bir şey almak istiyorum", "zaman": "2026-12-15T11:05:00+03:00", "talepId": "t-000002" },
+    { "id": "m-000006", "profilId": "pastane", "musteriId": "c-002", "yon": "giden", "metin": "Merhaba Mert Bey! Glutensiz Limonlu Kek her gün vitrinimizde oluyor (650 TL, 6–8 dilim), yarın gelirseniz alabilirsiniz. Glutensiz yaş pasta isterseniz en az 3 gün önceden siparişle hazırlıyoruz. Yalnız şunu bilmenizi isteriz: aynı mutfakta çalıştığımız için ürünlerimiz eser miktarda gluten içerebilir, anneniz için bunu göz önünde bulundurun lütfen. Bekleriz! 😊\nSevgiler, Tarçın Sokak Pastanesi", "zaman": "2026-12-15T11:20:00+03:00", "talepId": "t-000002" },
+    { "id": "m-000007", "profilId": "pastane", "musteriId": "c-002", "yon": "gelen", "metin": "Çok teşekkürler bilgi için 🙏", "zaman": "2026-12-15T11:34:00+03:00", "talepId": null },
+    { "id": "m-000008", "profilId": "pastane", "musteriId": "c-003", "yon": "gelen", "metin": "Merhaba, şubatta düğünümüz var, katlı pasta için tadım randevusu almak istiyoruz. Bu cumartesi 14:00 sizin için uygun mu?", "zaman": "2026-12-15T14:12:00+03:00", "talepId": "t-000003" },
+    { "id": "m-000009", "profilId": "pastane", "musteriId": "c-003", "yon": "gelen", "metin": "Annem de gelmek istiyor, 3 kişi oluruz sorun olur mu?", "zaman": "2026-12-15T14:20:00+03:00", "talepId": "t-000003" },
+    { "id": "m-000010", "profilId": "pastane", "musteriId": "c-004", "yon": "gelen", "metin": "Pazar günü aldığımız cupcakelerin ikisinin kreması erimişti, kutuyu açınca açıkçası üzüldük", "zaman": "2026-12-15T16:40:00+03:00", "talepId": "t-000004" },
+    { "id": "m-000011", "profilId": "pastane", "musteriId": "c-004", "yon": "gelen", "metin": "Fotoğrafını da gönderiyorum 📷", "zaman": "2026-12-15T16:42:00+03:00", "talepId": "t-000004" },
+    { "id": "m-000012", "profilId": "pastane", "musteriId": "c-005", "yon": "gelen", "metin": "Merhaba, yarın akşama acil pasta lazım, 10 kişilik çikolatalı olsa olur. 18:00 gibi gelip alabilir miyim?", "zaman": "2026-12-16T09:15:00+03:00", "talepId": "t-000005" },
+    { "id": "m-000013", "profilId": "pastane", "musteriId": "c-005", "yon": "giden", "metin": "Merhaba! Yaş pastalarımızı tazelik için en az 2 gün önceden siparişle hazırlıyoruz, bu yüzden yarına yetiştiremiyoruz, kusura bakmayın 🙏 Cuma (18 Aralık) için 8–10 kişilik Çikolatalı Yaş Pastayı (1.450 TL) memnuniyetle hazırlarız. Yarın için acil bir şey gerekirse vitrindeki San Sebastian Cheesecake ya da dilim pastalarımızı stok varsa aynı gün alabilirsiniz.\nSevgiler, Tarçın Sokak Pastanesi", "zaman": "2026-12-16T09:30:00+03:00", "talepId": "t-000005" },
+    { "id": "m-000014", "profilId": "pastane", "musteriId": "c-005", "yon": "gelen", "metin": "Tamam o zaman cuma 18:00'e yazalım, aynı pasta olsun", "zaman": "2026-12-16T09:52:00+03:00", "talepId": null },
+    { "id": "m-000015", "profilId": "pastane", "musteriId": "c-006", "yon": "gelen", "metin": "Merhabalar, yılbaşında ekibe hediye etmek için 24'lü isimli kurabiye kutusundan 3 tane istiyorum. 23 Aralık'ta hazır olabilir mi?", "zaman": "2026-12-16T13:05:00+03:00", "talepId": null },
+    { "id": "m-000016", "profilId": "pastane", "musteriId": "c-006", "yon": "gelen", "metin": "Bir de logolu yapabiliyor musunuz? Şirket logomuzu atabilirim", "zaman": "2026-12-16T13:07:00+03:00", "talepId": null },
+
+    { "id": "m-000037", "profilId": "butik", "musteriId": "c-010", "yon": "gelen", "metin": "Merhaba, bordo triko kazaktan S beden almak istiyorum. Arkadaşıma yılbaşı hediyesi, hediye paketi yapabilir misiniz? Adres üyelikte kayıtlı olan, Ankara", "zaman": "2026-12-10T14:05:00+03:00", "talepId": "t-000012" },
+    { "id": "m-000038", "profilId": "butik", "musteriId": "c-010", "yon": "giden", "metin": "Sayın Gizem Hanım,\n\nSiparişiniz KB-10305 numarasıyla oluşturulmuştur: Yün Karışımlı Triko Kazak, Bordo, S beden (1.990 TL) ve ücretsiz hediye paketi. Sipariş tutarı 2.000 TL'nin altında olduğu için 120 TL kargo ücreti eklenmiştir. Ödeme bağlantınız bu mesajın ardından iletilecektir; ödemenizin ardından siparişiniz 1–2 iş günü içinde kayıtlı adresinize kargoya verilir, Ankara'ya teslim tahmini 1–3 iş günüdür.\n\nSaygılarımızla,\nKumru Butik Müşteri Hizmetleri", "zaman": "2026-12-10T14:30:00+03:00", "talepId": "t-000012" },
+    { "id": "m-000039", "profilId": "butik", "musteriId": "c-010", "yon": "giden", "metin": "Sayın Gizem Hanım,\n\nKB-10305 numaralı siparişiniz hediye paketiyle hazırlanmış ve bugün kargoya verilmiştir. Kargo takip bilgisi sipariş sayfanızda yer almaktadır. Tahmini teslim süresi 1–3 iş günüdür.\n\nSaygılarımızla,\nKumru Butik Müşteri Hizmetleri", "zaman": "2026-12-11T16:45:00+03:00", "talepId": "t-000012" },
+    { "id": "m-000017", "profilId": "butik", "musteriId": "c-007", "yon": "gelen", "metin": "Selamlar, geçen hafta gelen saten eteği geri göndermek istiyorum, kombinlerime hiç uymadı. KB-10288 numaralı sipariş.", "zaman": "2026-12-15T10:12:00+03:00", "talepId": "t-000006" },
+    { "id": "m-000018", "profilId": "butik", "musteriId": "c-007", "yon": "giden", "metin": "Sayın Ceren Hanım,\n\nİade talebinizi aldık. Geçen hafta teslim aldığınız Saten Midi Etek 14 günlük iade süresi içindedir. Ürünün kullanılmamış, etiketi sökülmemiş ve faturasıyla birlikte gönderilmesi gerekmektedir. KB-10288 numaralı siparişiniz için anlaşmalı kargo iade kodunuz oluşturularak ayrıca iletilecektir. Ürün depomuza ulaşıp kontrol edildikten sonra ödeme tutarı 3 iş günü içinde ödeme yönteminize iade edilir.\n\nSaygılarımızla,\nKumru Butik Müşteri Hizmetleri", "zaman": "2026-12-15T10:40:00+03:00", "talepId": "t-000006" },
+    { "id": "m-000020", "profilId": "butik", "musteriId": "c-008", "yon": "gelen", "metin": "Merhaba, vizon blazer ceketi çok beğendim. M beden kaldıysa bir tane ayırabilir misiniz?", "zaman": "2026-12-15T12:25:00+03:00", "talepId": "t-000007" },
+    { "id": "m-000021", "profilId": "butik", "musteriId": "c-008", "yon": "gelen", "metin": "Ödemeyi kredi kartıyla yapacağım bu arada", "zaman": "2026-12-15T12:31:00+03:00", "talepId": "t-000007" },
+    { "id": "m-000022", "profilId": "butik", "musteriId": "c-009", "yon": "gelen", "metin": "İyi günler, keten gömlek elbise M beden geldi ama göğüsten dar oldu. L ile değiştirmek istiyorum. Sipariş no KB-10297", "zaman": "2026-12-15T15:02:00+03:00", "talepId": "t-000008" },
+    { "id": "m-000023", "profilId": "butik", "musteriId": "c-009", "yon": "giden", "metin": "Sayın Ayşe Hanım,\n\nDeğişim talebinizi aldık. KB-10297 numaralı siparişinizdeki Keten Gömlek Elbise için L beden stok durumunu kontrol ederek size bilgi vereceğiz. Değişimler teslimden itibaren 14 gün içinde ve stok olması koşuluyla yapılmaktadır; ilk değişimde kargo ücretsizdir. Ürünü kullanılmamış ve etiketli olarak, faturasıyla birlikte göndermenizi rica ederiz.\n\nSaygılarımızla,\nKumru Butik Müşteri Hizmetleri", "zaman": "2026-12-15T15:25:00+03:00", "talepId": "t-000008" },
+    { "id": "m-000026", "profilId": "butik", "musteriId": "c-010", "yon": "gelen", "metin": "3 gündür kargom hiç hareket etmiyor, takipte hep aynı aktarma merkezi görünüyor. KB-10305", "zaman": "2026-12-16T09:10:00+03:00", "talepId": "t-000009" },
+    { "id": "m-000027", "profilId": "butik", "musteriId": "c-010", "yon": "gelen", "metin": "Yılbaşı hediyesiydi, yetişmeyecekse iptal edip paramı geri istiyorum", "zaman": "2026-12-16T09:14:00+03:00", "talepId": "t-000009" },
+    { "id": "m-000040", "profilId": "butik", "musteriId": "c-010", "yon": "giden", "metin": "Sayın Gizem Hanım,\n\nYaşadığınız gecikme için özür dileriz. KB-10305 numaralı siparişinizin durumunu kargo firmasıyla görüşerek kontrol edeceğiz ve en kısa sürede size bilgi vereceğiz. Siparişinizin zamanında ulaşmaması durumunda iptal ve ücret iadesi seçeneklerini de sizinle paylaşacağız.\n\nSaygılarımızla,\nKumru Butik Müşteri Hizmetleri", "zaman": "2026-12-16T09:40:00+03:00", "talepId": "t-000009" },
+    { "id": "m-000024", "profilId": "butik", "musteriId": "c-009", "yon": "gelen", "metin": "Stok var mı öğrenebildiniz mi?", "zaman": "2026-12-16T10:05:00+03:00", "talepId": "t-000008" },
+    { "id": "m-000025", "profilId": "butik", "musteriId": "c-009", "yon": "giden", "metin": "Sayın Ayşe Hanım,\n\nL beden stokta mevcuttur ve sizin için ayrılmıştır. Değişim kargo kodunuz ayrıca iletilecektir; ürününüz depomuza ulaştığında L beden elbiseniz 1–2 iş günü içinde kargoya verilecektir.\n\nSaygılarımızla,\nKumru Butik Müşteri Hizmetleri", "zaman": "2026-12-16T10:20:00+03:00", "talepId": "t-000008" },
+    { "id": "m-000028", "profilId": "butik", "musteriId": "c-011", "yon": "gelen", "metin": "Kaşe kaban için kalıp nasıl? Genelde M giyiyorum ama içine kalın kazak giyeceğim", "zaman": "2026-12-16T11:40:00+03:00", "talepId": "t-000010" },
+    { "id": "m-000029", "profilId": "butik", "musteriId": "c-011", "yon": "giden", "metin": "Sayın Nazlı Hanım,\n\nKaşe Kaban normal kalıptır. Altına kalın kazak giymeyi düşünüyorsanız bir büyük bedeni, yani L bedeni öneriyoruz. Ölçülerinizi (göğüs, bel, basen) iletirseniz daha net bir öneride bulunabiliriz.\n\nSaygılarımızla,\nKumru Butik Müşteri Hizmetleri", "zaman": "2026-12-16T12:00:00+03:00", "talepId": "t-000010" },
+    { "id": "m-000030", "profilId": "butik", "musteriId": "c-011", "yon": "gelen", "metin": "Tamam L camel alayım o zaman, adresi birazdan yazarım", "zaman": "2026-12-16T12:15:00+03:00", "talepId": null },
+    { "id": "m-000019", "profilId": "butik", "musteriId": "c-007", "yon": "gelen", "metin": "Kodu aldım, yarın kargoya veriyorum. Teşekkürler.", "zaman": "2026-12-16T15:30:00+03:00", "talepId": null },
+    { "id": "m-000031", "profilId": "butik", "musteriId": "c-012", "yon": "gelen", "metin": "Merhaba, lacivert kadife abiyenin 40 bedeni kaldı mı? Cumartesi bir düğüne gideceğim", "zaman": "2026-12-16T16:20:00+03:00", "talepId": null },
+    { "id": "m-000032", "profilId": "butik", "musteriId": "c-012", "yon": "gelen", "metin": "Kargo yetişmezse mağazaya gelip alabilirim", "zaman": "2026-12-16T16:22:00+03:00", "talepId": null }
+  ],
+  "talepler": [
+    {
+      "id": "t-000001", "profilId": "pastane", "musteriId": "c-001", "mesajIdleri": ["m-000001", "m-000003"],
+      "tur": "siparis", "ozet": "20 Aralık 16-20 kişilik karamelli fındıklı pasta, yazılı",
+      "bilgiler": {"urun": "Karamelli Fındıklı Pasta", "adet": 1, "tarih": "2026-12-20", "saat": "13:00", "kisi_sayisi": 20, "pasta_yazisi": "Mutlu yıllar Kerem", "teslimat_sekli": "gel-al"},
+      "eksikBilgiler": [], "aciliyet": "dusuk",
+      "durum": "islemde", "gorevIdleri": ["g-000004"],
+      "cevapOnerisi": "Harika, not aldık! 20 Aralık Pazar saat 13:00'te gel-al olarak ayırıyoruz. Kaporayı mağazada ödediğinizde siparişiniz kesinleşmiş olacak. Görüşmek üzere 🧁\nSevgiler, Tarçın Sokak Pastanesi",
+      "gonderilenCevap": "Harika, not aldık! 20 Aralık Pazar saat 13:00'te gel-al olarak ayırıyoruz. Kaporayı mağazada ödediğinizde siparişiniz kesinleşmiş olacak. Görüşmek üzere 🧁\nSevgiler, Tarçın Sokak Pastanesi",
+      "olusturma": "2026-12-15T09:43:00+03:00", "guncelleme": "2026-12-15T10:35:00+03:00",
+      "ai": {"model": "ornek-veri"}
+    },
+    {
+      "id": "t-000002", "profilId": "pastane", "musteriId": "c-002", "mesajIdleri": ["m-000005"],
+      "tur": "soru", "ozet": "Çölyak için glutensiz ürün soruyor",
+      "bilgiler": {"urun": null, "adet": null, "tarih": null, "saat": null, "kisi_sayisi": null, "pasta_yazisi": null, "teslimat_sekli": null},
+      "eksikBilgiler": [], "aciliyet": "dusuk",
+      "durum": "yanitlandi", "gorevIdleri": [],
+      "cevapOnerisi": "Merhaba Mert Bey! Glutensiz Limonlu Kek her gün vitrinimizde oluyor (650 TL, 6–8 dilim), yarın gelirseniz alabilirsiniz. Glutensiz yaş pasta isterseniz en az 3 gün önceden siparişle hazırlıyoruz. Yalnız şunu bilmenizi isteriz: aynı mutfakta çalıştığımız için ürünlerimiz eser miktarda gluten içerebilir, anneniz için bunu göz önünde bulundurun lütfen. Bekleriz! 😊\nSevgiler, Tarçın Sokak Pastanesi",
+      "gonderilenCevap": "Merhaba Mert Bey! Glutensiz Limonlu Kek her gün vitrinimizde oluyor (650 TL, 6–8 dilim), yarın gelirseniz alabilirsiniz. Glutensiz yaş pasta isterseniz en az 3 gün önceden siparişle hazırlıyoruz. Yalnız şunu bilmenizi isteriz: aynı mutfakta çalıştığımız için ürünlerimiz eser miktarda gluten içerebilir, anneniz için bunu göz önünde bulundurun lütfen. Bekleriz! 😊\nSevgiler, Tarçın Sokak Pastanesi",
+      "olusturma": "2026-12-15T11:06:00+03:00", "guncelleme": "2026-12-15T11:20:00+03:00",
+      "ai": {"model": "ornek-veri"}
+    },
+    {
+      "id": "t-000003", "profilId": "pastane", "musteriId": "c-003", "mesajIdleri": ["m-000008", "m-000009"],
+      "tur": "tadim_randevusu", "ozet": "Katlı düğün pastası tadımı, cumartesi 14:00, 3 kişi",
+      "bilgiler": {"urun": "Katlı Düğün Pastası", "adet": null, "tarih": "2026-12-19", "saat": "14:00", "kisi_sayisi": 3, "pasta_yazisi": null, "teslimat_sekli": null},
+      "eksikBilgiler": [], "aciliyet": "orta",
+      "durum": "yeni", "gorevIdleri": [],
+      "cevapOnerisi": "Merhaba Elif Hanım, şimdiden çok mutluluklar! 💐 Katlı düğün pastası tadımı için 19 Aralık Cumartesi 14:00'ü sizin için ayırabiliriz. Tadım yaklaşık 30 dakika sürüyor, 3 çeşit tadıyorsunuz; 3 kişi gelebilirsiniz, hiç sorun değil. Tadım ücreti 400 TL, siparişi bizden verirseniz pasta ücretinden düşüyoruz. Onaylarsanız randevunuzu kesinleştirelim.\nSevgiler, Tarçın Sokak Pastanesi",
+      "gonderilenCevap": null,
+      "olusturma": "2026-12-15T14:13:00+03:00", "guncelleme": "2026-12-15T14:21:00+03:00",
+      "ai": {"model": "ornek-veri"}
+    },
+    {
+      "id": "t-000004", "profilId": "pastane", "musteriId": "c-004", "mesajIdleri": ["m-000010", "m-000011"],
+      "tur": "sikayet", "ozet": "Pazar alınan cupcakelerin ikisinde krema erimiş",
+      "bilgiler": {"urun": "Cupcake Kutusu (6'lı)", "adet": null, "tarih": null, "saat": null, "kisi_sayisi": null, "pasta_yazisi": null, "teslimat_sekli": null},
+      "eksikBilgiler": [], "aciliyet": "yuksek",
+      "durum": "yeni", "gorevIdleri": [],
+      "cevapOnerisi": "Merhaba Burak Bey, yaşadığınız durum için gerçekten çok üzgünüz 🙁 Fotoğraf için teşekkür ederiz, ekibimizle hemen inceliyoruz. Cupcakeleri pazar günü saat kaçta teslim aldığınızı yazabilir misiniz? Sizi en kısa sürede arayıp konuyu birlikte çözelim.\nSevgiler, Tarçın Sokak Pastanesi",
+      "gonderilenCevap": null,
+      "olusturma": "2026-12-15T16:41:00+03:00", "guncelleme": "2026-12-15T16:43:00+03:00",
+      "ai": {"model": "ornek-veri"}
+    },
+    {
+      "id": "t-000005", "profilId": "pastane", "musteriId": "c-005", "mesajIdleri": ["m-000012"],
+      "tur": "siparis", "ozet": "Yarın 18:00 için 10 kişilik çikolatalı pasta, acil",
+      "bilgiler": {"urun": "Çikolatalı Yaş Pasta", "adet": 1, "tarih": "2026-12-17", "saat": "18:00", "kisi_sayisi": 10, "pasta_yazisi": null, "teslimat_sekli": "gel-al"},
+      "eksikBilgiler": [], "aciliyet": "yuksek",
+      "durum": "yanitlandi", "gorevIdleri": [],
+      "cevapOnerisi": "Merhaba! Yaş pastalarımızı tazelik için en az 2 gün önceden siparişle hazırlıyoruz, bu yüzden yarına yetiştiremiyoruz, kusura bakmayın 🙏 Cuma (18 Aralık) için 8–10 kişilik Çikolatalı Yaş Pastayı (1.450 TL) memnuniyetle hazırlarız. Yarın için acil bir şey gerekirse vitrindeki San Sebastian Cheesecake ya da dilim pastalarımızı stok varsa aynı gün alabilirsiniz.\nSevgiler, Tarçın Sokak Pastanesi",
+      "gonderilenCevap": "Merhaba! Yaş pastalarımızı tazelik için en az 2 gün önceden siparişle hazırlıyoruz, bu yüzden yarına yetiştiremiyoruz, kusura bakmayın 🙏 Cuma (18 Aralık) için 8–10 kişilik Çikolatalı Yaş Pastayı (1.450 TL) memnuniyetle hazırlarız. Yarın için acil bir şey gerekirse vitrindeki San Sebastian Cheesecake ya da dilim pastalarımızı stok varsa aynı gün alabilirsiniz.\nSevgiler, Tarçın Sokak Pastanesi",
+      "olusturma": "2026-12-16T09:16:00+03:00", "guncelleme": "2026-12-16T09:30:00+03:00",
+      "ai": {"model": "ornek-veri"}
+    },
+    {
+      "id": "t-000011", "profilId": "pastane", "musteriId": "c-006", "mesajIdleri": ["m-000033", "m-000035"],
+      "tur": "siparis", "ozet": "Çarşamba 12:30 Ataşehir ofise 20 kişilik çikolatalı pasta",
+      "bilgiler": {"urun": "Çikolatalı Yaş Pasta", "adet": 1, "tarih": "2026-12-16", "saat": "12:30", "kisi_sayisi": 20, "pasta_yazisi": null, "teslimat_sekli": "adrese teslim"},
+      "eksikBilgiler": [], "aciliyet": "orta",
+      "durum": "islemde", "gorevIdleri": ["g-000003", "g-000007"],
+      "cevapOnerisi": "Kaporanız bize ulaştı, çok teşekkürler! 🎂 Siparişiniz kesinleşti: 16 Aralık Çarşamba, 16–20 kişilik Çikolatalı Yaş Pasta, yazısız, 12:00–13:00 arası ofisinize teslim. Kalan 1.890 TL'yi teslimatta ödeyebilirsiniz.\nSevgiler, Tarçın Sokak Pastanesi",
+      "gonderilenCevap": "Kaporanız bize ulaştı, çok teşekkürler! 🎂 Siparişiniz kesinleşti: 16 Aralık Çarşamba, 16–20 kişilik Çikolatalı Yaş Pasta, yazısız, 12:00–13:00 arası ofisinize teslim. Kalan 1.890 TL'yi teslimatta ödeyebilirsiniz.\nSevgiler, Tarçın Sokak Pastanesi",
+      "olusturma": "2026-12-12T16:21:00+03:00", "guncelleme": "2026-12-13T10:20:00+03:00",
+      "ai": {"model": "ornek-veri"}
+    },
+    {
+      "id": "t-000006", "profilId": "butik", "musteriId": "c-007", "mesajIdleri": ["m-000017"],
+      "tur": "iade", "ozet": "Saten midi etek iadesi, kombine uymadı",
+      "bilgiler": {"urun": "Saten Midi Etek", "adet": null, "beden": null, "renk": null, "tarih": null, "saat": null, "adres": null, "siparis_no": "KB-10288", "iade_nedeni": "Kombinlerine uymadı"},
+      "eksikBilgiler": [], "aciliyet": "orta",
+      "durum": "yanitlandi", "gorevIdleri": [],
+      "cevapOnerisi": "Sayın Ceren Hanım,\n\nİade talebinizi aldık. Geçen hafta teslim aldığınız Saten Midi Etek 14 günlük iade süresi içindedir. Ürünün kullanılmamış, etiketi sökülmemiş ve faturasıyla birlikte gönderilmesi gerekmektedir. KB-10288 numaralı siparişiniz için anlaşmalı kargo iade kodunuz oluşturularak ayrıca iletilecektir. Ürün depomuza ulaşıp kontrol edildikten sonra ödeme tutarı 3 iş günü içinde ödeme yönteminize iade edilir.\n\nSaygılarımızla,\nKumru Butik Müşteri Hizmetleri",
+      "gonderilenCevap": "Sayın Ceren Hanım,\n\nİade talebinizi aldık. Geçen hafta teslim aldığınız Saten Midi Etek 14 günlük iade süresi içindedir. Ürünün kullanılmamış, etiketi sökülmemiş ve faturasıyla birlikte gönderilmesi gerekmektedir. KB-10288 numaralı siparişiniz için anlaşmalı kargo iade kodunuz oluşturularak ayrıca iletilecektir. Ürün depomuza ulaşıp kontrol edildikten sonra ödeme tutarı 3 iş günü içinde ödeme yönteminize iade edilir.\n\nSaygılarımızla,\nKumru Butik Müşteri Hizmetleri",
+      "olusturma": "2026-12-15T10:13:00+03:00", "guncelleme": "2026-12-15T10:40:00+03:00",
+      "ai": {"model": "ornek-veri"}
+    },
+    {
+      "id": "t-000007", "profilId": "butik", "musteriId": "c-008", "mesajIdleri": ["m-000020", "m-000021"],
+      "tur": "siparis", "ozet": "Vizon oversize blazer ceket M beden, kredi kartı",
+      "bilgiler": {"urun": "Oversize Blazer Ceket", "adet": 1, "beden": "M", "renk": "Vizon", "tarih": null, "saat": null, "adres": null, "siparis_no": null, "iade_nedeni": null},
+      "eksikBilgiler": ["adres"], "aciliyet": "orta",
+      "durum": "yeni", "gorevIdleri": [],
+      "cevapOnerisi": "Sayın Selin Hanım,\n\nİlginiz için teşekkür ederiz. Oversize Blazer Ceket (3.690 TL) Vizon renk M beden için stok durumunu kontrol ederek size bilgi vereceğiz. Ürün bol kalıptır; kendi bedeninizi ya da bir küçük bedeni öneriyoruz. Siparişinizi oluşturabilmemiz için teslimat adresinizi iletmenizi rica ederiz. Ödemeyi kredi kartıyla vade farksız 3 taksite kadar yapabilirsiniz; ödeme bağlantısı sipariş oluşturulduğunda gönderilecektir. Siparişiniz 2.000 TL üzerinde olduğundan kargo ücretsizdir.\n\nSaygılarımızla,\nKumru Butik Müşteri Hizmetleri",
+      "gonderilenCevap": null,
+      "olusturma": "2026-12-15T12:26:00+03:00", "guncelleme": "2026-12-15T12:32:00+03:00",
+      "ai": {"model": "ornek-veri"}
+    },
+    {
+      "id": "t-000008", "profilId": "butik", "musteriId": "c-009", "mesajIdleri": ["m-000022", "m-000024"],
+      "tur": "beden_degisimi", "ozet": "Keten gömlek elbise M'den L'ye değişim",
+      "bilgiler": {"urun": "Keten Gömlek Elbise", "adet": null, "beden": "L", "renk": null, "tarih": null, "saat": null, "adres": null, "siparis_no": "KB-10297", "iade_nedeni": "Göğüsten dar"},
+      "eksikBilgiler": [], "aciliyet": "orta",
+      "durum": "islemde", "gorevIdleri": ["g-000005"],
+      "cevapOnerisi": "Sayın Ayşe Hanım,\n\nL beden stok durumunu kontrol ederek en kısa sürede size bilgi vereceğiz. Stok teyidinin ardından değişim kargo kodunuz iletilecektir.\n\nSaygılarımızla,\nKumru Butik Müşteri Hizmetleri",
+      "gonderilenCevap": "Sayın Ayşe Hanım,\n\nL beden stokta mevcuttur ve sizin için ayrılmıştır. Değişim kargo kodunuz ayrıca iletilecektir; ürününüz depomuza ulaştığında L beden elbiseniz 1–2 iş günü içinde kargoya verilecektir.\n\nSaygılarımızla,\nKumru Butik Müşteri Hizmetleri",
+      "olusturma": "2026-12-15T15:03:00+03:00", "guncelleme": "2026-12-16T10:22:00+03:00",
+      "ai": {"model": "ornek-veri"}
+    },
+    {
+      "id": "t-000009", "profilId": "butik", "musteriId": "c-010", "mesajIdleri": ["m-000026", "m-000027"],
+      "tur": "sikayet", "ozet": "Kargo 3 gündür ilerlemiyor, yetişmezse iptal istiyor",
+      "bilgiler": {"urun": null, "adet": null, "beden": null, "renk": null, "tarih": null, "saat": null, "adres": null, "siparis_no": "KB-10305", "iade_nedeni": null},
+      "eksikBilgiler": [], "aciliyet": "yuksek",
+      "durum": "islemde", "gorevIdleri": ["g-000006"],
+      "cevapOnerisi": "Sayın Gizem Hanım,\n\nYaşadığınız gecikme için özür dileriz. KB-10305 numaralı siparişinizin durumunu kargo firmasıyla görüşerek kontrol edeceğiz ve en kısa sürede size bilgi vereceğiz. Siparişinizin zamanında ulaşmaması durumunda iptal ve ücret iadesi seçeneklerini de sizinle paylaşacağız.\n\nSaygılarımızla,\nKumru Butik Müşteri Hizmetleri",
+      "gonderilenCevap": "Sayın Gizem Hanım,\n\nYaşadığınız gecikme için özür dileriz. KB-10305 numaralı siparişinizin durumunu kargo firmasıyla görüşerek kontrol edeceğiz ve en kısa sürede size bilgi vereceğiz. Siparişinizin zamanında ulaşmaması durumunda iptal ve ücret iadesi seçeneklerini de sizinle paylaşacağız.\n\nSaygılarımızla,\nKumru Butik Müşteri Hizmetleri",
+      "olusturma": "2026-12-16T09:11:00+03:00", "guncelleme": "2026-12-16T09:45:00+03:00",
+      "ai": {"model": "ornek-veri"}
+    },
+    {
+      "id": "t-000010", "profilId": "butik", "musteriId": "c-011", "mesajIdleri": ["m-000028"],
+      "tur": "soru", "ozet": "Kaşe kaban kalıbı, kalın kazakla hangi beden",
+      "bilgiler": {"urun": "Kaşe Kaban", "adet": null, "beden": null, "renk": null, "tarih": null, "saat": null, "adres": null, "siparis_no": null, "iade_nedeni": null},
+      "eksikBilgiler": [], "aciliyet": "dusuk",
+      "durum": "yanitlandi", "gorevIdleri": [],
+      "cevapOnerisi": "Sayın Nazlı Hanım,\n\nKaşe Kaban normal kalıptır. Altına kalın kazak giymeyi düşünüyorsanız bir büyük bedeni, yani L bedeni öneriyoruz. Ölçülerinizi (göğüs, bel, basen) iletirseniz daha net bir öneride bulunabiliriz.\n\nSaygılarımızla,\nKumru Butik Müşteri Hizmetleri",
+      "gonderilenCevap": "Sayın Nazlı Hanım,\n\nKaşe Kaban normal kalıptır. Altına kalın kazak giymeyi düşünüyorsanız bir büyük bedeni, yani L bedeni öneriyoruz. Ölçülerinizi (göğüs, bel, basen) iletirseniz daha net bir öneride bulunabiliriz.\n\nSaygılarımızla,\nKumru Butik Müşteri Hizmetleri",
+      "olusturma": "2026-12-16T11:41:00+03:00", "guncelleme": "2026-12-16T12:00:00+03:00",
+      "ai": {"model": "ornek-veri"}
+    },
+    {
+      "id": "t-000012", "profilId": "butik", "musteriId": "c-010", "mesajIdleri": ["m-000037"],
+      "tur": "siparis", "ozet": "Bordo triko kazak S beden, hediye paketli, Ankara",
+      "bilgiler": {"urun": "Yün Karışımlı Triko Kazak", "adet": 1, "beden": "S", "renk": "Bordo", "tarih": null, "saat": null, "adres": "Üyelik kaydındaki adres (Ankara)", "siparis_no": null, "iade_nedeni": null},
+      "eksikBilgiler": [], "aciliyet": "orta",
+      "durum": "tamamlandi", "gorevIdleri": ["g-000001", "g-000002"],
+      "cevapOnerisi": "Sayın Gizem Hanım,\n\nSiparişiniz KB-10305 numarasıyla oluşturulmuştur: Yün Karışımlı Triko Kazak, Bordo, S beden (1.990 TL) ve ücretsiz hediye paketi. Sipariş tutarı 2.000 TL'nin altında olduğu için 120 TL kargo ücreti eklenmiştir. Ödeme bağlantınız bu mesajın ardından iletilecektir; ödemenizin ardından siparişiniz 1–2 iş günü içinde kayıtlı adresinize kargoya verilir, Ankara'ya teslim tahmini 1–3 iş günüdür.\n\nSaygılarımızla,\nKumru Butik Müşteri Hizmetleri",
+      "gonderilenCevap": "Sayın Gizem Hanım,\n\nKB-10305 numaralı siparişiniz hediye paketiyle hazırlanmış ve bugün kargoya verilmiştir. Kargo takip bilgisi sipariş sayfanızda yer almaktadır. Tahmini teslim süresi 1–3 iş günüdür.\n\nSaygılarımızla,\nKumru Butik Müşteri Hizmetleri",
+      "olusturma": "2026-12-10T14:06:00+03:00", "guncelleme": "2026-12-11T16:45:00+03:00",
+      "ai": {"model": "ornek-veri"}
+    }
+  ],
+  "gorevler": [
+    {
+      "id": "g-000001", "profilId": "butik", "talepId": "t-000012", "musteriId": "c-010",
+      "birim": "depo", "baslik": "KB-10305: Bordo triko kazak S, hediye paketi hazırla",
+      "aciklama": "Yün Karışımlı Triko Kazak, Bordo, S beden. Ücretsiz hediye paketi. Ödeme alındıktan sonra paketle.",
+      "sonTarih": "2026-12-11", "sonSaat": null, "oncelik": "orta",
+      "durum": "tamamlandi", "oncekiGorevId": null,
+      "olusturma": "2026-12-10T14:35:00+03:00", "guncelleme": "2026-12-11T11:10:00+03:00", "tamamlanma": "2026-12-11T11:10:00+03:00",
+      "gecmis": [
+        { "zaman": "2026-12-10T14:35:00+03:00", "islem": "olusturuldu", "detay": "Depo ve Paketleme'ye aktarıldı" },
+        { "zaman": "2026-12-11T09:40:00+03:00", "islem": "basladi", "detay": "Ödeme alındı, paketlemeye başlandı" },
+        { "zaman": "2026-12-11T11:10:00+03:00", "islem": "tamamlandi", "detay": "Hediye paketi hazır" },
+        { "zaman": "2026-12-11T11:10:00+03:00", "islem": "aktarildi", "detay": "Kargo birimine aktarıldı (g-000002)" }
+      ]
+    },
+    {
+      "id": "g-000002", "profilId": "butik", "talepId": "t-000012", "musteriId": "c-010",
+      "birim": "kargo", "baslik": "KB-10305: Paketi kargoya teslim et",
+      "aciklama": "Ankara, üyelik kaydındaki adres. Takip numarasını sipariş kaydına gir.",
+      "sonTarih": "2026-12-11", "sonSaat": "17:00", "oncelik": "orta",
+      "durum": "tamamlandi", "oncekiGorevId": "g-000001",
+      "olusturma": "2026-12-11T11:10:00+03:00", "guncelleme": "2026-12-11T16:30:00+03:00", "tamamlanma": "2026-12-11T16:30:00+03:00",
+      "gecmis": [
+        { "zaman": "2026-12-11T11:10:00+03:00", "islem": "olusturuldu", "detay": "Depo ve Paketleme'den aktarıldı (g-000001)" },
+        { "zaman": "2026-12-11T15:50:00+03:00", "islem": "basladi", "detay": "" },
+        { "zaman": "2026-12-11T16:30:00+03:00", "islem": "tamamlandi", "detay": "Kargoya verildi, takip no sipariş kaydında" }
+      ]
+    },
+    {
+      "id": "g-000003", "profilId": "pastane", "talepId": "t-000011", "musteriId": "c-006",
+      "birim": "mutfak", "baslik": "Çikolatalı Yaş Pasta, 16–20 kişilik hazırla",
+      "aciklama": "Yazı yok (müşteri mum koyacak). Adrese teslim 12:00–13:00, Ataşehir. Kapora alındı.",
+      "sonTarih": "2026-12-16", "sonSaat": "11:00", "oncelik": "orta",
+      "durum": "tamamlandi", "oncekiGorevId": null,
+      "olusturma": "2026-12-13T10:20:00+03:00", "guncelleme": "2026-12-16T10:50:00+03:00", "tamamlanma": "2026-12-16T10:50:00+03:00",
+      "gecmis": [
+        { "zaman": "2026-12-13T10:20:00+03:00", "islem": "olusturuldu", "detay": "Üretim Mutfağı'na aktarıldı" },
+        { "zaman": "2026-12-15T14:00:00+03:00", "islem": "basladi", "detay": "Pandispanya pişirildi" },
+        { "zaman": "2026-12-16T10:50:00+03:00", "islem": "tamamlandi", "detay": "Pasta hazır, kutulamaya verildi" },
+        { "zaman": "2026-12-16T10:50:00+03:00", "islem": "aktarildi", "detay": "Paketleme ve Teslimat'a aktarıldı (g-000007)" }
+      ]
+    },
+    {
+      "id": "g-000004", "profilId": "pastane", "talepId": "t-000001", "musteriId": "c-001",
+      "birim": "mutfak", "baslik": "Karamelli Fındıklı Pasta, 16–20 kişilik hazırla",
+      "aciklama": "Pasta yazısı: Mutlu yıllar Kerem. Gel-al 13:00. Fındık uyarısı verildi. Kapora mağazada ödenecek, kapora gelmeden üretime başlama.",
+      "sonTarih": "2026-12-20", "sonSaat": "12:00", "oncelik": "dusuk",
+      "durum": "bekliyor", "oncekiGorevId": null,
+      "olusturma": "2026-12-15T10:35:00+03:00", "guncelleme": "2026-12-15T10:35:00+03:00", "tamamlanma": null,
+      "gecmis": [
+        { "zaman": "2026-12-15T10:35:00+03:00", "islem": "olusturuldu", "detay": "Üretim Mutfağı'na aktarıldı" }
+      ]
+    },
+    {
+      "id": "g-000005", "profilId": "butik", "talepId": "t-000008", "musteriId": "c-009",
+      "birim": "depo", "baslik": "KB-10297: Keten Gömlek Elbise L bedeni ayır, değişimi gönder",
+      "aciklama": "M beden iade gelince etiket ve kullanım kontrolü yap; L bedeni 1–2 iş günü içinde kargoya ver. İlk değişim, kargo ücretsiz.",
+      "sonTarih": null, "sonSaat": null, "oncelik": "orta",
+      "durum": "yapiliyor", "oncekiGorevId": null,
+      "olusturma": "2026-12-15T15:30:00+03:00", "guncelleme": "2026-12-16T10:22:00+03:00", "tamamlanma": null,
+      "gecmis": [
+        { "zaman": "2026-12-15T15:30:00+03:00", "islem": "olusturuldu", "detay": "Depo ve Paketleme'ye aktarıldı" },
+        { "zaman": "2026-12-16T09:55:00+03:00", "islem": "basladi", "detay": "Stok kontrol edildi" },
+        { "zaman": "2026-12-16T10:22:00+03:00", "islem": "not", "detay": "L beden ayrıldı; M beden iadesi bekleniyor" }
+      ]
+    },
+    {
+      "id": "g-000006", "profilId": "butik", "talepId": "t-000009", "musteriId": "c-010",
+      "birim": "kargo", "baslik": "KB-10305: Takılan gönderiyi kargo firmasıyla çöz",
+      "aciklama": "Gönderi 3 gündür aynı aktarma merkezinde. Kargo firmasını ara; yılbaşına yetişmeyecekse iptal ve ücret iadesi kararı için İşletme Sahibi'ne aktar.",
+      "sonTarih": "2026-12-17", "sonSaat": null, "oncelik": "yuksek",
+      "durum": "bekliyor", "oncekiGorevId": null,
+      "olusturma": "2026-12-16T09:45:00+03:00", "guncelleme": "2026-12-16T09:45:00+03:00", "tamamlanma": null,
+      "gecmis": [
+        { "zaman": "2026-12-16T09:45:00+03:00", "islem": "olusturuldu", "detay": "Kargo birimine aktarıldı (şikayet; varsayılan birim yerine Kargo seçildi)" }
+      ]
+    },
+    {
+      "id": "g-000007", "profilId": "pastane", "talepId": "t-000011", "musteriId": "c-006",
+      "birim": "paket_teslimat", "baslik": "Pastayı kutula, Ataşehir ofise teslim et",
+      "aciklama": "12:00–13:00 arası teslim, adres sipariş notunda (müşterinin kayıtlı ofis adresi). Kalan 1.890 TL teslimatta tahsil edilecek.",
+      "sonTarih": "2026-12-16", "sonSaat": "13:00", "oncelik": "orta",
+      "durum": "yapiliyor", "oncekiGorevId": "g-000003",
+      "olusturma": "2026-12-16T10:50:00+03:00", "guncelleme": "2026-12-16T11:30:00+03:00", "tamamlanma": null,
+      "gecmis": [
+        { "zaman": "2026-12-16T10:50:00+03:00", "islem": "olusturuldu", "detay": "Üretim Mutfağı'ndan aktarıldı (g-000003)" },
+        { "zaman": "2026-12-16T11:30:00+03:00", "islem": "basladi", "detay": "Kurye yola çıktı" }
+      ]
+    }
+  ]
+}
