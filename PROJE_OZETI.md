@@ -252,7 +252,7 @@ Ekipte rol ayrımı yoktur: üç kişi de eşit proje ekibi üyesidir. İşler f
 | Gemini ücretsiz katman kotası (ölçüm/demoda 429) | Orta | Yüksek | Hız sınırlı ölçüm, ölçümü günlere yayma, demo öncesi kota kontrolü, Claude'a geçiş, yedek video |
 | Ücretsiz katman koşullarının değişmesi / modelin kaldırılması | Düşük | Orta | Model listeden seçilir, Claude yedeği kodda |
 
-Tam risk kaydı (20 risk, puanlı): `yonetim/risk-kaydi.xlsx`. Bütçe (03.12.2026, plan değişikliği 2 sonrası): toplam 165.800 TL (değişiklik 1 sonrası 164.400 TL; görev ekranı için +2 adam-saat), API 0 TL (Gemini ücretsiz katman); Claude'a geçiş için 780 TL yedek bütçe, toplama dahil değil.
+Tam risk kaydı (20 risk, puanlı): `yonetim/risk-kaydi.xlsx`. Bütçe (03.12.2026, plan değişikliği 2 sonrası): toplam 161.960 TL (değişiklik 1 sonrası 160.560 TL; görev ekranı için +2 adam-saat; kodlama asistanı aboneliği aylık 20 USD = 960 TL), API 0 TL (Gemini ücretsiz katman); Claude'a geçiş için 780 TL yedek bütçe, toplama dahil değil.
 
 ## 12. Demo senaryosu (yaklaşık 3 dk, 4 adım; ayrıntı `veri/demo-senaryosu.md`)
 
@@ -362,3 +362,4 @@ Dönem sonunda iki çıktı teslim edilecek: **proje raporu (PDF)** ve **final s
 | 10.12.2026 | Birime aktarım koşulları: talep yalnız müşteriye cevap gönderildikten sonra ve profilde bu tür için "zorunlu" işaretli bilgiler (ör. siparişte tarih ve saat) alındıktan sonra birime aktarılır; eksikse talep "Bilgi bekleniyor" diye izlenir. Talep detayındaki ayrı "Birime Aktar" butonu kaldırıldı; aktarım cevaptan sonra önerilir, ertelenirse "Aktarım bekliyor" uyarısından yapılır | Kullanıcı kararı: hazırlığa eksik bilgiyle başlanmasın, cevapsız talep birime gitmesin |
 | 10.12.2026 | Standart bilgi alanları (ürün, adet, tarih, saat) profil ekranında her zaman görünür ve silinemez; aynı bilgi için açılan alan (ör. "Miktar") standart alana birleşir, eski veritabanında açılışta bir kez birleştirilir | Hata: yapay zeka "1 adet"i standart `adet`e yazdı, zorunlu "miktar" boş kaldı ve sipariş birime aktarılamadı |
 | 10.12.2026 | Müşteri durum bildirimleri: iş Yapılıyor'a geçince ("hazırlanmaya başladı") ve talebin son işi bitince ("hazır") müşteriye mesaj önerilir. Metinler İşletme Profili › Müşteri bildirimleri'nde tür başına (boş: önerilmez), yapay zekasız şablonla doldurulur; her bildirim esnaf onayıyla gider | Kullanıcı isteği; "asistan müşteriye kendi başına mesaj göndermez" ilkesi korundu (tek tıkla onay) |
+| 11.12.2026 | Kodlama asistanı aboneliği ekibin kullandığı aylık 20 USD'lik paketle güncellendi (önceki varsayım 100 USD): abonelik 4.800 TL → 960 TL, toplam planlanan bütçe 165.800 TL → 161.960 TL. Süre, kritik yol ve işçilik değişmedi (kullanıcı kararı). |

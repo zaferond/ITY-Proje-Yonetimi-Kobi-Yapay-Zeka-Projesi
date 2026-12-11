@@ -13,8 +13,8 @@
 | H | Final sunumu ve demo senaryosu | 28 | 19.600,00 | 80 | 0,00 | 19.600,00 |
 | R | Proje raporunun tamamlanması (izleme ve sonuç bölümleri) | 16 | 11.200,00 | 0 | 0,00 | 11.200,00 |
 | T | Proje tamponu (kritik zincir) | 0 | 0,00 | 0 | 0,00 | 0,00 |
-| O1 | Yapay zeka kodlama asistanı aboneliği (1 ay) (varsayım) |  |  |  | 4.800,00 | 4.800,00 |
-|  | **Toplam** | **230** | **161.000,00** | **625** | **4.800,00** | **165.800,00** |
+| O1 | Yapay zeka kodlama asistanı aboneliği (1 ay) |  |  |  | 960,00 | 960,00 |
+|  | **Toplam** | **230** | **161.000,00** | **625** | **960,00** | **161.960,00** |
 
 - API çağrı sayıları plan varsayımıdır (geliştirme denemeleri, ölçüm turları, demo ve prova).
 - API çağrıları varsayılan sağlayıcıyla (Google Gemini, ücretsiz katman) 0 TL'dir.

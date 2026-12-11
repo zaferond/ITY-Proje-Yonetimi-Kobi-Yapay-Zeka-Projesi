@@ -7,7 +7,7 @@
 | E | Ekranlar: müşteri, panel, detay, görevler | 6 | 9 | 15 | 9,50 | 1,50 | 59.850 | 2 | 12.600 | %79 | [doldurulacak] | [doldurulacak] |
 | G | Test, doğruluk ölçümü, iyileştirme | 3 | 4 | 7 | 4,33 | 0,67 | 42.467 | 2 | 19.600 | %54 | [doldurulacak] | [doldurulacak] |
 |  | **Geliştirme toplamı (C+D+E+G)** | **17** | **26** | **44** | **27,50** | **2,37** | **186.083** | **9** | **63.000** | **%67** | **[doldurulacak]** | **[doldurulacak]** |
-|  | **Proje toplamı (tampon dahil)** |  |  |  | **33,50** |  | **284.083** | **15** | **165.800** | **%55** | **[doldurulacak]** | **[doldurulacak]** |
+|  | **Proje toplamı (tampon dahil)** |  |  |  | **33,50** |  | **284.083** | **15** | **161.960** | **%55** | **[doldurulacak]** | **[doldurulacak]** |
 
 - te = (a + 4m + b) / 6, σ = (b − a) / 6. Klasik tahminler varsayım (ekip tahmini, onay bekliyor).
 - Klasik işçilik = YZ destekli plandaki iş gücü karışımı × (te / plan süresi). Toplam satırında σ = √(Σσ²).

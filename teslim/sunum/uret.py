@@ -1307,7 +1307,7 @@ def s13_butce(prs, sl):
                                     (f"{tl(isc)} (%{round(100 * isc / toplam)})", {"renk": BEYAZ})],
                                    [("■ ", {"renk": KIREMIT, "font": IKON_FONT}), ("Diğer ", {"b": True, "renk": BEYAZ}),
                                     (f"{tl(dig)} (%{round(100 * dig / toplam)})", {"renk": BEYAZ})],
-                                   [(f"Yapay zeka {tl(OZET['api_tl'])} · kodlama aboneliği {tl(dig - OZET['api_tl'])}", {"renk": TEAL_SOLUK})]],
+                                   [(f"Yapay zeka {tl(OZET['api_tl'])} · kodlama aboneliği {tl(dig - OZET['api_tl']).replace(' ', chr(160))}", {"renk": TEAL_SOLUK})]],
          boyut=12, aralik=4)
     ucret_k = [k for k in EKIP_SAAT[0] if "ücret" in k.lower()]
     ucret = sorted({r[ucret_k[0]] for r in EKIP_SAAT if ucret_k and r[ucret_k[0]].strip()})
@@ -1316,7 +1316,7 @@ def s13_butce(prs, sl):
          [[(f"Saatlik ücret {', '.join(ucret)} TL (herkes için aynı, ödeme yapılmaz)" if ucret else "Saatlik ücret varsayımsal", {})],
           [(f"1 USD = {ondalik(OZET['usd_tl_varsayim'], 0)} TL", {})],
           [(f"Claude yedeği {tl(YEDEK_API_TL)}: toplama dahil değil", {})],
-          [("Yapay zeka kullanım miktarı ve abonelik tutarı varsayımdır.", {})]], boyut=12, renk=BEYAZ, aralik=4)
+          [("Yapay zeka kullanım miktarı varsayımdır; abonelik aylık 20 USD.", {})]], boyut=12, renk=BEYAZ, aralik=4)
     # grafik
     GX = L + pw + 20
     GW = R - GX

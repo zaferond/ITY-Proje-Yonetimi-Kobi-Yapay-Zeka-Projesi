@@ -283,7 +283,7 @@ def tablo_butce(m):
               ["Hafta", "Tarih aralığı", "İş günü", "Haftalık işçilik, TL", "Haftalık diğer maliyet, TL", "Haftalık toplam, TL", "Kümülatif, TL"],
               sat, [f"Dengelenmiş plana göre hesaplanmıştır (kaydırılan işler: {m.kaydirma_ozeti()}).",
                     "İşçilik = adam-saat × varsayımsal saatlik ücret (" + ", ".join(sorted({tl(k['ucret_tl_saat']) for k in m.plan['ekip']})) + " TL/saat; ekipte herkes için aynı).",
-                    f"Diğer = yapay zeka API kullanımı ({ap['varsayilan']['saglayici']}, {ap['varsayilan']['katman'].lower()}: {tl(sum(m.api_tl(a) for a in m.alt), 2)} TL) + kodlama asistanı aboneliği (varsayım). Kur varsayımı: 1 USD = {tl(ap['usd_tl'], 2)} TL.",
+                    f"Diğer = yapay zeka API kullanımı ({ap['varsayilan']['saglayici']}, {ap['varsayilan']['katman'].lower()}: {tl(sum(m.api_tl(a) for a in m.alt), 2)} TL) + kodlama asistanı aboneliği (aylık 20 USD paket). Kur varsayımı: 1 USD = {tl(ap['usd_tl'], 2)} TL.",
                     yedek_notu(m),
                     "4. haftadaki tek gün proje tamponudur; tamponda planlanmış maliyet yoktur."], [len(sat) - 1])
     # faaliyet bazında

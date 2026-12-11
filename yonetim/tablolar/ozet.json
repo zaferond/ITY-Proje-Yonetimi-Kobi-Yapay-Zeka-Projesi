@@ -134,34 +134,34 @@
     "Esra Dağ": 70.0
   },
   "iscilik_tl": 161000.0,
-  "diger_tl": 4800.0,
-  "toplam_butce_tl": 165800.0,
+  "diger_tl": 960.0,
+  "toplam_butce_tl": 161960.0,
   "api_cagri": 625,
   "api_tl": 0.0,
   "api_saglayici_varsayilan": "Google Gemini (ücretsiz katman)",
   "api_saglayici_yedek": "Anthropic Claude (claude-opus-5-5)",
   "yedek_api_tl_butce_disi": 780.0,
   "degisiklik_kaydi": {
-    "onceki_toplam_tl": 165180.0,
-    "yeni_toplam_tl": 164400.0,
+    "onceki_toplam_tl": 161340.0,
+    "yeni_toplam_tl": 160560.0,
     "fark_tl": -780.0,
     "kritik_yol_degismedi": true,
     "yedek_api_tl": 780.0,
     "degisiklikler": {
       "1": {
-        "onceki_toplam_tl": 165180.0,
-        "yeni_toplam_tl": 164400.0,
+        "onceki_toplam_tl": 161340.0,
+        "yeni_toplam_tl": 160560.0,
         "fark_tl": -780.0,
         "kritik_yol_degismedi": true
       },
       "2": {
-        "onceki_toplam_tl": 164400.0,
-        "yeni_toplam_tl": 165800.0,
+        "onceki_toplam_tl": 160560.0,
+        "yeni_toplam_tl": 161960.0,
         "fark_tl": 1400.0,
         "kritik_yol_degismedi": true
       }
     },
-    "guncel_toplam_tl": 165800.0
+    "guncel_toplam_tl": 161960.0
   },
   "usd_tl_varsayim": 48.0,
   "klasik_proje_suresi_is_gunu": 33.5,

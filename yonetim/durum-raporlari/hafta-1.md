@@ -17,11 +17,11 @@
 | C1 | Rapor Sistemi altyapısının uyarlanması (kimlik, klasör, build.py) | 03.12.2026 | 03.12.2026 | Mehmet Zafer Önder %100 | 8 |
 | C2 | Yapay zeka API bağlantısı, sağlayıcı seçimi, tarayıcıdan çağrı ve CSP doğrulaması | 04.12.2026 | 04.12.2026 | Mehmet Zafer Önder %100 | 8 |
 
-Bu hafta planlanan maliyet: **46.800 TL** · Hafta sonu kümülatif planlanan (PV): **46.800 TL** (toplam bütçenin %28,2'si; toplam bütçe 03.12.2026 kapsam eklemesinden sonra 165.800 TL).
+Bu hafta planlanan maliyet: **42.960 TL** · Hafta sonu kümülatif planlanan (PV): **42.960 TL** (toplam bütçenin %26,5'i; toplam bütçe 03.12.2026 kapsam eklemesinden sonra 161.960 TL; kodlama asistanı aboneliği aylık 20 USD = 960 TL).
 
-Not: 03.12.2026 sağlayıcı kararıyla API maliyeti 0 TL'ye indi; bu haftanın planlanan maliyeti 46.837 TL'den 46.800 TL'ye, toplam bütçe 165.180 TL'den 164.400 TL'ye düştü (plan.json → `cpm.py`, tablo14).
+Not: 03.12.2026 sağlayıcı kararıyla API maliyeti 0 TL'ye indi; bu haftanın planlanan maliyeti 42.997 TL'den 42.960 TL'ye, toplam bütçe 161.340 TL'den 160.560 TL'ye düştü (plan.json → `cpm.py`, tablo14).
 
-Not: 03.12.2026 akşamı kapsam eklemesi (Plan değişikliği 2) yeni alt faaliyet E4'ü getirdi; E4 dengelenmiş planda 14.12.2026'da (3. hafta) olduğundan bu haftanın planlanan maliyeti değişmedi; toplam bütçe 164.400 TL'den 165.800 TL'ye çıktı.
+Not: 03.12.2026 akşamı kapsam eklemesi (Plan değişikliği 2) yeni alt faaliyet E4'ü getirdi; E4 dengelenmiş planda 14.12.2026'da (3. hafta) olduğundan bu haftanın planlanan maliyeti değişmedi; toplam bütçe 160.560 TL'den 161.960 TL'ye çıktı.
 
 ## 2. Gerçekleşen
 
@@ -53,7 +53,7 @@ Kaynak: `yonetim/zaman-kaydi.xlsx` (Kayıt ve İlerleme sayfaları).
 
 | Gösterge | Değer |
 |---|---|
-| PV (planlanan değer) | 46.800 TL |
+| PV (planlanan değer) | 42.960 TL |
 | EV (kazanılmış değer) | [doldurulacak: s_egrisi.py] |
 | AC (gerçekleşen maliyet) | [doldurulacak: s_egrisi.py] |
 | SPI = EV / PV | [doldurulacak] |
@@ -63,12 +63,12 @@ Kaynak: `yonetim/zaman-kaydi.xlsx` (Kayıt ve İlerleme sayfaları).
 ## 4. Sorunlar ve sapmalar
 
 - C ve I faaliyetleri plandan önce başladı (olumlu yönde sapma). Planın gerçekleşen başlangıçlarla yeniden temellendirilip temellendirilmeyeceğine ekip karar verecek: [doldurulacak].
-- Plan değişikliği (03.12.2026): yapay zeka sağlayıcısı değişti. Bütçe etkisi: planlanan API maliyeti 780 TL → 0 TL, toplam bütçe 165.180 TL → 164.400 TL; Claude'a geçiş gerekirse 780 TL yedek bütçe (toplama dahil değil). Süre etkisi: C2 ve G1–G3'te küçük ek iş (ikinci sağlayıcı bağlantısı, hız sınırlı ölçüm), mevcut süreler içinde; kritik yol (A → C → D → E → G → H ve … → G → R, 13 gün + 2 gün tampon) ve bitiş tarihi (21.12.2026) değişmedi (`cpm.py` ile doğrulandı).
+- Plan değişikliği (03.12.2026): yapay zeka sağlayıcısı değişti. Bütçe etkisi: planlanan API maliyeti 780 TL → 0 TL, toplam bütçe 161.340 TL → 160.560 TL; Claude'a geçiş gerekirse 780 TL yedek bütçe (toplama dahil değil). Süre etkisi: C2 ve G1–G3'te küçük ek iş (ikinci sağlayıcı bağlantısı, hız sınırlı ölçüm), mevcut süreler içinde; kritik yol (A → C → D → E → G → H ve … → G → R, 13 gün + 2 gün tampon) ve bitiş tarihi (21.12.2026) değişmedi (`cpm.py` ile doğrulandı).
 - Plan değişikliği 2 (03.12.2026 akşamı, kapsam eklemesi: birimler ve görev takibi). Değişiklik kontrolüyle şöyle ele alındı:
   1. Karar, gerekçesiyle PROJE_OZETI.md karar kaydına yazıldı (ana oturum).
   2. Etki analizi plan.json → `degisiklik_kaydi`na 2. kayıt olarak işlendi. Yeni alt faaliyet E4 (Görevler ekranı ve birime aktarım; 1 gün, Mehmet Zafer Önder %25 = 2 adam-saat) eklendi. Veri, demo, sunum ve rapor güncellemeleri (B2, D1–D3, E3, H1, H3, H4, I4) mevcut süre ve atamalar içinde kalıyor (varsayım).
   3. `cpm.py` yeniden çalıştırıldı. E'nin süresi 2 gün kaldı. Kritik yol (A → C → D → E → G → H ve … → G → R, 13 gün + 2 gün tampon) ve bitiş tarihi (21.12.2026) değişmedi; PROJE_OZETI §8 ile tutarlılık kontrolünde fark yok. E4 erken başlamada Mehmet Zafer Önder'i 11.12'de %125 yüklüyordu; bolluğu içinde 1 gün kaydırılarak 14.12'ye alındı, kalan bolluğu 1 gün. Tampon tüketilmedi.
-  4. Bütçe 164.400 TL'den 165.800 TL'ye çıktı (+1.400 TL, %0,85). API maliyeti değişmedi (0 TL, yapay zeka şeması aynı). Klasik (PERT) karşılaştırmada E aynı kapsam için güncellendi.
+  4. Bütçe 160.560 TL'den 161.960 TL'ye çıktı (+1.400 TL, %0,87). API maliyeti değişmedi (0 TL, yapay zeka şeması aynı). Klasik (PERT) karşılaştırmada E aynı kapsam için güncellendi.
   5. Risk kaydında R06 (kapsam kayması) "Gerçekleşti" olarak işaretlendi; olasılık 4 ve etki 3 korundu, önlem değişiklik kontrolüyle güncellendi. R20 (demo süresinin aşılması) eklendi. KPI-8 (gözden kaçan iş sayısı, hedef 0) eklendi.
   6. Zaman kaydına 03.12.2026 satırları eklendi; kişi ve saat [ekip dolduracak].
 - Diğer sorunlar: [doldurulacak]

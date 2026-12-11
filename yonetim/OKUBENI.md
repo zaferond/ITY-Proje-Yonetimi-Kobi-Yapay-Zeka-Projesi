@@ -84,15 +84,15 @@ CSV: UTF-8, virgül ayraçlı, hücreler rapordaki görünümüyle (Türkçe say
 Güncel değerler için `tablolar/ozet.json`'a bakın.
 
 - Süre 15 iş günü (01.12.2026–21.12.2026), 2 gün tampon dahil. Kritik yol tampon hariç 13 gün: A → C → D → E → G → H ve A → C → D → E → G → R.
-- Planlanan bütçe 165.800 TL (işçilik 161.000 TL = 230 adam-saat × 700 TL; API 0 TL, varsayılan Google Gemini ücretsiz katmanı; kodlama asistanı aboneliği 4.800 TL). Bu tutar varsayımsal ücretle hesaplanmıştır; gerçek para harcaması yalnız abonelik (ve Claude'a geçilirse API) kalemidir.
+- Planlanan bütçe 161.960 TL (işçilik 161.000 TL = 230 adam-saat × 700 TL; API 0 TL, varsayılan Google Gemini ücretsiz katmanı; kodlama asistanı aboneliği 960 TL = aylık 20 USD paket). Bu tutar varsayımsal ücretle hesaplanmıştır; gerçek para harcaması yalnız abonelik (ve Claude'a geçilirse API) kalemidir.
 - Yedek bütçe (toplama dahil değil): Gemini kullanılamaz ve 625 planlı çağrının tümü Claude (`claude-opus-5-5`) ile yapılırsa tahmini 780 TL (risk R11, R17, R18).
-- Değişiklik 1 (sağlayıcı): 165.180 TL → 164.400 TL (API 780 TL → 0 TL). Değişiklik 2 (kapsam: birimler ve görev takibi, E4 eklendi): 164.400 TL → 165.800 TL (+2 adam-saat). İkisinde de kritik yol, süre ve bitiş tarihi değişmedi, tampon tüketilmedi (tablo14).
+- Değişiklik 1 (sağlayıcı): 161.340 TL → 160.560 TL (API 780 TL → 0 TL). Değişiklik 2 (kapsam: birimler ve görev takibi, E4 eklendi): 160.560 TL → 161.960 TL (+2 adam-saat). İkisinde de kritik yol, süre ve bitiş tarihi değişmedi, tampon tüketilmedi (tablo14).
 - Klasik (yapay zekasız, PERT) tahminle aynı iş yaklaşık 33,5 iş günü ve 284.083 TL tutuyor (varsayım; E görevler ekranıyla 6/9/15 güne güncellendi; API iki senaryoda da 0 TL).
 - Kişi başı planlanan adam-saat: Mehmet Zafer Önder 88, Mehmet Sait Erikel 72, Esra Dağ 70.
 
 ## Varsayımlar (ayrıntı: `tablo11-varsayimlar`)
 
-Tek saatlik ücret (herkes için 700 TL), dolar kuru (48 TL), çağrı başına token (3.000 girdi + 700 çıktı), API çağrı sayısı (625), kodlama asistanı aboneliği (100 USD) ve klasik PERT tahminleri **varsayımdır**. Varsayılan sağlayıcı Google Gemini ücretsiz katmanıdır (0 TL; dakikalık ve günlük istek sınırı var). Yedek Claude birim fiyatı (4 / 20 USD / 1M token) ekibin verdiği değerdir ve yalnız yedek bütçe hesabında kullanılır.
+Tek saatlik ücret (herkes için 700 TL), dolar kuru (48 TL), çağrı başına token (3.000 girdi + 700 çıktı), API çağrı sayısı (625) ve klasik PERT tahminleri **varsayımdır**. Varsayılan sağlayıcı Google Gemini ücretsiz katmanıdır (0 TL; dakikalık ve günlük istek sınırı var). Yedek Claude birim fiyatı (4 / 20 USD / 1M token) ekibin verdiği değerdir ve yalnız yedek bütçe hesabında kullanılır.
 
 ## Ekip her gün ne yapmalı?
 
