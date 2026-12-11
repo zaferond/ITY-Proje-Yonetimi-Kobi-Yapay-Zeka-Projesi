@@ -12,6 +12,7 @@ Gerçekleşen değerler tablolarda "[doldurulacak]" ise sunumda da öyle kalır.
 import csv
 import glob
 import json
+import math
 import os
 import re
 import subprocess
@@ -243,10 +244,10 @@ KD = oku_csv("tablo13-kazanilmis-deger")
 # Sunumda faaliyet kodu (A, C1, R17, KPI-1...) gösterilmez: raporu okumamış dinleyici için yalnız kısa, açık adlar.
 KISA = {  # kısa ana faaliyet adları (tam adlar tablolarda)
     "A": "Başlatma ve kapsam", "I": "Planlama belgeleri",
-    "B": "Esnaf görüşmeleri", "C": "Çekirdek asistan",
-    "D": "İşletme profili", "E": "Ekranlar ve görevler",
-    "F": "Test seti hazırlama", "G": "Test ve ölçüm", "H": "Sunum ve demo",
-    "R": "Proje raporu", "T": "Proje tamponu",
+    "B": "Esnaf görüşmeleri", "C": "Yapay zeka talep analizi",
+    "D": "İşletme profili", "E": "Ekranların geliştirilmesi",
+    "F": "Test seti hazırlama", "G": "Test ve ölçüm", "H": "Sunum ve demo hazırlığı",
+    "R": "Proje raporu", "T": "Yedek süre (tampon)",
 }
 ALT_KISA = {  # kısa alt faaliyet adları (tam adlar tablo01'de)
     "A1": "Fikir ve sektör seçimi", "A2": "Başlatma belgesi, kapsam", "A3": "İş bölümü ve zaman kaydı",
@@ -765,7 +766,7 @@ def s06_wbs(prs, sl):
         for a in f["ana"]:
             bas_idx.append(len(pars))
             pars.append([(kisa(a["kod"]), {"b": True, "renk": METIN}),
-                         (f" · {ANA_K.get(a['kod'], {}).get('Süre', '')} gün", {"renk": GRI})])
+                         (f" ·\u00a0{ANA_K.get(a['kod'], {}).get('Süre', '')}\u00a0gün", {"renk": GRI})])
             pars += [[("•  ", {"renk": KIREMIT, "b": True}), (kisa(k), {})] for k in a["alt"]]
         tb = yazi(sl, x + 4, hy + 60, cw - 12, ALT - hy - 60, pars, boyut=12, aralik=1)
         for j in bas_idx[1:]:
@@ -856,7 +857,7 @@ def s07_iliskiler(prs, sl):
         yazi(sl, tx + 10, ry + 6, c1, 18, [[(ad, {"b": True, "renk": TEAL})]], boyut=12)
         yazi(sl, tx + c1 + 10, ry + 6, tw - c1 - 20, 18, ", ".join(on), boyut=12)
     notlar(sl, ESRA, "Bu ağ diyagramı ana faaliyetler arasındaki öncül ilişkilerini gösteriyor. Başlatma bittikten sonra "
-           "üç iş paralel başlıyor: proje yönetimi dokümanları, esnaf görüşmeleri ve çekirdek asistan. Test ve ölçüm hem "
+           "üç iş paralel başlıyor: proje yönetimi dokümanları, esnaf görüşmeleri ve yapay zeka talep analizi. Test ve ölçüm hem "
            "ekranların hem test setinin bitmesini bekliyor; proje raporu ise test ve ölçüm ile planlama belgelerine bağlı. "
            "Kiremit renkli oklar kritik yolu oluşturan bağımlılıklar.")
 
@@ -901,11 +902,11 @@ def s08_sureler(prs, sl):
     hat(sl, lx, ey - 4, lx, ey + sh * len(satirlar) - 6, renk=GRI, kalinlik=1)
     for i, (ad, gun, bas, bit, tmp) in enumerate(satirlar):
         y = ey + i * sh
-        yazi(sl, X, y + 4, 112, 20, [[(baslik_duzeni(ad), {"renk": METIN})]], boyut=13, hiza=PP_ALIGN.RIGHT)
+        yazi(sl, X, y + 4, 112, 20, [[("Yedek Süre" if tmp else baslik_duzeni(ad), {"renk": METIN})]], boyut=13,
+             hiza=PP_ALIGN.RIGHT)
         bw = bar_max * gun / maxd
         sekil(sl, MSO_SHAPE.RECTANGLE, lx, y, bw, sh - 14, dolgu=KUM_KOYU if tmp else TEAL)
         yazi(sl, lx + bw + 6, y - 1, 90, 18, [[(f"{ondalik(gun, 0)} gün", {"b": True, "renk": METIN})]], boyut=13)
-        yazi(sl, lx + bw + 6, y + 15, 90, 16, f"{bas}–{bit}", boyut=11, renk=GRI)
     yazi(sl, X, ALT - 32, XW, 30, "Aşama süresi: aşamadaki ilk işin başlangıcından son işin bitişine kadar geçen iş günü; "
          "aşamalar kısmen paralel yürür.", boyut=11, renk=GRI)
     notlar(sl, ESRA, f"Faaliyet sürelerini iş günü olarak planladık. Solda kritik yoldaki en uzun işler var; en uzunu "
@@ -997,11 +998,14 @@ def s09_zaman(prs, sl):
     sy = by + len(kritik_degil) * 24 + 8
     yazi(sl, L, sy, W, ALT - sy, [[("Bolluk (Slack) Kavramı ve Esneklik", {"b": True, "renk": TEAL, "boyut": 14})],
                                   [("Kritik yolda olmayan faaliyetler, projeyi geciktirmeden ertelenebilir. Bu esneklik iş "
-                                    f"yükünü dengelemede kullanıldı; sonda {OZET['tampon_is_gunu']} iş günlük proje tamponu var.", {})]],
+                                    "yükünü dengelemede kullanıldı.", {})],
+                                  [("Yedek Süre (Tampon): ", {"b": True, "renk": KUM_KOYU}),
+                                   (f"Planın sonuna eklenen, hiçbir iş planlanmamış {OZET['tampon_is_gunu']} iş günü; kritik yoldaki "
+                                    "olası bir gecikmeyi karşılar, teslim tarihi kaymaz.", {})]],
          boyut=12, aralik=2)
     notlar(sl, SAIT, f"Kritik yol yöntemiyle her işin en erken ve en geç başlama zamanını hesapladık. Proje {GUN_SAYISI} iş günü "
            f"sürüyor: {OZET['baslangic']} başlangıç, {OZET['bitis']} bitiş. Kritik yol tampon hariç "
-           f"{OZET['kritik_yol_suresi_is_gunu']} iş günü: başlatma, çekirdek asistan, profil modülü, ekranlar, test ve ardından "
+           f"{OZET['kritik_yol_suresi_is_gunu']} iş günü: başlatma, yapay zeka talep analizi, profil modülü, ekranlar, test ve ardından "
            "paralel olarak sunum ile rapor. Planlama belgelerinin 5, esnaf görüşmeleri ile test setinin 2'şer gün bolluğu var.")
 
 
@@ -1054,11 +1058,12 @@ def s08b_takvim(prs, sl):
     renkler = [TEAL, TEAL_ORTA, KIREMIT, YESIL, TEAL, KUM_KOYU]
     for i, a in enumerate(asm):
         y = ry + i * rh
-        yazi(sl, L, y + 6, 124, 20, [[(baslik_duzeni(a["ad"]), {"b": True, "renk": METIN})]], boyut=13)
+        yazi(sl, L, y + 6, 124, 20, [[("Yedek Süre" if a["tampon"] else baslik_duzeni(a["ad"]), {"b": True, "renk": METIN})]],
+             boyut=13)
         bw = (a["ef"] - a["es"]) * gx
         b = sekil(sl, MSO_SHAPE.ROUNDED_RECTANGLE, X0 + a["es"] * gx + 1, y + 4, bw - 2, rh - 8,
                   dolgu=KUM_KOYU if a["tampon"] else renkler[i % len(renkler)], yuvarlak=0.5)
-        etk = f"{a['bas'][:5]}–{a['bit'][:5]} · {ondalik(a['ef'] - a['es'], 0)} gün"
+        etk = f"{hafta_araligi(a['es'], a['ef'])} · {ondalik(a['ef'] - a['es'], 0)} gün"
         if bw >= 150:
             kutu_yazi(b, [[(etk, {"b": True})]], boyut=12, renk=BEYAZ, dikey=MSO_ANCHOR.MIDDLE, ic=8)
         elif X0 + a["ef"] * gx + 140 <= X1:
@@ -1071,15 +1076,16 @@ def s08b_takvim(prs, sl):
     hazirlik = [a for a in asm if not a["tampon"]][:2]
     kartlar = [
         ("✎", TEAL, "Hazırlık ve Analiz",
-         f"Proje yönetimi ve analiz aşamaları {hazirlik[0]['bas'][:5]}–{max(h['bit'] for h in hazirlik)[:5]} arası: "
+         f"Proje yönetimi ve analiz aşamaları "
+         f"{hafta_araligi(min(h['es'] for h in hazirlik), max(h['ef'] for h in hazirlik))}: "
          "Başlatma, planlama belgeleri ve esnaf görüşmeleri."),
         ("◷", KIREMIT, "En Yoğun Dönem",
-         f"{yn}. hafta ({yb}–{ys}): Kodlama, test seti ve planlama belgeleri aynı haftada; ekip toplam "
+         f"{yn}. hafta: Kodlama, test seti ve planlama belgeleri aynı haftada; ekip toplam "
          f"{ondalik(ysaat, 0)} adam-saat."),
         ("⇉", TEAL_ORTA, "Paralel Yürütülen Faaliyetler",
-         f"{ANA_K['C']['Başlangıç Tarihi'][:5]} tarihinde {adlar(paralel)} birlikte başlıyor."),
+         f"Başlatmanın hemen ardından {adlar(paralel)} birlikte başlıyor."),
         ("✓", YESIL, "Kritik Yol Teyidi",
-         "Başlatmadan teste kadar yazılım işleri kesintisiz bir zincir; sunum ve rapor paralel, sonda tampon."),
+         "Başlatmadan teste kadar yazılım işleri kesintisiz bir zincir; sunum ve rapor paralel, sonda yedek süre."),
     ]
     cy = alt_y + 18
     cw = (W - 36) / 4
@@ -1092,6 +1098,20 @@ def s08b_takvim(prs, sl):
     notlar(sl, SAIT, f"Gantt şemasını aşamalar düzeyinde özetledik. İlk hafta hazırlık ve analiz, ardından geliştirme ve "
            f"test geliyor. En yoğun dönem {yn}. hafta: kodlama, test seti ve planlama belgeleri aynı haftaya düşüyor. "
            "Başlatmadan sonra üç iş paralel başlıyor; yazılım işleri ise kesintisiz bir kritik zincir oluşturuyor.")
+
+
+def hafta_araligi(es, ef):
+    """Gün aralığını (erken başlama/bitiş) hafta etiketine çevirir: "1. hafta" ya da "1.–2. hafta"."""
+    _, hn = hafta_numaralari()
+    a, b = hn[int(es)], hn[max(int(es), int(math.ceil(ef)) - 1)]
+    return f"{a}. hafta" if a == b else f"{a}.–{b}. hafta"
+
+
+def tarihin_haftasi(t):
+    import datetime as dt
+    tar, hn = hafta_numaralari()
+    d = dt.datetime.strptime(t.strip()[:10], "%d.%m.%Y")
+    return f"{((d - tar[0]).days + tar[0].weekday()) // 7 + 1}. hafta"
 
 
 def hafta_numaralari():
@@ -1137,7 +1157,7 @@ def s10_gantt(prs, sl):
             hat(sl, X0 + lf * gx, y + 6, X0 + lf * gx, y + rh - 6, renk=GRI, kalinlik=1.25)
         kutu_yazi(b, [[(f"{r['Süre']} g", {"b": True})]], boyut=11, renk=BEYAZ, dikey=MSO_ANCHOR.MIDDLE, ic=4)
     ly = ry + n * rh + 6
-    for i, (c, t) in enumerate([(KIREMIT, "Kritik faaliyet"), (TEAL_ORTA, "Kritik olmayan"), (KUM_KOYU, "Proje tamponu")]):
+    for i, (c, t) in enumerate([(KIREMIT, "Kritik faaliyet"), (TEAL_ORTA, "Kritik olmayan"), (KUM_KOYU, "Yedek süre (tampon)")]):
         sekil(sl, MSO_SHAPE.ROUNDED_RECTANGLE, X0 + i * 140, ly + 3, 16, 12, dolgu=c, yuvarlak=0.3)
         yazi(sl, X0 + i * 140 + 22, ly, 116, 18, t, boyut=12)
     hat(sl, X0 + 420, ly + 9, X0 + 446, ly + 9, renk=GRI, kalinlik=1.25, kesik=True)
@@ -1147,13 +1167,13 @@ def s10_gantt(prs, sl):
     paralel = [r["Kod"] for r in ANA if r["Erken Başlama"] == ANA_K["C"]["Erken Başlama"]]
     yazi(sl, L, cy, W, 18, [[("Şemadan Önemli Çıkarımlar", {"b": True, "renk": TEAL, "boyut": 14})]])
     nokta_listesi(sl, L, cy + 20, W, ALT - cy - 20, [
-        [("Yoğun Dönem: ", {"b": True}), (f"{yn}. hafta ({yb}–{ys}), kodlama işlerinin ve test hazırlığının en yoğun olduğu dönem.", {})],
-        [("Paralel Faaliyetler: ", {"b": True}), (f"{cumle_basi(adlar(paralel))} {ANA_K['C']['Başlangıç Tarihi'][:5]} tarihinde birlikte başlıyor.", {})],
+        [("Yoğun Dönem: ", {"b": True}), (f"{yn}. hafta, kodlama işlerinin ve test hazırlığının en yoğun olduğu dönem.", {})],
+        [("Paralel Faaliyetler: ", {"b": True}), (f"Başlatmanın hemen ardından {adlar(paralel)} birlikte başlıyor.", {})],
         [("Kritik Yolun Teyidi: ", {"b": True}), ("Kiremit renkli kesintisiz zincir, bir önceki slaytta hesaplanan kritik yolu görsel olarak doğruluyor.", {})]],
         boyut=12, aralik=1)
     notlar(sl, SAIT, "Gantt şeması aynı planı takvim üzerinde gösteriyor. Kiremit renkli çubuklar kritik yol, teal çubukların "
            "sağındaki kesikli çizgiler bolluk. Kodlama işleri kesintisiz bir zincir oluşturuyor; bu yüzden en yoğun dönem "
-           "ikinci hafta. Sondaki kum renkli blok proje tamponu.")
+           "ikinci hafta. Sondaki kum renkli blok yedek süre, yani tampon: gecikme olursa kullanılacak, iş planlanmamış iki gün.")
 
 
 def is_dagilimi():
@@ -1294,7 +1314,7 @@ def s13_butce(prs, sl):
     yazi(sl, L, UST + 72, W, 18, [[("Haftalık Nakit Akışı Planı", {"b": True, "renk": TEAL, "boyut": 14})]])
     haftalar = [r for r in BUTCE_H if r["Hafta"].strip() and "Toplam" not in r["Hafta"]]
     cd = CategoryChartData()
-    cd.categories = [r["Hafta"] + " (" + duz(r["Tarih aralığı"]).split("-")[0][:5] + ")" for r in haftalar]
+    cd.categories = [r["Hafta"] for r in haftalar]
     vals = [sayi(sutun(r, "haftalık toplam")) for r in haftalar]
     cd.add_series("Haftalık toplam, TL", vals)
     gf = sl.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Pt(L), Pt(UST + 90), Pt(W), Pt(ALT - 86 - (UST + 90)), cd)
@@ -1334,16 +1354,15 @@ def s13_butce(prs, sl):
     ch.category_axis.format.line.color.rgb = KUM_KOYU
     ay = ALT - 80
     yazi(sl, L, ay, W, 18, [[("Bütçe Analizi", {"b": True, "renk": TEAL, "boyut": 14})]])
-    tarih = duz(haftalar[imax]["Tarih aralığı"])
     yazi(sl, L, ay + 24, W, 56, [
         [("▲  ", {"renk": KIREMIT, "font": IKON_FONT}), ("En Yüksek Harcama Dönemi: ", {"b": True}),
-         (f"Kodlama işlerinin yoğunlaştığı {haftalar[imax]['Hafta']} ({tarih[:5]}–{tarih.split('-')[-1][:5]}), ", {}),
+         (f"Kodlama işlerinin yoğunlaştığı {haftalar[imax]['Hafta']}: ", {}),
          (tl(vals[imax]), {"b": True, "renk": KIREMIT}), (".", {})],
         [("■  ", {"renk": TEAL, "font": IKON_FONT}), ("Maliyet Yapısı: ", {"b": True}),
          (f"Bütçenin büyük kısmı ekibin varsayımsal işçilik maliyeti; gerçek para harcaması yalnız {tl(dig - OZET['api_tl'])} "
           f"kodlama asistanı aboneliği. Gemini ücretsiz katmanı: {tl(OZET['api_tl'])}.", {})]], boyut=12, aralik=4)
     d2 = OZET.get("degisiklik_kaydi", {}).get("degisiklikler", {}).get("2", {})
-    notlar(sl, SAIT, f"Planlanan toplam bütçe {tl(toplam)}; 3 Aralık'taki görev takibi eklemesi bütçeyi "
+    notlar(sl, SAIT, f"Planlanan toplam bütçe {tl(toplam)}; ilk haftadaki görev takibi eklemesi bütçeyi "
            f"{tl(abs(d2.get('fark_tl', 0)))} artırdı. Bütçenin büyük kısmı adam-saatin varsayımsal ücretle çarpılmasından "
            f"gelen işçilik maliyeti; gerçek para harcaması yalnız kodlama asistanı aboneliği. En yüksek harcama, kodlama "
            f"işlerinin yoğunlaştığı {haftalar[imax]['Hafta']}; son haftada yalnız tampon olduğu için harcama yok.")
@@ -1565,7 +1584,7 @@ def s17_izleme(prs, sl):
                                     "ilk hafta iki plan değişikliği işlendi.", {})],
         [("Kök Neden: ", {"b": True}), ("Yapay zeka destekli geliştirme işleri hızlandırdı; ücretli API ve görev takibi "
                                         "ihtiyacı plan değişikliği gerektirdi.", {})],
-        [("Etkilenen Dönem: ", {"b": True}), ("1. hafta (02.12-03.12).", {})],
+        [("Etkilenen Dönem: ", {"b": True}), ("1. hafta.", {})],
         [("Gerçekleşen İlerleme ve Maliyet: ", {"b": True}), yt()]],
         boyut=13, aralik=8, imge="✱", imge_renk=KIREMIT)
     # sağ: S-eğrisi
@@ -1574,7 +1593,7 @@ def s17_izleme(prs, sl):
     yazi(sl, GX, UST - 4, GW, 22, [[("Planlanan ve Gerçekleşen İlerleme (S-Eğrisi)", {"b": True, "renk": TEAL, "boyut": 15})]],
          hiza=PP_ALIGN.CENTER)
     cd = CategoryChartData()
-    cd.categories = [r["Tarih"][:5] for r in KD]
+    cd.categories = [str(i + 1) for i in range(len(KD))]
     cd.add_series("Planlanan ilerleme", pv)
     if ev_var:
         cd.add_series("Gerçekleşen ilerleme", [round(100 * v / bac, 1) if v is not None else None for v in ev])
@@ -1596,6 +1615,10 @@ def s17_izleme(prs, sl):
     va.format.line.fill.background()
     ch.category_axis.tick_labels.font.size = Pt(10)
     ch.category_axis.format.line.color.rgb = KUM_KOYU
+    ch.category_axis.has_title = True
+    ch.category_axis.axis_title.text_frame.text = "İş günü"
+    ch.category_axis.axis_title.text_frame.paragraphs[0].runs[0].font.size = Pt(11)
+    ch.category_axis.axis_title.text_frame.paragraphs[0].runs[0].font.bold = False
     for i, s in enumerate(ch.plots[0].series):
         c = TEAL if i == 0 else KIREMIT
         s.format.line.color.rgb = c
@@ -1641,27 +1664,21 @@ def s18_raporlama(prs, sl):
     yazi(sl, L, UST - 4, W, 22, [[("Raporlama Stratejisi", {"b": True, "renk": TEAL, "boyut": 16})]])
     yazi(sl, L, UST + 22, W, 40, "Proje ekibi, şeffaflığı sağlamak ve plandan sapmaları erken görmek için her hafta sonunda "
          "durum raporu hazırlar; proje, rapor ve sunumla kapanır.", boyut=14)
-    tar, hafta_no = hafta_numaralari()
-    hafta_son = {}
-    for d, n in zip(tar, hafta_no):
-        hafta_son[n] = d
-    olaylar = []
-    for n, d in sorted(hafta_son.items()):
-        var = os.path.exists(os.path.join(DURUM, f"hafta-{n}.md"))
-        olaylar.append((f"{n}. hafta durum raporu", d.strftime("%d.%m.%Y"), var))
-    olaylar[-1] = ("Kapanış: Rapor ve sunum", olaylar[-1][1], False)
-    ty = UST + 150
+    # örnek sunumdaki gibi: aşama etiketi çizginin üstünde, rapor adı altında; tarih ve durum yazılmaz
+    olaylar = [("Başlatma ve Analiz", "1. Hafta Durum Raporu"), ("Geliştirme", "2. Hafta Durum Raporu"),
+               ("Test ve Kapanış Hazırlığı", "3. Hafta Durum Raporu"), ("Proje Sonu", "Kapanış Raporu")]
+    ty = UST + 170
     x0, x1 = L + 90, R - 90
     hat(sl, L, ty, R, ty, renk=TEAL_ORTA, kalinlik=3)
     dx = (x1 - x0) / (len(olaylar) - 1)
-    for i, (ad, t, var) in enumerate(olaylar):
+    for i, (asama, ad) in enumerate(olaylar):
         x = x0 + i * dx
         son = i == len(olaylar) - 1
         d = 52 if son else 42
-        ikon(sl, x - d / 2, ty - d / 2, "☰", KIREMIT if son else (YESIL if var else TEAL), d=d, boyut=20 if son else 17)
-        yazi(sl, x - 100, ty + 34, 200, 70, [[(baslik_duzeni(ad), {"b": True})], [(t, {"renk": GRI})],
-                                             [("Rapor hazır" if var else "Planlandı", {"renk": YESIL if var else GRI, "i": not var})]],
-             boyut=14, hiza=PP_ALIGN.CENTER, aralik=1)
+        yazi(sl, x - 100, ty - d / 2 - 30, 200, 22, [[(asama, {"b": True, "renk": METIN})]], boyut=14, hiza=PP_ALIGN.CENTER)
+        ikon(sl, x - d / 2, ty - d / 2, "☰", KIREMIT if son else TEAL, d=d, boyut=20 if son else 17)
+        yazi(sl, x - 100, ty + d / 2 + 8, 200, 24, [[(ad, {"b": True, "renk": KIREMIT if son else TEAL})]], boyut=14,
+             hiza=PP_ALIGN.CENTER)
     dy = ALT - 96
     hat(sl, L, dy - 14, R, dy - 14, renk=KUM_KENAR, kalinlik=1)
     yazi(sl, L, dy, W, ALT - dy,
@@ -1669,8 +1686,8 @@ def s18_raporlama(prs, sl):
           [("Raporlar ekip toplantısında birlikte incelenir; sapma varsa nedeni ve süreye ya da bütçeye etkisi yazılır. "
             "Plan değişikliği gerekiyorsa karar kaydına işlenip zaman planı ve bütçe yeniden hesaplanır.", {})]],
          boyut=14, aralik=6)
-    notlar(sl, ZAFER, "Her hafta sonunda plan ve gerçekleşeni karşılaştıran bir durum raporu hazırlıyoruz; ilk haftanın raporu "
-           "hazır, diğerleri takvimde. Her raporda ilerleme yüzdesi, sapmalar, risklerin güncel durumu ve varsa plan "
+    notlar(sl, ZAFER, "Her hafta sonunda plan ve gerçekleşeni karşılaştıran bir durum raporu hazırlıyoruz; proje bir kapanış "
+           "raporuyla bitiyor. Her raporda ilerleme yüzdesi, sapmalar, risklerin güncel durumu ve varsa plan "
            f"değişiklikleri yer alıyor. Toplam {len(RISK)} riski her hafta güncelliyoruz. Proje, rapor ve sunumla kapanacak.")
 
 
@@ -1692,7 +1709,7 @@ def s19_guncelleme(prs, sl):
     for dk in degs:
         no = str(dk["No"]).strip()
         ikon(sl, L, y, "!", KIREMIT, d=26, boyut=13, kalin=True)
-        yazi(sl, L + 36, y - 2, lw - 36, 80, [[(f"{dk['Tarih']}", {"b": True, "renk": GRI})],
+        yazi(sl, L + 36, y - 2, lw - 36, 80, [[(baslik_duzeni(tarihin_haftasi(dk['Tarih'])), {"b": True, "renk": GRI})],
                                             [(DEGISIKLIK_NEDEN.get(no, iki_nokta_sonrasi(dk["Neden"]).split(".")[0] + "."), {})]],
              boyut=14, aralik=2)
         y += 140
@@ -1727,7 +1744,7 @@ def s19_guncelleme(prs, sl):
                    (tl(dd_hepsi.get("guncel_toplam_tl", OZET["toplam_butce_tl"])), {"b": True}), (".", {})]],
               boyut=13, ic=16, dikey=MSO_ANCHOR.MIDDLE, aralik=3)
     d1, d2 = dd_k.get("1", {}), dd_k.get("2", {})
-    notlar(sl, ZAFER, "3 Aralık'ta iki plan değişikliğini değişiklik kontrolünden geçirdik. Birincisi yapay zeka sağlayıcısı: "
+    notlar(sl, ZAFER, "İlk haftada iki plan değişikliğini değişiklik kontrolünden geçirdik. Birincisi yapay zeka sağlayıcısı: "
            f"Gemini'nin ücretsiz katmanına geçmek bütçeyi {tl(abs(d1.get('fark_tl', 0)))} azalttı. İkincisi kapsam: birimler ve "
            f"görev takibi eklendi, bütçe {tl(abs(d2.get('fark_tl', 0)))} artarak "
            f"{tl(d2.get('yeni_toplam_tl', OZET['toplam_butce_tl']))} oldu. İkisinde de süre ve kritik yol değişmedi.")
