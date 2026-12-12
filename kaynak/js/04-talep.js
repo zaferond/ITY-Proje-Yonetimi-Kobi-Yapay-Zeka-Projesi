@@ -102,6 +102,8 @@ function talebeBagla(mus, mesajlar) {
   let t = acikTalep(mus.profilId, mus.id);
   if (t) {
     t.guncelleme = nowIso();
+    t.cevapOnerisi = "";
+    if (typeof UI !== "undefined" && UI.pageState.cevapTaslak) delete UI.pageState.cevapTaslak[t.id];
     // Müşteri yazdı: esnafın yeniden bakması gerekir (açık görevler sürer; sözleşme §3)
     if (t.durum === "yanitlandi" || t.durum === "islemde") t.durum = "yeni";
   } else {
@@ -168,6 +170,7 @@ async function talepAnalizEt(talepId) {
   if (!profil || !son) return;
   // Önceki konuşma: müşterinin bu profildeki son mesajları (en çok 12), yeni mesaj hariç
   const gecmis = musteriMesajlari(t.musteriId).filter((m) => m.id !== son.id && m.zaman <= son.zaman).slice(-12);
+  const guncel = () => talepById(talepId) === t && talepMesajlari(t).filter((m) => m.yon === "gelen").at(-1) === son;
   AI.calisan.add(talepId);
   talepDegisti(talepId);
   const ayar = AI.ayarlar();
@@ -176,8 +179,8 @@ async function talepAnalizEt(talepId) {
   const elleHitap = mus?.hitapElle && mus.hitap ? mus.hitap : null;
   try {
     const { sonuc, meta } = await analizEt(AI.client(), profil, { metin: son.metin, zaman: son.zaman, gecmis, musteriAdi: mus?.ad, hitap: elleHitap }, ayar);
-    const g = talepById(talepId); // bu arada silinmiş olabilir
-    if (!g) return;
+    if (!guncel()) return;
+    const g = t;
     const hitap = elleHitap || sonuc.hitap || null;
     // Cevap her zaman hitapla başlar; model başka hitap yazdıysa düzeltilmiş hitapla değiştirilir
     const cevap = hitapliCevap(hitapDegistir(sonuc.cevap_onerisi, sonuc.hitap, hitap), hitap);
@@ -197,6 +200,7 @@ async function talepAnalizEt(talepId) {
     });
     Store.touch("talep-analiz-edildi", `${talepId} ${sonuc.tur} (${meta.sureMs} ms)${meta.yedekModelKullanildi ? ` yedek model ${meta.model}` : ""}`);
   } catch (e) {
+    if (!guncel()) return;
     const h = hataAcikla(e);
     console.warn("Analiz hatası", talepId, e);
     const g = talepById(talepId);
@@ -211,15 +215,17 @@ async function talepAnalizEt(talepId) {
     if (typeof toast === "function") toast(h.mesaj, "err", 7000);
   } finally {
     AI.calisan.delete(talepId);
-    talepDegisti(talepId);
+    // Birden fazla mesaj gelmişse tek çağrıda son mesajı ve güncel geçmişi işle.
+    if (talepById(talepId) === t && !guncel()) await talepAnalizEt(talepId);
+    else talepDegisti(talepId);
   }
 }
 /** Esnaf cevabı onaylar: giden mesaj oluşur, müşteri ekranına düşer. Talep profilde cevabı olmayan bir konu
-    içeriyorsa (ai.bilinmeyen_konu) gönderilen cevaptan profil öğrenir (cevaptanOgren, 046-ogrenme.js). Durum: açık görevi varsa "işlemde", görevleri
+    içeriyorsa (ai.bilinmeyen_konu) ve esnaf ayrıca izin verdiyse profil öğrenir (cevaptanOgren, 046-ogrenme.js). Durum: açık görevi varsa "işlemde", görevleri
     bitmişse "tamamlandı", yoksa "yanıtlandı"; tamamlanmış talebe giden bildirim ("siparişiniz hazır") durumu değiştirmez (sözleşme §3). */
-function talepOnayla(talepId, metin) {
+function talepOnayla(talepId, metin, profilOnayi = false) {
   const t = talepById(talepId);
-  if (!t || !metin.trim()) return null;
+  if (!t || AI.calisan.has(talepId) || !metin.trim()) return null;
   const zaman = nowIso();
   const m = { id: yeniId(Store.db, "mesajlar", "m", 6), profilId: t.profilId, musteriId: t.musteriId, yon: "giden", metin: metin.trim(), zaman, talepId: t.id };
   // Tamamlanan talebe giden mesaj müşteriye bildirimdir ("siparişiniz hazır"); talep durumu değişmez (sözleşme §3)
@@ -228,7 +234,7 @@ function talepOnayla(talepId, metin) {
   t.mesajIdleri.push(m.id);
   t.gonderilenCevap = m.metin;
   // Cevaplardan öğrenme: bildirim değilse ve talep öğrenme bekliyorsa (046-ogrenme.js)
-  const ogren = m.tur !== "bildirim" && ogrenmeBekliyor(t);
+  const ogren = profilOnayi && m.tur !== "bildirim" && ogrenmeBekliyor(t);
   if (m.tur !== "bildirim") t.cevapOnerisi = m.metin;
   // Durum cevapla yeniden belirlenir: açık görev → işlemde; görevler bitmiş → tamamlandı; yoksa yanıtlandı
   if (t.durum !== "tamamlandi") {
@@ -297,10 +303,14 @@ function talepBilgiGuncelle(talepId, alan, deger) {
   if (alan === "tur" || alan === "aciliyet") t[alan] = deger;
   else {
     let v = deger === "" ? null : deger;
-    if (v !== null && sayisalAlan(alan)) v = Number.isFinite(parseInt(v, 10)) ? parseInt(v, 10) : null;
+    if (alan === "adet" && v !== null) {
+      v = pozitifAdet(v);
+      if (v === null) return false;
+    } else if (v !== null && sayisalAlan(alan)) v = Number.isFinite(parseInt(v, 10)) ? parseInt(v, 10) : null;
     t.bilgiler = { ...t.bilgiler, [alan]: v };
   }
   const eksik = new Set((t.eksikBilgiler || []).filter((a) => t.bilgiler[a] === null || t.bilgiler[a] === undefined));
+  if (alan === "adet") eksik.delete("adet");
   for (const a of zorunluAlanlar(profil, t.tur)) if (t.bilgiler[a] === null || t.bilgiler[a] === undefined) eksik.add(a);
   t.eksikBilgiler = [...eksik];
   t.guncelleme = nowIso();

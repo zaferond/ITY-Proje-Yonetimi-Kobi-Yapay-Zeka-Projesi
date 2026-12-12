@@ -47,7 +47,7 @@ for (const p of [pastane, butik, kuafor].filter(Boolean)) {
   const s = T.ciktiSemasi(p);
   const b = s.properties.bilgiler;
   check(s.additionalProperties === false && b.additionalProperties === false, `${p.id}: additionalProperties false`);
-  check(s.required.length === 7 && s.required.includes("bilinmeyen_konu") && JSON.stringify(s.properties.bilinmeyen_konu.type) === '["string","null"]' && b.required.length === Object.keys(b.properties).length, `${p.id}: tüm alanlar required (bilinmeyen_konu dahil, string|null)`);
+  check(s.required.length === 8 && s.required.includes("hitap") && JSON.stringify(s.properties.hitap.type) === '["string","null"]' && s.required.includes("bilinmeyen_konu") && JSON.stringify(s.properties.bilinmeyen_konu.type) === '["string","null"]' && b.required.length === Object.keys(b.properties).length, `${p.id}: tüm alanlar required (bilinmeyen_konu dahil, string|null)`);
   check(JSON.stringify(s.properties.tur.enum) === JSON.stringify(p.talepTurleri.map((t) => t.kod)), `${p.id}: tur enum = profil kodları`);
   check(["urun", "adet", "tarih", "saat"].every((a) => a in b.properties) && p.toplanacakBilgiler.every((x) => x.alan in b.properties), `${p.id}: bilgiler = standart + profil alanları (${Object.keys(b.properties).join(", ")})`);
   check(JSON.stringify(b.properties.adet.type) === '["integer","null"]' && JSON.stringify(b.properties.tarih.type) === '["string","null"]', `${p.id}: bilinmeyen değer null olabilir`);
@@ -86,7 +86,7 @@ try {
 }
 check(T.yanitMetni({ content: [{ type: "thinking", thinking: "" }, { type: "text", text: '{"a":1}' }], stop_reason: "end_turn" }) === '{"a":1}', "Thinking blokları atlanıp metin alınıyor");
 
-// Ölçüm karşılaştırması (§5): urun içerme, adet sayısal, tarih dize; saat ölçülmez
+// Ölçüm karşılaştırması (§5): ürün adı eşitliği, adet sayısal, tarih dize; saat ölçülmez
 const k = T.olcumKarsilastir({ tur: "siparis", bilgiler: { urun: "Çikolatalı Yaş Pasta", adet: 1, tarih: "2026-12-05", saat: "14:00" } }, { tur: "siparis", bilgiler: { urun: "CIKOLATALI YAS PASTA (16 kişilik)", adet: "1", tarih: "2026-12-05", saat: null } });
 check(k.turDogru && k.dogruAlan === 3 && k.beklenenAlan === 3, `Karşılaştırma: 3/3, saat ölçülmedi (${k.dogruAlan}/${k.beklenenAlan})`);
 const k2 = T.olcumKarsilastir({ tur: "soru", bilgiler: { adet: 2 } }, { tur: "siparis", bilgiler: { adet: null } });
@@ -314,10 +314,10 @@ const modelFetch = (tablo) => sahteFetch((url) => (url.includes("/models?") ? LI
   const dk = (v) => T.sonucDogrula({ tur: "soru", ozet: "", bilgiler: {}, eksik_bilgiler: [], aciliyet: "dusuk", cevap_onerisi: "x", bilinmeyen_konu: v }, pastane).bilinmeyen_konu;
   check(dk("  Fıstıklı pasta fiyatı. ") === "Fıstıklı pasta fiyatı" && dk(null) === null && dk("null") === null && dk("") === null && dk(5) === null && dk(undefined) === null, "sonucDogrula: bilinmeyen_konu kırpıldı; null/'null'/boş/sayı/yok → null");
 
-  // Fiyat bulma: 5 biçim + ilk fiyat + fiyat yok
-  const fb = [["Fıstıklı pasta 950 TL", "950 TL"], ["Fiyatı 1.250 TL'dir", "1.250 TL"], ["Sadece 950₺", "950 TL"], ["950 liraya hazırlıyoruz", "950 TL"], ["Fiyat: ₺950", "950 TL"], ["1250TL", "1.250 TL"], ["8 kişilik 950 TL, 12 kişilik 1.300 TL", "950 TL"], ["12.12.2026 için 15 kişilik", null], ["Fiyatı 950,50 TL", "950,50 TL"]];
+  // Fiyat bulma: 5 biçim + çoklu fiyat + fiyat yok
+  const fb = [["Fıstıklı pasta 950 TL", "950 TL"], ["Fiyatı 1.250 TL'dir", "1.250 TL"], ["Sadece 950₺", "950 TL"], ["950 liraya hazırlıyoruz", "950 TL"], ["Fiyat: ₺950", "950 TL"], ["1250TL", "1.250 TL"], ["8 kişilik 950 TL, 12 kişilik 1.300 TL", null], ["12.12.2026 için 15 kişilik", null], ["Fiyatı 950,50 TL", "950,50 TL"]];
   const fbYanlis = fb.filter(([m, b]) => T.fiyatBul(m) !== b).map(([m, b]) => `${m} → ${T.fiyatBul(m)} (beklenen ${b})`);
-  check(!fbYanlis.length, `Fiyat bulma: "950 TL", "1.250 TL", "950₺", "950 lira", "₺950", birden çoksa ilki, fiyat yoksa null${fbYanlis.length ? ": " + fbYanlis.join(" | ") : ""}`);
+  check(!fbYanlis.length, `Fiyat bulma: "950 TL", "1.250 TL", "950₺", "950 lira", "₺950", birden çoksa kayıt yok, fiyat yoksa null${fbYanlis.length ? ": " + fbYanlis.join(" | ") : ""}`);
 
   // Selamlama, müşteri adı ve imza temizleme
   const ops = { musteriAdi: "Ayşe K.", imza: "Tarçın Sokak Pastanesi", isletmeAdi: "Tarçın Sokak Pastanesi" };

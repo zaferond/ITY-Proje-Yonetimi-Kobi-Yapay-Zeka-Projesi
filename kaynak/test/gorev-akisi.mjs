@@ -240,7 +240,7 @@ const altta = (sel) => (page) => page.evaluate((s) => { const e = document.query
     // İş başladı: müşteriye "hazırlanmaya başladı" bildirimi önerilir (profil şablonundan, onayla gider)
     await page.locator(".modal [data-bildirim-metin]").waitFor();
     const bm1 = await page.locator(".modal [data-bildirim-metin]").inputValue();
-    check(/^Merhaba Deniz, Çikolatalı Yaş Pasta siparişiniz hazırlanmaya başladı\. Teslim zamanı: .*saat 14:00\./.test(bm1) && bm1.trim().endsWith(await page.evaluate(() => profilById("pastane").imza)), "Yapılıyor → 'hazırlanmaya başladı' bildirimi önerildi: " + bm1.replace(/\n/g, " / "));
+    check(/^Değerli müşterimiz, Çikolatalı Yaş Pasta siparişiniz hazırlanmaya başladı\. Teslim zamanı: .*saat 14:00\./.test(bm1) && bm1.trim().endsWith(await page.evaluate(() => profilById("pastane").imza)), "Yapılıyor → 'hazırlanmaya başladı' bildirimi önerildi: " + bm1.replace(/\n/g, " / "));
     await page.screenshot({ path: path.join(OUT, "c2b-bildirim-basladi.png") });
     await modalBtn(page, "Gönder").click();
     await bekle(page, (id) => Store.db.mesajlar.at(-1).talepId === id && Store.db.mesajlar.at(-1).asama === "basladi", tid);
@@ -284,7 +284,7 @@ const altta = (sel) => (page) => page.evaluate((s) => { const e = document.query
     await page.locator(".modal [data-bildirim-metin]").waitFor();
     check(await page.evaluate((id) => talepById(id).durum === "tamamlandi" && Store.db.gunluk.some((g) => g.islem === "talep-tamamlandi" && g.detay.startsWith(id)), tid), "Sürükle: Yapılıyor → Tamamlandı; son görev bitince talep Tamamlandı");
     const taslak = await page.locator(".modal [data-bildirim-metin]").inputValue();
-    check(/^Merhaba Deniz, Çikolatalı Yaş Pasta siparişiniz hazır\./.test(taslak) && taslak.includes("14:00") && taslak.trim().endsWith(await page.evaluate(() => profilById("pastane").imza)), "Talep tamamlandı → 'siparişiniz hazır' bildirimi önerildi (imzalı): " + taslak.replace(/\n/g, " / "));
+    check(/^Değerli müşterimiz, Çikolatalı Yaş Pasta siparişiniz hazır\./.test(taslak) && taslak.includes("14:00") && taslak.trim().endsWith(await page.evaluate(() => profilById("pastane").imza)), "Talep tamamlandı → 'siparişiniz hazır' bildirimi önerildi (imzalı): " + taslak.replace(/\n/g, " / "));
     await page.screenshot({ path: path.join(OUT, "c4-talep-tamamlandi-bildirim.png") });
     await modalBtn(page, "Gönder").click();
     await bekle(page, (id) => Store.db.mesajlar.at(-1).talepId === id && Store.db.mesajlar.at(-1).asama === "tamamlandi", tid);
@@ -368,7 +368,11 @@ const altta = (sel) => (page) => page.evaluate((s) => { const e = document.query
     const f1 = await page.evaluate(() => {
       const id = "t-000001"; // yukarıda müşteri yeniden yazdı: yeni, g-000004 açık
       const once = talepById(id).durum;
-      const g = gorevOlustur(id, { birim: "paket_teslimat", baslik: "Mumu ekle" });
+      if (gorevOlustur(id, { birim: "paket_teslimat" })) throw new Error("Cevapsız talep aktarıldı");
+      // Daha önce açılmış ikinci bir görev ile müşterinin son mesajını bekleme durumunu sına.
+      const g = { ...kopya(gorevById("g-000004")), id: "g-test-2", baslik: "Mumu ekle" };
+      Store.db.gorevler.push(g);
+      talepById(id).gorevIdleri.push(g.id);
       const acilinca = talepById(id).durum;
       const r1 = gorevDurum("g-000004", "tamamla");
       return { once, acilinca, sonraTek: talepById(id).durum, r1, yeniG: g.id, yb: aksiyonOzeti("pastane").yanitBekleyen };
@@ -377,7 +381,7 @@ const altta = (sel) => (page) => page.evaluate((s) => { const e = document.query
     await page.locator(`.gk[data-gorev="${f1.yeniG}"]`).dragTo(page.locator('.pano-sutun[data-drop-durum="tamamlandi"]'));
     await page.locator(".toast", { hasText: "Görevler bitti; müşterinin yanıt bekleyen mesajı var." }).waitFor();
     const f1b = await page.evaluate(() => ({ d: talepById("t-000001").durum, acik: talepGorevleri("t-000001").filter(gorevAcik).length, tamamToast: [...document.querySelectorAll(".toast")].some((t) => /Talep tamamlandı/.test(t.textContent)), yb: aksiyonOzeti("pastane").yanitBekleyen, log: Store.db.gunluk.some((g) => g.islem === "talep-tamamlandi" && g.detay.startsWith("t-000001")) }));
-    check(f1.once === "yeni" && f1.acilinca === "yeni" && f1.sonraTek === "yeni" && !f1.r1.talepTamamlandi && f1b.d === "yeni" && f1b.acik === 0 && !f1b.tamamToast && !f1b.log && f1b.yb === f1.yb, `Yeni talepte görev açıldı ve tüm görevler tamamlandı: talep 'yeni' kaldı, Yanıt bekleyen ${f1b.yb}; "Talep tamamlandı" yerine "Görevler bitti; müşterinin yanıt bekleyen mesajı var" uyarısı`);
+    check(f1.once === "yeni" && f1.acilinca === "yeni" && f1.sonraTek === "yeni" && !f1.r1.talepTamamlandi && f1b.d === "yeni" && f1b.acik === 0 && !f1b.tamamToast && !f1b.log && f1b.yb === f1.yb, `Yeni talepte aktarım engellendi ve mevcut görevler tamamlandı: talep 'yeni' kaldı, Yanıt bekleyen ${f1b.yb}; "Talep tamamlandı" yerine "Görevler bitti; müşterinin yanıt bekleyen mesajı var" uyarısı`);
     await page.evaluate(() => goTab("talepler", "t-000001"));
     check(await page.locator("[data-yanit-bekliyor]").isVisible(), "Talep detayında 'Görevler bitti; yanıt bekleyen mesaj var' uyarısı");
     await page.locator("[data-cevap]").fill("Mumu ekledik, saat 13:00'te hazır olacak.");

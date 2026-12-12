@@ -64,6 +64,10 @@ const ACILIYET_AD = { dusuk: "Düşük", orta: "Orta", yuksek: "Yüksek" };
 const DURUM_AD = { yeni: "Yeni", yanitlandi: "Yanıtlandı", islemde: "İşlemde", tamamlandi: "Tamamlandı" };
 
 /** Alanın tam sayı olup olmadığı (sözleşmede alan tipi yok; adlandırmadan çıkarılır). */
+function pozitifAdet(v) {
+  const m = /^(\d+)(?:\s*adet)?$/iu.exec(String(v ?? "").trim());
+  return m && Number.isSafeInteger(+m[1]) && +m[1] > 0 ? +m[1] : null;
+}
 const sayisalAlan = (alan) => alan === "adet" || /(^|_)(sayisi|adedi|adet)$/.test(alan);
 
 /** Profilin tüm bilgi alanları: standart alanlar + toplanacakBilgiler (aynı ad bir kez; profil tanımı önceliklidir). */
@@ -130,7 +134,8 @@ function talepAlanlariniBirlestir(talepler, p, birlesen) {
     for (const [es, k] of Object.entries(birlesen)) {
       if (!(es in t.bilgiler)) continue;
       let v = t.bilgiler[es];
-      if (!bos(v) && sayisalAlan(k)) v = Number.isFinite(parseInt(v, 10)) ? parseInt(v, 10) : null;
+      if (k === "adet") v = pozitifAdet(v);
+      else if (!bos(v) && sayisalAlan(k)) v = Number.isFinite(parseInt(v, 10)) ? parseInt(v, 10) : null;
       if (bos(t.bilgiler[k]) && !bos(v)) t.bilgiler[k] = v;
       delete t.bilgiler[es];
     }
@@ -443,7 +448,8 @@ function sonucDogrula(ham, profil) {
     let v = ham_b[a.alan];
     if (v === undefined || v === "" || v === "null") v = null;
     if (v !== null) {
-      if (sayisalAlan(a.alan)) {
+      if (a.alan === "adet") v = pozitifAdet(v);
+      else if (sayisalAlan(a.alan)) {
         const n = typeof v === "number" ? v : parseInt(String(v).replace(/[^\d-]/g, ""), 10);
         v = Number.isFinite(n) ? Math.round(n) : null;
       } else if (a.alan === "tarih") v = gecerliTarih(v);
@@ -455,6 +461,8 @@ function sonucDogrula(ham, profil) {
   }
   const alanSet = new Set(Object.keys(bilgiler));
   const eksik = new Set((Array.isArray(o.eksik_bilgiler) ? o.eksik_bilgiler : []).filter((a) => alanSet.has(a) && bilgiler[a] === null));
+  // Geçersiz adet, isteğe bağlı olsa bile elle düzeltilene kadar aktarımı durdurur.
+  if (ham_b.adet != null && ham_b.adet !== "" && ham_b.adet !== "null" && bilgiler.adet === null) eksik.add("adet");
   // Belirleyici denetim: bu tür için zorunlu olup boş kalan alanlar her zaman eksik sayılır
   for (const a of zorunluAlanlar(profil, tur)) if (bilgiler[a] === null) eksik.add(a);
   return {
@@ -757,8 +765,9 @@ function kisaMesaj(e) {
 
 /* ---------- Test ölçümü (sözleşme §5) ---------- */
 function urunEsit(a, b) {
-  const x = fold(a), y = fold(b);
-  return !!x && !!y && (x === y || x.includes(y) || y.includes(x));
+  const x = fold(a);
+  const y = fold(String(b ?? "").replace(/\s*\(\d+\s+kişilik\)\s*$/iu, ""));
+  return !!x && x === y;
 }
 /** Bilgi çıkarma doğruluğunda ölçülen alanlar (sözleşme §5; saat ölçülmez). */
 const OLCULEN_ALANLAR = ["urun", "adet", "tarih"];
@@ -787,8 +796,10 @@ function maliyetUsd(model, { girdiToken = 0, ciktiToken = 0, onbellekOkunan = 0,
 }
 /** Ölçüm satırlarından olcumler[] kaydı. Doğruluklar hatasız örnekler üzerinden; hatalı örnekler hataSayisi'nda.
     Gemini ücretsiz katmanda maliyet 0 (ucretsizKatman: true). kismi: test setinin hepsi başarıyla ölçülmediyse. */
-function olcumKaydi({ id, zaman, profilId, saglayici, model, efor, toplamOrnek, satirlar, durdurmaNedeni = null, profilOzeti = null }) {
+function olcumKaydi({ id, zaman, profilId, saglayici, model, efor, toplamOrnek, satirlar, setIdleri = [], durdurmaNedeni = null, profilOzeti = null }) {
   const ok = satirlar.filter((s) => s && !s.hata);
+  const basarili = new Set(ok.map((s) => s.id));
+  const tamSet = setIdleri.length > 0 && setIdleri.length === toplamOrnek && new Set(setIdleri).size === toplamOrnek;
   const top = (k) => ok.reduce((t, s) => t + (s[k] || 0), 0);
   const ba = top("beklenenAlan");
   const ucretsiz = saglayici === "gemini";
@@ -814,8 +825,12 @@ function olcumKaydi({ id, zaman, profilId, saglayici, model, efor, toplamOrnek, 
     tahminiMaliyetUsd: ucretsiz ? 0 : maliyetUsd(model, { girdiToken: girdi, ciktiToken: cikti, onbellekOkunan: onb, onbellekYazilan: top("onbellekYazilan") }),
     ...(ucretsiz ? { ucretsizKatman: true } : {}),
     kismi: ok.length < toplamOrnek,
+    surum: APP.surum,
+    setBoyutu: setIdleri.length,
+    deneme: !tamSet,
+    nihai: tamSet && basarili.size === toplamOrnek && satirlar.length === toplamOrnek && setIdleri.every((id) => basarili.has(id)),
     durdurmaNedeni,
-    sonuclar: satirlar.filter(Boolean).map(({ metin, alanlar, ...s }) => s),
+    sonuclar: satirlar.filter(Boolean).map(({ metin, ...s }) => s),
   };
 }
 /** Ölçüm kaydındaki profil özeti: katalog ve SSS sayısı (cevaplardan öğrenilenler dahil; sözleşme §3). */
@@ -830,6 +845,9 @@ function profilOzetiAl(profil) {
     - onceki: yarıda kalmış kayıt → başarılı örnekler korunur, kalanlar (hatalılar dahil) çalıştırılır ("Devam Et"). */
 async function olcumCalistir({ client, profil, testSeti, ayarlar = {}, ilerleme = () => {}, durum = () => {}, iptal = () => false, eszamanli = 3, dakikaIstek = 0, kotaTekrar = GEMINI.kotaTekrar, onceki = null, bekle = sleep }) {
   const ornekler = testSeti?.ornekler || [];
+  const setIdleri = typeof GOMULU !== "undefined" ? (GOMULU.testSeti?.[profil.id]?.ornekler || []).map((o) => o.id) : [];
+  // Ekranda açık olan profil, ölçüm sürerken düzenlense bile aynı kurallarla devam et.
+  profil = JSON.parse(JSON.stringify(profil));
   const eski = new Map((onceki?.sonuclar || []).filter((s) => !s.hata).map((s) => [s.id, s]));
   const satirlar = ornekler.map((o) => eski.get(o.id) || null);
   const kuyruk = ornekler.map((o, i) => i).filter((i) => !satirlar[i]);
@@ -841,7 +859,7 @@ async function olcumCalistir({ client, profil, testSeti, ayarlar = {}, ilerleme 
   let durduran = null;
   // Devam Et'te ölçümün başladığı andaki profil durumu korunur
   const profilOzeti = onceki?.profilOzeti || profilOzetiAl(profil);
-  const kayit = () => olcumKaydi({ id: kimlik, zaman, profilId: profil.id, saglayici, model, efor: ayarlar.efor, toplamOrnek: ornekler.length, satirlar, durdurmaNedeni: durduran ? durduran.mesaj : null, profilOzeti });
+  const kayit = () => olcumKaydi({ id: kimlik, zaman, profilId: profil.id, saglayici, model, efor: ayarlar.efor, toplamOrnek: ornekler.length, satirlar, setIdleri, durdurmaNedeni: durduran ? durduran.mesaj : null, profilOzeti });
   const aralikMs = dakikaIstek > 0 ? Math.ceil(60000 / dakikaIstek) : 0;
   let sonrakiIstek = 0;
   // İptal edilebilir bekleme (çeyrek saniyelik adımlarla)

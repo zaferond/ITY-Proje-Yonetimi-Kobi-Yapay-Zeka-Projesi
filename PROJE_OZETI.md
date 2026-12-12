@@ -231,10 +231,12 @@ Ekipte rol ayrımı yoktur: üç kişi de eşit proje ekibi üyesidir. İşler f
 |---|---|---|
 | Talep sınıflandırma doğruluğu | Etiketli test seti | ≥ %85 |
 | Bilgi çıkarma doğruluğu | Test seti (ürün, adet, tarih) | ≥ %80 |
-| Yeni işletme kurulum süresi | 3. profili girerken kronometre | < 15 dk |
+| Yeni işletme kurulum süresi | Tam kuaför profili girişinden ilk doğru randevu ve Resepsiyon eşleşmesine kadar | < 15 dk |
 | Yeni işletme için gereken kod değişikliği | Sayım | 0 |
-| İşleme süresi: elle ve asistanla | Bir ekip üyesi 20 mesajı önce elle, sonra asistanla işler | %50 daha hızlı |
+| İşleme süresi: elle ve asistanla | Bir ekip üyesi 20 mesajı önce elle, sonra asistanla işler | Toplam sürede en az %50 azalma |
 | Gözden kaçan iş sayısı | Yanıtlanmış, türünün birimi tanımlı olup ne görevi ne "Aktarım bekliyor" uyarısı olan talep sayısı (demo ve test verisinde) | 0 |
+
+**12 Aralık ölçüm notu.** 0.4.5 sürümünde tam set için pastanede 34, butikte 35 benzersiz mesaj gerekir. 69 mesajda en az 59 tür ve 80 etiketli alanda en az 64 alan doğru olmalı. Saat ayrı bir aktarım kontrolüdür. Deneme çalıştırmaları ile kesintili kayıtlar sonuç hesabına girmez. G1 ve G2 turlarını ayrı raporlayın.
 
 **Ek analiz:** Geliştirme işi önce klasik yöntemle (yapay zekasız) tahmin edilir, sonra yapay zeka ile gerçekleşen süre kaydedilir. Karşılaştırma sunumun özgün katkısıdır: *"Yapay zeka, yazılım projelerinde süre ve maliyet tahminini nasıl değiştiriyor?"*
 

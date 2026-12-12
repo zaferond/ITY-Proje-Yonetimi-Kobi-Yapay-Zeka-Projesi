@@ -265,14 +265,22 @@ Pages.admin = function (el) {
 
   /* Örnek veriler */
   $("#ornek-yukle").addEventListener("click", async () => {
-    if (!(await confirmDialog("Örnek verileri yükle", "Örnek müşteriler, mesajlar, talepler ve görevler eklenir; tarihleri bugüne göre kaydırılır, aynı kimlikli örnek kayıtlar yenilenir. Diğer verileriniz korunur.", { okLabel: "Yükle" }))) return;
-    await Store.backup("ornek-yukleme-oncesi").catch(() => {});
-    ornekVeriEkle(Store.db);
+    const db = Store.db;
+    if (!(await confirmDialog("Örnek verileri yükle", "Önce yedek alınır. Kayıt kimlikleri çakışırsa mevcut veriler korunur ve yükleme durur.", { okLabel: "Yükle" }))) return;
+    try {
+      if (db !== Store.db || !(await Store.saveNow())) throw new Error("Kayıt yapılamadı");
+      await Store.backup("ornek-yukleme-oncesi");
+    } catch {
+      return alertDialog("Yükleme durdu", "Güncel kayıt yedeklenemedi. Klasör iznini ve boş alanı kontrol edin.");
+    }
+    if (db !== Store.db || !ornekVeriEkle(db))
+      return alertDialog("Örnekler yüklenmedi", "Mevcut kayıtlarla çakışma var veya klasör değişti. Kayıtlarınız korundu. Örnekler için boş bir klasör seçebilirsiniz.");
     Store.touch("ornek-veriler-yuklendi");
-    toast("Örnek veriler yüklendi.", "ok");
+    if (await Store.saveNow()) toast("Örnek veriler yüklendi.", "ok");
     renderShell();
   });
   $("#sifirla").addEventListener("click", async () => {
+    const db = Store.db;
     const secim = await openModal({
       title: "Veritabanını sıfırla",
       subtitle: "Önce otomatik yedek alınır. Ölçüm sonuçları ve işlem günlüğü korunur.",
@@ -286,8 +294,14 @@ Pages.admin = function (el) {
       ],
     });
     if (!secim) return;
-    await Store.saveNow();
-    await Store.backup("sifirlama-oncesi").catch(() => {});
+    try {
+      if (db !== Store.db || !(await Store.saveNow())) throw new Error("Kayıt yapılamadı");
+      await Store.backup("sifirlama-oncesi");
+    } catch {
+      return alertDialog("Sıfırlama durdu", "Güncel kayıt yedeklenemedi. Klasör iznini ve boş alanı kontrol edin.");
+    }
+    if (db !== Store.db || Store.hasPending() || AI.calisan.size || OLCUM.calisiyor)
+      return alertDialog("Sıfırlama durdu", "Devam eden işlem veya değişen kayıt var. İşlemler bittikten sonra yeniden deneyin.");
     const yeni = yeniDB(secim);
     yeni.olcumler = Store.db.olcumler;
     yeni.gunluk = Store.db.gunluk;
@@ -297,7 +311,7 @@ Pages.admin = function (el) {
     Store.db = yeni;
     UI.pageState = {};
     Store.touch("veritabani-sifirlandi", secim);
-    toast("Veritabanı sıfırlandı.", "ok");
+    if (await Store.saveNow()) toast("Veritabanı sıfırlandı.", "ok");
     renderShell();
   });
 
@@ -361,6 +375,8 @@ async function olcumBaslat(st, onceki = null) {
   const set = GOMULU.testSeti?.[profilId];
   if (!profil || !set) return alertDialog("Ölçüm başlatılamadı", "Bu profilin test seti ya da profili bulunamadı.");
   const ayar = AI.ayarlar();
+  if (onceki && onceki.surum !== APP.surum)
+    return alertDialog("Ölçüm sürümü farklı", "Önceki sonuçlar korundu. Yeni kurallarla karşılaştırma için yeni ölçüm başlatın.");
   const oncekiSag = onceki ? onceki.saglayici || "anthropic" : null;
   if (onceki && oncekiSag !== ayar.saglayici) return alertDialog("Sağlayıcı farklı", `Bu ölçüm <b>${esc(SAGLAYICILAR[oncekiSag]?.ad || oncekiSag)}</b> ile yapıldı. Devam etmek için yukarıdan o sağlayıcıyı seçin.`);
   if (!AI.anahtar) return alertDialog("API anahtarı yok", `Test ölçümü yapay zeka çağrısı yapar. Önce ${esc(SAGLAYICILAR[ayar.saglayici].ad)} API anahtarını girin.`);
@@ -413,7 +429,8 @@ async function olcumBaslat(st, onceki = null) {
     Store.touch();
     if (kayit.durdurmaNedeni) toast("Ölçüm durdu: " + kayit.durdurmaNedeni + " Sonuçlar kısmi olarak kaydedildi; Devam Et ile sürdürebilirsiniz.", "err", 9000);
     else if (kayit.kismi) toast("Ölçüm yarıda kesildi; sonuçlar kısmi olarak kaydedildi. Önceki ölçümler'den Devam Et.", "warn", 7000);
-    else toast("Ölçüm tamamlandı.", "ok");
+    else if (kayit.nihai) toast("Tam test seti tamamlandı.", "ok");
+    else toast("Deneme bitti. Nihai sonuç için örnek sayısını boş bırakarak tüm seti çalıştırın.", "info", 7000);
   }
   if (UI.tab === "admin") renderPage();
 }
@@ -422,9 +439,14 @@ function olcumDurumCiz() {
   if (host) host.innerHTML = OLCUM.calisiyor && OLCUM.durum ? `${icon("clock", 14)} ${esc(OLCUM.durum)}` : "";
 }
 const maliyetMetni = (k) => (k.ucretsizKatman || k.saglayici === "gemini" ? "0 $ (ücretsiz katman)" : k.tahminiMaliyetUsd == null ? "—" : "$" + fmtNum(k.tahminiMaliyetUsd, 3));
+function olcumEtiketi(k) {
+  if (!k.surum || k.surum !== APP.surum) return "Önceki sürüm";
+  if (k.kismi) return k.deneme ? "Kısmi deneme" : "Kısmi";
+  return k.nihai ? "Tam set" : "Deneme";
+}
 function ozetKutulari(k) {
   const kutu = (ad, deger, alt = "", ton = "") => `<div class="stat ${ton}"><span>${esc(ad)}</span><b>${deger}</b>${alt ? `<small>${alt}</small>` : ""}</div>`;
-  const hedefTon = (v, h) => (v === null || v === undefined ? "" : v >= h ? "ok" : "bad");
+  const hedefTon = (v, h) => (!k.nihai || v === null || v === undefined ? "" : v >= h ? "ok" : "bad");
   const ucretsiz = k.ucretsizKatman || k.saglayici === "gemini";
   return `<div class="stats">
     ${kutu("Sınıflandırma doğruluğu", fmtPct(k.siniflandirmaDogrulugu, 1), "hedef ≥ %85", hedefTon(k.siniflandirmaDogrulugu, 0.85))}
@@ -447,6 +469,7 @@ function olcumSonucCiz() {
   const ozet = OLCUM.son || OLCUM.anlik || olcumKaydi({ id: "-", zaman: "", profilId: "", saglayici: AI.saglayici(), model: "", toplamOrnek: n, satirlar });
   host.innerHTML = `
     ${OLCUM.calisiyor ? `<div class="progress"><div style="width:${n ? (i / n) * 100 : 0}%"></div><span>${i} / ${n} örnek</span></div>` : ""}
+    ${OLCUM.son ? `<p class="hint"><b>${olcumEtiketi(ozet)}</b> · ${ozet.ornekSayisi}/${ozet.setBoyutu} örnek. ${ozet.nihai ? "Tüm örnekler işlendi." : "Bu sonuç nihai değerlendirmeye alınmaz."}</p>` : ""}
     ${ozetKutulari(ozet)}
     ${OLCUM.son ? `<div class="btn-row"><button class="btn btn-sm" id="olc-indir">${icon("download", 14)}JSON İndir</button>${OLCUM.son.kismi ? `<button class="btn btn-sm btn-primary" id="olc-devam">${icon("play", 14)}Devam Et (${OLCUM.son.ornekSayisi}/${OLCUM.son.toplamOrnek})</button>` : ""}</div>` : ""}
     <div class="olc-tablo"><table class="tbl"><thead><tr><th>Örnek</th><th>Mesaj</th><th>Beklenen</th><th>Bulunan</th><th>Alan</th><th>Süre</th></tr></thead><tbody>
@@ -461,7 +484,7 @@ function olcumGecmisCiz() {
   const liste = [...Store.db.olcumler].reverse();
   host.innerHTML = liste.length
     ? `<table class="tbl"><thead><tr><th>Zaman</th><th>Profil</th><th>Sağlayıcı / model</th><th>Örnek</th><th>Sınıflandırma</th><th>Bilgi</th><th>Ort. süre</th><th>Token (g/ç)</th><th>Maliyet</th><th></th></tr></thead><tbody>
-      ${liste.map((k) => `<tr><td class="nowrap">${esc(fmtZaman(k.zaman, { tarihli: true }))}</td><td>${esc(profilById(k.profilId)?.ad || k.profilId)}${k.profilOzeti ? `<small class="muted olc-profil-ozet" title="Ölçüm anındaki profil">${k.profilOzeti.katalog} ürün · ${k.profilOzeti.sss} SSS</small>` : ""}</td><td>${esc(SAGLAYICILAR[k.saglayici || "anthropic"]?.etiket || k.saglayici)} · ${esc(k.model)}${k.efor ? " / " + esc(k.efor) : ""}</td><td class="nowrap">${k.ornekSayisi}${k.toplamOrnek ? "/" + k.toplamOrnek : ""}${k.hataSayisi ? ` <span class="muted">(${k.hataSayisi} hata)</span>` : ""}${k.kismi ? " " + badge("Kısmi", "warning") : ""}</td><td><b>${fmtPct(k.siniflandirmaDogrulugu, 1)}</b></td><td><b>${fmtPct(k.bilgiDogrulugu, 1)}</b></td><td>${k.ortSureMs ? fmtNum(k.ortSureMs / 1000, 1) + " sn" : "—"}</td><td class="nowrap">${fmtNum(k.toplamGirdiToken)} / ${fmtNum(k.toplamCiktiToken)}</td><td class="nowrap">${esc(maliyetMetni(k))}</td><td class="nowrap">${k.kismi ? `<button class="btn btn-sm" data-olc-devam="${esc(k.id)}" ${OLCUM.calisiyor ? "disabled" : ""}>${icon("play", 13)}Devam Et</button>` : ""}<button class="iconbtn" data-olc-indir="${esc(k.id)}" title="JSON indir" aria-label="JSON indir">${icon("download", 15)}</button></td></tr>`).join("")}
+      ${liste.map((k) => `<tr><td class="nowrap">${esc(fmtZaman(k.zaman, { tarihli: true }))}</td><td>${esc(profilById(k.profilId)?.ad || k.profilId)}${k.profilOzeti ? `<small class="muted olc-profil-ozet" title="Ölçüm anındaki profil">${k.profilOzeti.katalog} ürün · ${k.profilOzeti.sss} SSS</small>` : ""}</td><td>${esc(SAGLAYICILAR[k.saglayici || "anthropic"]?.etiket || k.saglayici)} · ${esc(k.model)}${k.efor ? " / " + esc(k.efor) : ""}</td><td class="nowrap">${k.ornekSayisi}${k.toplamOrnek ? "/" + k.toplamOrnek : ""}${k.hataSayisi ? ` <span class="muted">(${k.hataSayisi} hata)</span>` : ""} ${badge(olcumEtiketi(k), k.nihai && k.surum === APP.surum ? "success" : "warning")}</td><td><b>${fmtPct(k.siniflandirmaDogrulugu, 1)}</b></td><td><b>${fmtPct(k.bilgiDogrulugu, 1)}</b></td><td>${k.ortSureMs ? fmtNum(k.ortSureMs / 1000, 1) + " sn" : "—"}</td><td class="nowrap">${fmtNum(k.toplamGirdiToken)} / ${fmtNum(k.toplamCiktiToken)}</td><td class="nowrap">${esc(maliyetMetni(k))}</td><td class="nowrap">${k.kismi && k.surum === APP.surum ? `<button class="btn btn-sm" data-olc-devam="${esc(k.id)}" ${OLCUM.calisiyor ? "disabled" : ""}>${icon("play", 13)}Devam Et</button>` : ""}<button class="iconbtn" data-olc-indir="${esc(k.id)}" title="JSON indir" aria-label="JSON indir">${icon("download", 15)}</button></td></tr>`).join("")}
       </tbody></table>`
     : `<p class="muted">Henüz ölçüm yok.</p>`;
   $$("[data-olc-indir]", host).forEach((b) =>

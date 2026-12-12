@@ -1,5 +1,7 @@
 # Demo Senaryosu (yaklaşık 3 dk)
 
+Sürüm 4 · 12.12.2026 · Uygulama 0.4.5 · İlk adımda müşteri ekranının bir simülasyon olduğunu söyleyin. Ana akışta 1, 2, 4 ve 5. adımları izleyin. Butik örneğini soru-cevaba ayırın. Bu süreler prova hedefidir.
+
 Sürüm 3 · 10.12.2026 (aktarım koşulu: saat alınmadan sipariş birime aktarılamaz; Adım 2'ye müşterinin saati yazdığı ara adım eklendi) · Sürüm 2 · 03.12.2026 (birime aktarım ve görev takibi adımı eklendi; adımlar 3 dakikaya sığacak biçimde kısaltıldı) · Sürüm 1 · 02.12.2026 · Kaynak: `PROJE_OZETI.md` §3 ve §12, `veri/VERI_SOZLESMESI.md` §3, §6, §7
 Sunum tarihi: [doldurulacak] · Sunucu (ekran başındaki kişi): [doldurulacak] · Anlatan: [doldurulacak]
 
@@ -7,17 +9,17 @@ Sunum tarihi: [doldurulacak] · Sunucu (ekran başındaki kişi): [doldurulacak]
 |---|---|---|
 | 1 | Pastane: sipariş mesajı → talep → cevap onayı | ≈ 45 sn |
 | 2 | Pastane: "Bilgi bekleniyor: Saat" → müşteri saati yazar → teyit cevabı → birime aktar → Görevler panosu → mutfak → paketleme/teslimat → talep tamamlandı → müşteriye "hazır" bildirimi | ≈ 60 sn |
-| 3 | Butik: iade mesajı, aynı çekirdek, farklı kural ve üslup | ≈ 25 sn |
-| 4 | Kuaför: canlı profil kurulumu (birimler dahil) ve ilk mesaj | ≈ 55 sn |
+| 3 | Butik iadesi (soru-cevap için yedek) | ana akış dışında |
+| 4 | Kuaför taslağında birim eşlemesi ve ilk mesaj | ≈ 55 sn |
 | 5 | Kapanış | ≈ 10 sn |
-| | **Toplam** | **≈ 3 dk 15 sn** (3 dk hedefini ≈ 15 sn aşıyor; kısaltılacak adım ekipçe seçilecek) |
+| | **Toplam** | **170 sn anlatım + 10 sn geçiş payı** |
 
 ## 0. Demo öncesi hazırlık (sunumdan 30 dk önce)
 
 | # | Kontrol | Tamam |
 |---|---|---|
-| 1 | `~/Desktop/KobiYapayZekaProjesi/` içinde **sunum günü** örnek verilerle kurulmuş `veritabani.json` var (örnek tarihler yükleme gününe kaydırılır, sözleşme §6); aynı dosyanın yedeği `yedek/` altında ve USB bellekte. Prova sonrası veritabanı bu temiz kopyadan geri yüklenir (provada açılan görev kartları demoda görünmesin). | ☐ |
-| 2 | Admin ekranında API anahtarı girili; bir deneme mesajı işlendi (internet ve anahtar çalışıyor). | ☐ |
+| 1 | Yalnızca demoya ayrılmış boş klasörde **sunum günü** örnek verilerle kurulmuş `veritabani.json` var (örnek tarihler yükleme gününe kaydırılır, sözleşme §6); aynı dosyanın yedeği `yedek/` altında ve USB bellekte. Prova sonrası veritabanı bu temiz kopyadan geri yüklenir (provada açılan görev kartları demoda görünmesin). | ☐ |
+| 2 | Öğrenme kapalı. Admin ekranında API anahtarı girili, bir deneme mesajı işlendi (internet ve anahtar çalışıyor). | ☐ |
 | 3 | **Tarih kontrolü:** Adım 1'deki "Cumartesi" sunum gününe göre çözülür. Sunum günü Perşembe veya daha erkense mesaj olduğu gibi kullanılır; **Cuma veya Cumartesi ise** kural gereği (en az 2 gün önceden) asistan "yetişmez" der. Bu durumda Adım 1 metninde "Cumartesi" yerine **"Pazar"** (Cuma sunumu) ya da açık tarih (ör. "27 Aralık Pazar") kullanılır. | ☐ |
 | 4 | Sunum günü Pazartesi ise Adım 4 kuaför mesajındaki "yarın" Salı'ya düşer (sorun yok); sunum günü Pazar ise "yarın" Pazartesi (kuaför kapalı) olur, metindeki "yarın" yerine "salı" yazılır. | ☐ |
 | 5 | **Görevler ekranı kontrolü:** Pastane profilinde Üretim Mutfağı'nda 1 bekleyen kart (Karamelli Fındıklı Pasta), Paketleme ve Teslimat'ta **"Gecikti"** rozetli 1 kart (Ataşehir ofis teslimatı); talepler listesinde Deniz K. siparişi **"Aktarım bekliyor"**. Butikte Kargo biriminde **"Bugün"** rozetli 1 kart. Görünmüyorsa veritabanı sunum günü yeniden kurulmamıştır (#1). | ☐ |
@@ -79,7 +81,7 @@ Merhaba Duygu, Çikolatalı Yaş Pasta siparişiniz hazırlanmaya başladı. Tes
 Merhaba Duygu, Çikolatalı Yaş Pasta siparişiniz hazır. Teslim zamanı: <cumartesi tarihi> saat 14:00. Teşekkür ederiz.
 ```
 
-**Anlatım cümlesi:** "Saat gelmeden sipariş mutfağa düşmüyor; eksik bilgiyle hazırlığa başlanmıyor. Cevap vermekle de iş bitmiyor. Sipariş mutfağa, oradan paketlemeye geçti; her birim kendi panosunu görüyor. Yanıtlanıp hiçbir birime iletilmeyen işi 'Aktarım bekliyor', süresi geçeni 'Gecikti' diye kendisi gösteriyor. Hiçbir iş unutulmuyor."
+**Anlatım cümlesi:** "Saat gelmeden sipariş mutfağa düşmüyor; eksik bilgiyle hazırlığa başlanmıyor. Cevap vermekle de iş bitmiyor. Sipariş mutfağa, oradan paketlemeye geçti; her birim kendi panosunu görüyor. Yanıtlanıp hiçbir birime iletilmeyen işi 'Aktarım bekliyor', süresi geçeni 'Gecikti' diye kendisi gösteriyor. Bu uyarı, varsayılan birimi tanımlı talepleri kapsıyor."
 
 **Olası sorunlar ve yedek plan:**
 
@@ -89,9 +91,9 @@ Merhaba Duygu, Çikolatalı Yaş Pasta siparişiniz hazır. Teslim zamanı: <cum
 | Önerilen birim yanlış | Mutfak yerine başka birim | Listeden Üretim Mutfağı'nı elle seç: "Öneri profilden gelir, son söz esnafta." |
 | Son tarih boş | Tarih alanı boş | Cumartesi tarihini elle gir (5 sn); talep bilgisindeki tarihin düzenlenebildiğini söyle. |
 | "Müşteriye haber ver" önerisi çıkmaz | Talep tamamlandı ama öneri yok | Talep detayında cevap kutusuna bildirim metnini yapıştır, **Onayla ve gönder**. |
-| Süre aşılıyor | Adım 2 > 60 sn | 2.3'ten sonra dur: "Paketleme kartı da aynı şekilde kapanınca talep tamamlanır ve müşteriye haber verilir" de, Adım 3'e geç. |
+| Süre aşılıyor | Adım 2 > 60 sn | 2.3'ten sonra dur: "Paketleme kartı da aynı şekilde kapanınca talep tamamlanır ve müşteriye haber verilir" de, Adım 4'e geç. |
 
-## 3. Adım 3: Butik profili, iade (≈ 25 sn)
+## 3. Yalnız soru-cevap için butik iadesi (≈ 25 sn)
 
 **Profil seçiciden** Kumru Butik'e (`butik`) geç. **Müşteri:** demo için eklenen yeni müşteri (ör. "Merve T."; örnek verideki müşterilerin açık talepleri var).
 
@@ -124,7 +126,7 @@ Merhaba, geçen hafta aldığım keten gömlek elbiseyi iade etmek istiyorum, ü
 
 Kaynak: `veri/profiller/kuafor-taslak.json` (derlemeye girmez; değerler buradan elle girilir).
 
-**Demoda girilecek en kısa sürüm** (≈ 40 sn form + ≈ 15 sn mesaj; geri kalan alanlar KPI ölçümünde girilir, bkz. §6):
+**Prova için kısaltılmış profil.** Sunumdan önce aşağıdaki alanları hazırlayın. Randevu türünde birimi boş bırakın. Canlı gösterimde bu hazırlığı açıklayıp Resepsiyon eşlemesini yapın ve ilk mesajı gönderin. Eşleme ve profil anlatımı için 25 saniye, mesaj ve sonucu için 30 saniye ayırın. Tam profil kurulumunu §6 uyarınca ayrı ölçün.
 
 | Alan | Değer |
 |---|---|
@@ -147,19 +149,21 @@ Merhaba yarın akşamüstü fön için yeriniz var mı? 6 gibi gelebilirim
 
 **Beklenen sonuç:** Tür **Randevu** · Hizmet: Fön · Tarih: sunum gününün ertesi günü · Saat: 18:00 · Eksik bilgi yok · Cevap samimi tonda, fiyatı (450 TL) verir, müsaitliği "kontrol edip dönüyoruz" diye söz vermeden yanıtlar. Talep detayında "Birime aktar" önerisi **Resepsiyon** (gösterilmesi isteğe bağlı, zaman kalırsa).
 
-**Anlatım cümlesi:** "Bir dakika önce var olmayan bir işletme, kod yazmadan, kendi hizmetleri, kuralları ve birimleriyle çalışıyor."
+**Anlatım cümlesi:** "Kuaförün hizmetlerini önceden girdik. Az önce randevuları Resepsiyon birimine bağladık. Bunu profil ekranından, kod değiştirmeden yaptık."
 
 **Olası sorunlar ve yedek plan:**
 
 | Sorun | Belirti | Yapılacak |
 |---|---|---|
-| Form girişi uzar (> 70 sn) | Zaman aşımı | Katalogda tek satırla (Fön) devam et; birimlerde yalnız Resepsiyon'u gir; kalan alanları atla. |
+| Yanıt gecikir | 30 saniye içinde sonuç yok | Randevu türündeki birim eşlemesini göster ve video kaydına geç. |
 | Profil kaydı hatası | Hata mesajı | Profil içe aktarma özelliği varsa `kuafor-taslak.json`'u içe aktar; yoksa yedek videonun 4. bölümü. |
 | Tür "Soru" çıkar | Yanlış grup | Türü elle "Randevu" yap; talep türü açıklamasının önemini anlat. |
 
 ## 5. Kapanış (≈ 10 sn)
 
-"Üç işletme, tek çekirdek asistan, sıfır kod değişikliği; yanıttan teslimata hiçbir iş unutulmuyor. Ölçülen doğruluk: sınıflandırma %[doldurulacak], bilgi çıkarma %[doldurulacak]." (Değerler Admin > Test Ölçümü kaydından alınır; ölçüm yapılmadan sunumda sayı söylenmez.)
+“Teslim saati gelince siparişi mutfağa aktardık. Aynı uygulamada kuaför randevusu resepsiyona yönlendi.”
+
+Ölçümler hazırsa sonuç ekranında doğru tür ve alan sayılarını sırasıyla 69 ve 80 üzerinden gösterin. Kısmi sonuç veya deneme kullanmayın.
 
 ## 6. Kurulum süresi KPI ölçümü (demodan ayrı, hedef < 15 dk)
 
@@ -181,7 +185,7 @@ Demo 3 dakikaya sığmak zorunda olduğu için **"Yeni işletme kurulum süresi 
 |---|---|---|
 | 1 | Adım 1 akışı (mesaj → panel → detay → onay → telefon) | ~45 sn |
 | 2 | Adım 2 bilgi bekleniyor → müşteri saati yazar → aktarım (mutfak → paketleme/teslimat → tamamlandı → "hazır" bildirimi) | ~60 sn |
-| 3 | Adım 3 butik iade | ~25 sn |
-| 4 | Adım 4 kuaför kurulumu (hızlandırılmış) ve ilk mesaj | ~55 sn |
+| 4 | Adım 4 kuaför taslağında birim eşlemesi ve ilk mesaj | ~55 sn |
+| 5 | Kapanış | ~10 sn |
 
 Video, sunum gününden en az 1 gün önce, bu senaryonun birebir aynısıyla kaydedilir; kayıt tarihi ve sürümü sunum notuna yazılır.

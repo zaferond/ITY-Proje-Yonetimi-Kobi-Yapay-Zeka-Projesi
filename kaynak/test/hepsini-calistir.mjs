@@ -6,11 +6,11 @@ import path from "node:path";
 import { HERE, PROJ } from "./ortam.mjs";
 
 const agsiz = process.argv.includes("--agsiz");
-const paket = spawnSync("python3", [path.join(PROJ, "kaynak", "build.py")], { stdio: "inherit" });
+const paket = spawnSync("python3", [path.join(PROJ, "kaynak", "build.py"), "--yerel"], { stdio: "inherit" });
 if (paket.status !== 0) process.exit(1);
 
 // Uçtan uca test iki sağlayıcı için ayrı ayrı çalışır
-const TESTLER = ["windows-denetim.py", "birim.mjs", "uctan-uca.mjs gemini", "uctan-uca.mjs anthropic", "profil-akisi.mjs", "gorev-akisi.mjs", "surum-guncelleme.mjs", "giris-ekrani.mjs", "ekranlar.mjs", ...(agsiz ? [] : ["gercek-api.mjs"])];
+const TESTLER = ["windows-denetim.py", "birim.mjs", "kritik-akislar.mjs", "ogrenme-akisi.mjs", "uctan-uca.mjs gemini", "uctan-uca.mjs anthropic", "profil-akisi.mjs", "gorev-akisi.mjs", "surum-guncelleme.mjs", "giris-ekrani.mjs", "ekranlar.mjs", ...(agsiz ? [] : ["gercek-api.mjs"])];
 const sonuclar = [];
 for (const t of TESTLER) {
   console.log(`\n=== ${t} ===`);

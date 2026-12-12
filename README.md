@@ -20,6 +20,15 @@ Danışman: Doç. Dr. Ayberk Soyer
 | Uygulama (tek dosya) | [esnafasistani.html](esnafasistani.html) |
 | Proje özeti, kapsam ve karar kaydı | [PROJE_OZETI.md](PROJE_OZETI.md) |
 
+## 12 Aralık 2026 güncellemesi
+
+[Doğrulama eki](teslim/Esnaf_Asistani_Dogrulama.html) ve [üç sayfalık PDF](teslim/Esnaf_Asistani_Dogrulama.pdf) mevcut raporu ve sunumu tamamlar. [İnceleme](TESLIM_INCELEMESI.md) ilk teslimdeki bulguları ve 0.4.5 kontrollerini ayırır. Müşteri ekranı bir simülasyondur.
+
+1. [Demo senaryosu](veri/demo-senaryosu.md) için ayrı bir klasör kullanın. Prova hedefi 170 saniye anlatım ve 10 saniye geçiştir.
+2. Gerçek ölçümde başlangıç profillerini kullanın. Öğrenmeyi kapatın. Aynı sağlayıcı, model, sürüm ve ayarlarla Admin → Test Ölçümü bölümünde pastane ve butiği sınırlama olmadan ayrı çalıştırın. Her sonuçtan **JSON İndir** ile ölçüm kaydını alın.
+3. Doğrulama ekinde **İki ölçüm dosyası seç** ile aynı turdaki iki kaydı açın. Denemeler ve eksik setler kabul edilmez. Dosya içeriği yerel olarak kontrol edilir. Kaynağı, ölçüm turunu ve yedek model kullanımını ayrıca doğrulayın.
+4. [Süre deneyinin](veri/elle-isleme-deneyi.md) 20 çift süresini saniye cinsinden girin. Sayfayı yenilemeden PDF olarak yazdırın. G1 ve G2 için ayrı çıktı alın, ham kayıtları koruyun.
+
 ## Uygulama ne yapar?
 
 Küçük bir işletmeye (pastane, butik, kuaför...) mesajla gelen talepleri yapay zeka türüne göre ayırır: sipariş, soru, şikayet, iade ve işletmeye özgü türler. Asistan sipariş bilgilerini (ürün, adet, tarih, saat...) çıkarır, eksik bilgiyi bulur ve işletmenin üslubunda bir cevap önerir. İşin sonrası da izlenir:
@@ -63,8 +72,8 @@ Uygulama ve test ayrıntıları için: [kaynak/README.md](kaynak/README.md).
 ## Geliştirme
 
 ```
-python3 kaynak/build.py                  # kaynak/ → esnafasistani.html
-cd kaynak/test && npm install && npm test # tarayıcı doğrulama betikleri (yerel Chrome)
+python3 kaynak/build.py --yerel           # kök HTML ve Windows paketi
+(cd kaynak/test && npm install && npm test -- --agsiz)  # tarayıcı testleri
 .venv/bin/python yonetim/cpm.py          # zaman planı tabloları ve Gantt
 .venv/bin/python teslim/rapor/uret.py    # rapor .docx + .pdf
 .venv/bin/python teslim/sunum/uret.py    # sunum .pptx + .pdf

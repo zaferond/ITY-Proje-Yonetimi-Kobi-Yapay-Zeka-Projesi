@@ -41,7 +41,7 @@ try {
   // 1) Öğrenme kapalı: not görünmez, gönderilen cevap profile eklenmez
   await page.evaluate(() => goTab("profil"));
   check(await page.locator("#pr-ogrenme").isChecked(), "Profil ekranında 'Cevaplardan öğren' varsayılan açık");
-  check(/fiyatı geçen yeni ürün kataloğa eklenir/.test(await page.locator(".ogrenme-ayar").innerText()), "Anahtarın açıklaması görünüyor");
+  check(/ayrıca onaylayarak/.test(await page.locator(".ogrenme-ayar").innerText()), "Anahtarın açıklaması görünüyor");
   await page.locator('.ogrenme-ayar label[for="pr-ogrenme"]').click();
   await bekle(page, () => aktifProfil().ogrenme === false);
   const t0 = await soruGonder("Ayşe K.");
@@ -66,13 +66,17 @@ try {
   const not = page.locator("[data-ogrenme-not]");
   await not.waitFor();
   const notMetin = (await not.innerText()).trim();
-  check(notMetin === "Profilde yok: Fıstıklı pasta fiyatı. Gönderdiğiniz cevap profile eklenecek.", "Talep detayında not: " + notMetin);
+  check(notMetin.includes("Profilde yok: Fıstıklı pasta fiyatı.") && !(await page.locator("[data-ogren-onay]").isChecked()), "Talep detayında not: " + notMetin);
   check(/kontrol edip/.test(await page.locator("[data-cevap]").inputValue()), "Cevap önerisi bilgi uydurmuyor, kontrol edip dönüleceğini söylüyor");
   await toastKapat();
   await page.screenshot({ path: path.join(OUT, "01-profilde-yok-notu.png") });
 
   // 3) Esnaf fiyatlı cevap yazıp gönderir → katalog + SSS, toast ve Geri al
+  await page.locator("[data-cevap]").fill("Teslimat 80 TL, pasta 950 TL.");
+  check((await not.innerText()).includes("Katalog değişmez"), "Çoklu fiyat için otomatik katalog işlemi yok");
   await page.locator("[data-cevap]").fill(CEVAP);
+  check((await not.innerText()).includes("950 TL"), "Tek fiyat onaydan önce gösterilir");
+  await page.locator("[data-ogren-onay]").check();
   await page.getByRole("button", { name: "Onayla ve Gönder" }).click();
   const ogrToast = page.locator(".toast", { hasText: "Öğrenildi" });
   await ogrToast.waitFor();
@@ -89,7 +93,11 @@ try {
   check(await page.locator("[data-ogrenme-not]").isVisible(), "Geri alınınca not yeniden görünüyor (sonraki cevap öğrenilecek)");
   // Yeniden gönder → öğrenilir
   await toastKapat();
+  await page.locator("[data-cevap]").fill("Teslimat 80 TL, pasta 950 TL.");
+  check((await not.innerText()).includes("Katalog değişmez"), "Çoklu fiyat için otomatik katalog işlemi yok");
   await page.locator("[data-cevap]").fill(CEVAP);
+  check((await not.innerText()).includes("950 TL"), "Tek fiyat onaydan önce gösterilir");
+  await page.locator("[data-ogren-onay]").check();
   await page.getByRole("button", { name: "Onayla ve Gönder" }).click();
   await ogrToast.waitFor();
   s1 = await profilSayilari();

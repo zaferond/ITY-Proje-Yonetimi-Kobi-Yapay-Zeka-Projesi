@@ -141,7 +141,7 @@ function bilgiAlaniHTML(profil, t, a) {
   const ilgili = !a.turler.length || a.turler.includes(t.tur);
   return `<label class="kv ${eksik ? "eksik" : ""} ${ilgili ? "" : "ilgisiz"}">
     <span>${esc(a.etiket)}${a.zorunlu && ilgili ? `<i class="req" title="Bu tür için zorunlu: alınmadan birime aktarılamaz">*</i>` : ""}</span>
-    <input type="${tip}" data-alan="${esc(a.alan)}" value="${esc(v ?? "")}" placeholder="${eksik ? "Eksik" : "—"}" ${tip === "number" ? 'min="0" step="1"' : ""}>
+    <input type="${tip}" data-alan="${esc(a.alan)}" value="${esc(v ?? "")}" placeholder="${eksik ? "Eksik" : "—"}" ${tip === "number" ? `min="${a.alan === "adet" ? 1 : 0}" step="1"` : ""}>
   </label>`;
 }
 /** Talep detayını host içine çizer. kompakt: Demo Görünümü'nün sağ paneli. */
@@ -186,7 +186,7 @@ function talepDetayCiz(host, talepId, { onGeri, kompakt = false } = {}) {
           </div>
           ${eksik.length ? `<div class="callout tone-warning">${icon("alert", 16)}<span><b>Eksik bilgi:</b> ${esc(eksik.join(", "))}. Cevap önerisinde müşteriden istenir.</span></div>` : t.tur ? `<div class="callout tone-success">${icon("checkCircle", 16)}<span>Bu tür için gerekli bilgiler tamam.</span></div>` : ""}
           <div class="panel-head"><h2>Cevap önerisi</h2>${t.gonderilenCevap ? `<span class="muted">Son gönderilen cevap kayıtlı</span>` : ""}</div>
-          ${!calisiyor && ogrenmeBekliyor(t) ? `<div class="callout ogrenme-not" data-ogrenme-not>${icon("sparkles", 16)}<span><b>Profilde yok:</b> ${esc(t.ai.bilinmeyen_konu)}. Gönderdiğiniz cevap profile eklenecek.</span></div>` : ""}
+          ${!calisiyor && ogrenmeBekliyor(t) ? `<div class="callout ogrenme-not" data-ogrenme-not>${icon("sparkles", 16)}<label><input type="checkbox" data-ogren-onay> <b>Profilde yok:</b> ${esc(t.ai.bilinmeyen_konu)}. Yanıtı SSS’ye kaydet<span data-fiyat-onay></span></label></div>` : ""}
           <textarea class="cevap" data-cevap rows="${kompakt ? 5 : 6}" placeholder="${calisiyor ? "Öneri hazırlanıyor…" : "Cevap yazın"}">${esc(taslak)}</textarea>
           <div class="detay-actions">
             <button class="btn btn-primary" data-onayla ${calisiyor ? "disabled" : ""}>${icon("send", 15)}Onayla ve Gönder</button>
@@ -203,7 +203,20 @@ function talepDetayCiz(host, talepId, { onGeri, kompakt = false } = {}) {
   if (th) th.scrollTop = th.scrollHeight;
   $("[data-geri]", host).addEventListener("click", onGeri);
   const ta = $("[data-cevap]", host);
-  ta.addEventListener("input", () => (taslaklar[t.id] = ta.value));
+  const onay = $("[data-ogren-onay]", host);
+  function fiyatGoster() {
+    if (!onay) return;
+    onay.checked = false;
+    const urun = t.bilgiler?.urun;
+    const fiyat = fiyatBul(ta.value);
+    const yazilabilir = urun && (!katalogdaVar(profil, urun) || profil.katalog.some((k) => k.kaynak === t.id && fold(k.ad) === fold(urun)));
+    $("[data-fiyat-onay]", host).textContent = fiyat && yazilabilir ? " ve " + urun + " fiyatını " + fiyat + " olarak kataloğa işle." : ". Katalog değişmez.";
+  }
+  fiyatGoster();
+  ta.addEventListener("input", () => {
+    taslaklar[t.id] = ta.value;
+    fiyatGoster();
+  });
   $("[data-hitap]", host).addEventListener("change", (e) => {
     const r = talepHitapGuncelle(t.id, e.target.value);
     // Esnafın taslağındaki eski hitap da düzelir
@@ -213,14 +226,15 @@ function talepDetayCiz(host, talepId, { onGeri, kompakt = false } = {}) {
   });
   $$("[data-alan]", host).forEach((inp) =>
     inp.addEventListener("change", () => {
-      talepBilgiGuncelle(t.id, inp.dataset.alan, inp.value);
+      if (talepBilgiGuncelle(t.id, inp.dataset.alan, inp.value) === false)
+        toast("Adet pozitif bir tam sayı olmalı. Önceki değer korundu.", "warn");
       talepDetayCiz(host, talepId, { onGeri, kompakt });
     }),
   );
   $("[data-onayla]", host).addEventListener("click", () => {
     const metin = ta.value.trim();
     if (!metin) return toast("Gönderilecek cevap boş.", "warn");
-    talepOnayla(t.id, metin);
+    if (!talepOnayla(t.id, metin, !!onay?.checked)) return;
     delete taslaklar[t.id];
     toast("Cevap müşteriye gönderildi.", "ok");
     // Türün varsayılan birimi varsa ve iş henüz aktarılmadıysa aktarım diyaloğu kendiliğinden açılır;
@@ -366,6 +380,7 @@ async function aktarimDialog(talepId, { otomatik = false } = {}) {
     return null;
   }
   const g = gorevOlustur(talepId, r);
+  if (!g) return toast("Aktarım koşulları değişti. Talebi yeniden kontrol edin.", "warn");
   if (g) toast(`${birimAdi(p, g.birim)} birimine aktarıldı.`, "ok", 6000, { eylem: { etiket: "Görevlere git", fn: () => goTab("gorevler") } });
   return g;
 }

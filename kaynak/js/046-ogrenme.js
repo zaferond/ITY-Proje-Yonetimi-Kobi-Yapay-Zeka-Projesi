@@ -1,6 +1,6 @@
 "use strict";
 /* Cevaplardan öğrenme (sözleşme §3 "Cevaplardan öğrenme", §4 bilinmeyen_konu): asistan profilde cevabı olmayan bir
-   soru bulduğunda (ör. katalogda olmayan ürünün fiyatı), esnafın onaylayıp gönderdiği cevap profile eklenir:
+   soru bulduğunda (ör. katalogda olmayan ürünün fiyatı), esnaf ayrıca kaydetmeyi seçerse gönderilen cevap profile eklenir:
    SSS'ye soru-cevap, cevapta fiyat geçiyorsa kataloğa ürün. Ek yapay zeka çağrısı yapılmaz; öğrenme yalnız esnafın
    onayladığı cevaptan yapılır. Bir sonraki benzer soruda bu bilgi sistem istemine girer.
    Üst bölüm DOM'suz ve Store'suz saf işlevlerdir (birim testi Node'da çalıştırır); alt bölüm talep akışına bağlanır. */
@@ -9,12 +9,13 @@ const OGRENME_GERI_AL_MS = 8000;
 
 /* ---------- Saf işlevler ---------- */
 /* Fiyat: "1.250 TL", "950 TL", "950₺", "950 lira", "₺950", "1250TL", "950,50 TL". Sayıdan önce başka rakam, nokta ya
-   da virgül olmamalı (tarih veya ondalık parçası eşleşmesin). İlk (en soldaki) fiyat alınır. */
+   da virgül olmamalı (tarih veya ondalık parçası eşleşmesin). Birden fazla tutar varsa katalog fiyatı çıkarılmaz. */
 const FIYAT_RE = /(?<![\d.,])(\d{1,3}(?:\.\d{3})+|\d+)(,\d{1,2})?\s*(?:TL|Tl|tl|₺|[lL]ira|LİRA|LIRA)|₺\s*(\d{1,3}(?:\.\d{3})+|\d+)(,\d{1,2})?/u;
-/** Metindeki ilk fiyatı "1.250 TL" biçiminde döndürür; yoksa null. */
+/** Metindeki tek fiyatı "1.250 TL" biçiminde döndürür; yoksa null. */
 function fiyatBul(metin) {
-  const m = String(metin ?? "").match(FIYAT_RE);
-  if (!m) return null;
+  const eslesmeler = [...String(metin ?? "").matchAll(new RegExp(FIYAT_RE.source, "gu"))];
+  if (eslesmeler.length !== 1) return null;
+  const [m] = eslesmeler;
   const tam = (m[1] || m[3]).replace(/\./g, "").replace(/^0+(?=\d)/, "");
   const kus = m[2] || m[4] || "";
   if (!Number(tam) && !/[1-9]/.test(kus)) return null;
@@ -136,8 +137,8 @@ function profileOgren(profil, { talepId, konu, urun = null, cevap, musteriAdi = 
     sonuc.sss = { kayit, yeni: true, onceki: null };
   }
   const ad = String(urun || "").trim();
-  const fiyat = ad ? fiyatBul(temiz) : null;
-  if (ad && fiyat) {
+  const fiyat = ad ? fiyatBul(cevap) : null;
+  if (ad && fiyat && fiyat === fiyatBul(temiz)) {
     if (!Array.isArray(profil.katalog)) profil.katalog = [];
     const kendi = profil.katalog.find((k) => k && k.kaynak === talepId && fold(k.ad) === fold(ad));
     if (kendi) {

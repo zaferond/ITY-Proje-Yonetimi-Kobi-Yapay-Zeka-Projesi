@@ -117,7 +117,7 @@ try {
     const s = g.generationConfig.responseJsonSchema;
     const anahtarlar = [...semaAnahtarlari(s)];
     check(anahtarlar.every((k) => GEMINI_SEMA_ANAHTARLARI.has(k) || /^[a-z_]+$/.test(k)), "Şemada yalnız Gemini'nin desteklediği anahtarlar: " + anahtarlar.filter((k) => GEMINI_SEMA_ANAHTARLARI.has(k)).join(", "));
-    check(s.properties.tur.enum.includes("tadim_randevusu") && ["urun", "adet", "tarih", "saat", "kisi_sayisi"].every((a) => a in s.properties.bilgiler.properties) && s.required.length === 7 && s.required.includes("bilinmeyen_konu"), "Şema: tur enum profil kodları, bilgiler profil + standart alanlar, 7 zorunlu alan (bilinmeyen_konu dahil; Claude ile aynı şema)");
+    check(s.properties.tur.enum.includes("tadim_randevusu") && ["urun", "adet", "tarih", "saat", "kisi_sayisi"].every((a) => a in s.properties.bilgiler.properties) && s.required.length === 8 && s.required.includes("hitap") && s.required.includes("bilinmeyen_konu"), "Şema: tur enum profil kodları, bilgiler profil + standart alanlar, 8 zorunlu alan (hitap ve bilinmeyen_konu dahil)");
     check(/İŞLETME PROFİLİ/.test(g.systemInstruction.parts[0].text) && /Talep türü seçimi/.test(g.systemInstruction.parts[0].text), "systemInstruction: ortak sistem istemi (Ek A kuralları + profil)");
     check(g.contents.length === 1 && g.contents[0].role === "user" && /Mesaj zamanı: \d{4}-\d{2}-\d{2}/.test(g.contents[0].parts[0].text) && /<yeni_mesaj>/.test(g.contents[0].parts[0].text), "contents: tek user içeriği (mesaj zamanı + takvim + yeni mesaj)");
     check(t.ai.girdiToken === 2050 && t.ai.ciktiToken === 240 && t.ai.model === "gemini-3.5-flash-lite" && !t.ai.yedekModel, "Token usageMetadata'dan: promptTokenCount 2050, candidatesTokenCount 240");
@@ -313,6 +313,7 @@ try {
     check(tam.ornekSayisi === 5 && tam.sonuclar.length === 5 && devamIstek === 5 - kismi.ornekSayisi && (await page.evaluate((n) => Store.db.olcumler.length === n + 1, n0)), `Devam Et: aynı kayıt tamamlandı (${tam.ornekSayisi}/5), yalnız kalan ${devamIstek} örnek gönderildi`);
   }
   const olc = await page.evaluate(() => Store.db.olcumler.at(-1));
+  check(olc.deneme && !olc.nihai && olc.setBoyutu > olc.ornekSayisi && olc.sonuclar[0].alanlar.length > 0, "Sınırlı ölçüm deneme olarak kaydedildi, alan ayrıntıları saklandı");
   check(["id", "zaman", "profilId", "saglayici", "model", "efor", "ornekSayisi", "siniflandirmaDogrulugu", "bilgiDogrulugu", "ortSureMs", "toplamGirdiToken", "toplamCiktiToken", "sonuclar"].every((k) => k in olc) && ["id", "beklenenTur", "bulunanTur", "dogruAlan", "beklenenAlan", "sureMs", "model"].every((k) => k in olc.sonuclar[0]), "Ölçüm kaydı sözleşme §5 alanlarını içeriyor (saglayici, sonuclar[].model dahil)");
   await page.locator("#adm-olcum").scrollIntoViewIfNeeded();
   await page.locator("#adm-olcum").screenshot({ path: path.join(OUT, "08-test-olcumu.png") });
@@ -331,6 +332,19 @@ try {
   check(yedekler.some((a) => a.endsWith("-elle.json")) && yedekler.every((a) => !/[<>:"/\\|?*]/.test(a)), "Elle yedek alındı, adlarda Windows'ta geçersiz karakter yok: " + yedekler[0]);
   const yedekIcerik = await page.evaluate(async (ad) => Store.yedekOku(ad), yedekler.find((a) => a.endsWith("-elle.json")));
   check(!yedekIcerik.includes(ANAHTAR), "Anahtar yedekte yok");
+
+  // 12) Yedekleme başarısız olduğunda örnek yükleme ve sıfırlama mevcut kayıtları korur.
+  const korunan = await page.evaluate(() => {
+    Store.backup = async () => { throw new Error("Deneme yedekleme hatası"); };
+    return JSON.stringify(Store.db.talepler);
+  });
+  for (const [dugme, baslik] of [["#ornek-yukle", "Yükleme durdu"], ["#sifirla", "Sıfırlama durdu"]]) {
+    await page.click(dugme);
+    await page.click(".modal-foot button:last-child");
+    await page.getByRole("dialog", { name: baslik }).waitFor({timeout:5000});
+    check(await page.evaluate(() => JSON.stringify(Store.db.talepler)) === korunan, baslik + ", talepler korundu");
+    await page.click(".modal-foot button:last-child");
+  }
 } catch (e) {
   check(false, "Beklenmeyen hata: " + e.message);
   await page.screenshot({ path: path.join(OUT, "hata.png") }).catch(() => {});

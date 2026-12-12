@@ -47,7 +47,10 @@ function aktarimBekliyor(t) {
 function aktarimEksikleri(t) {
   const p = t && profilById(t.profilId);
   if (!p || !t.tur) return [];
-  return zorunluAlanlar(p, t.tur).filter((a) => {
+  const alanlar = new Set(zorunluAlanlar(p, t.tur));
+  if (t.bilgiler?.adet != null || t.eksikBilgiler?.includes("adet")) alanlar.add("adet");
+  return [...alanlar].filter((a) => {
+    if (a === "adet") return pozitifAdet(t.bilgiler?.adet) === null;
     const v = t.bilgiler?.[a];
     return v === null || v === undefined || String(v).trim() === "";
   });
@@ -164,7 +167,7 @@ function gorevKapat(g, durum, detay = "", z = nowIso()) {
 function gorevOlustur(talepId, alanlar = {}, { oncekiGorevId = null, detay = null } = {}) {
   const db = Store.db;
   const t = talepById(talepId);
-  if (!t) return null;
+  if (!t || (!oncekiGorevId && aktarimEngeli(t))) return null;
   const p = profilById(t.profilId);
   const o = { ...gorevOneri(t), ...Object.fromEntries(Object.entries(alanlar).filter(([, v]) => v !== undefined)) };
   const z = nowIso();

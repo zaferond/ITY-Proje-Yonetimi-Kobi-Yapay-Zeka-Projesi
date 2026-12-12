@@ -127,31 +127,45 @@ function gorevTarihKaydir(g, gun) {
   for (const k of ["sonTarih", "olusturma", "guncelleme", "tamamlanma"]) if (g[k]) g[k] = tarihKaydir(g[k], gun);
   for (const h of g.gecmis || []) h.zaman = tarihKaydir(h.zaman, gun);
 }
+// Yalnız gömülü Aralık 2026 senaryosuna uygulanır. Metin ve yapılandırılmış tarih aynı gün kayar.
+function ornekMetinKaydir(metin, gun) {
+  if (!gun || !metin) return metin;
+  const hafta = ["pazar", "pazartesi", "salı", "çarşamba", "perşembe", "cuma", "cumartesi"];
+  return metin.replace(/(?<![\p{L}\d])(?:(\d{1,2}) Aralık|pazartesi|salı|çarşamba|perşembe|cumartesi|cuma|pazar)(?!\p{L})/giu, (s, ayGunu) => {
+    if (ayGunu) return new Date(2026, 11, Number(ayGunu) + gun).toLocaleDateString("tr-TR", { day: "numeric", month: "long" });
+    const yeni = hafta[(hafta.indexOf(s.toLocaleLowerCase("tr-TR")) + gun % 7 + 7) % 7];
+    return s[0] === s[0].toLocaleUpperCase("tr-TR") ? yeni[0].toLocaleUpperCase("tr-TR") + yeni.slice(1) : yeni;
+  });
+}
 /** Gömülü örnek verinin yükleme gününe kaydırılmış kopyası. */
 function ornekVeriKopyasi(simdi = new Date()) {
   const o = kopya(GOMULU.ornekKonusmalar || {});
   const gun = ornekKaydirmaGun(simdi);
   for (const ad of ORNEK_DIZILER) if (!Array.isArray(o[ad])) o[ad] = [];
-  for (const m of o.mesajlar) m.zaman = tarihKaydir(m.zaman, gun);
+  for (const m of o.mesajlar) {
+    m.zaman = tarihKaydir(m.zaman, gun);
+    m.metin = ornekMetinKaydir(m.metin, gun);
+  }
   for (const t of o.talepler) {
     talepTarihKaydir(t, gun);
+    for (const k of ["ozet", "cevapOnerisi", "gonderilenCevap"]) if (t[k]) t[k] = ornekMetinKaydir(t[k], gun);
     if (!Array.isArray(t.gorevIdleri)) t.gorevIdleri = o.gorevler.filter((g) => g.talepId === t.id).map((g) => g.id);
   }
   for (const g of o.gorevler) gorevTarihKaydir(g, gun);
   return { veri: o, gun };
 }
-/** Örnek konuşmaları (müşteri, mesaj, talep, görev) ekler; aynı kimlikli kayıtların üzerine yazar.
-    Tarihler yükleme gününe kaydırılır (sözleşme §6), böylece örnek mesajlar yeni yazılanlardan önce gelir. */
+/** Bir tek kimlik bile çakışırsa hiçbir diziye dokunma. Eski örneklerle kullanıcı kayıtları ayırt edilemez. */
 function ornekVeriEkle(db, simdi = new Date()) {
   const { veri } = ornekVeriKopyasi(simdi);
   for (const ad of ORNEK_DIZILER) {
-    const gelen = veri[ad];
-    const ids = new Set(gelen.map((x) => x.id));
-    db[ad] = (db[ad] || []).filter((x) => !ids.has(x.id)).concat(gelen);
+    const ids = new Set((db[ad] || []).map((x) => x.id));
+    if (veri[ad].some((x) => ids.has(x.id))) return false;
   }
+  for (const ad of ORNEK_DIZILER) (db[ad] ||= []).push(...veri[ad]);
   // Örnek veride olup veritabanında olmayan profiller de eklenir
   const pids = new Set(db.profiller.map((p) => p.id));
   for (const p of GOMULU.profiller || []) if (!pids.has(p.id)) db.profiller.push(kopya(p));
+  return true;
 }
 /** Önceden (kaydırma yokken) kurulmuş veritabanındaki örnek kayıtları bir kez kaydırır.
     Kimliği, metni ve zamanı gömülü örnekle birebir aynı olan (henüz kaydırılmamış) örnek kayıtların HEPSİ aynı gün

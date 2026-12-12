@@ -81,7 +81,7 @@ Pages.profil = function (el) {
           <label class="field"><span>Konuşma tonu</span><input data-p="ton" list="ton-list" value="${esc(p.ton || "")}"><datalist id="ton-list">${TON_SECENEKLERI.map((t) => `<option value="${t}">`).join("")}</datalist></label>
           <label class="field"><span>İmza (cevabın sonu)</span><input data-p="imza" value="${esc(p.imza || "")}"></label>
           <label class="field span2"><span>Çalışma saatleri</span><input data-p="calismaSaatleri" value="${esc(p.calismaSaatleri || "")}" placeholder="Örn. Salı–Pazar 09:00–20:00"></label>
-          <div class="span2 ogrenme-ayar"><label class="switch"><input type="checkbox" id="pr-ogrenme" ${p.ogrenme !== false ? "checked" : ""} aria-describedby="pr-ogrenme-acik"><span></span></label><div><label for="pr-ogrenme"><b>Cevaplardan öğren</b></label><small class="muted" id="pr-ogrenme-acik">Profilde olmayan bir soruya verdiğiniz cevap SSS'ye, fiyatı geçen yeni ürün kataloğa eklenir.</small></div></div>
+          <div class="span2 ogrenme-ayar"><label class="switch"><input type="checkbox" id="pr-ogrenme" ${p.ogrenme !== false ? "checked" : ""} aria-describedby="pr-ogrenme-acik"><span></span></label><div><label for="pr-ogrenme"><b>Cevaplardan öğren</b></label><small class="muted" id="pr-ogrenme-acik">Yanıtı ayrıca onaylayarak SSS’ye ekleyebilirsiniz. Tek bir fiyat varsa önerilen ürün ve fiyatı da onaydan önce görürsünüz.</small></div></div>
         </div>
       </section>
       <section class="panel" data-bolum="katalog">

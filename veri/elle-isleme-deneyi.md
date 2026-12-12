@@ -1,6 +1,6 @@
 # Elle ve Asistanla İşleme Süresi Deneyi (protokol)
 
-Sürüm 1 · 02.12.2026 · KPI: "İşleme süresi: elle ve asistanla" (PROJE_OZETI §10), hedef **asistanla en az %50 daha hızlı**
+Sürüm 2 · 12.12.2026 · KPI: "İşleme süresi: elle ve asistanla" (PROJE_OZETI §10), hedef **20 mesajın toplam işlem süresinde en az %50 azalma**
 Planlanan uygulama: faaliyet G (test ve ölçüm), [tarih doldurulacak] · Durum: **henüz uygulanmadı**, tablolar boştur.
 
 ## 1. Tanımlar
@@ -8,7 +8,7 @@ Planlanan uygulama: faaliyet G (test ve ölçüm), [tarih doldurulacak] · Durum
 - **İşleme:** Bir müşteri mesajını okuyup (1) türünü belirlemek, (2) ürün, adet, tarih, saat ve eksik bilgiyi yazmak, (3) gönderilmeye hazır bir cevap metni oluşturmak.
 - **Elle süre (T_elle):** Mesaj kartı açıldığı an → işleme formu ve cevap metni tamamlanıp "bitti" denildiği an.
 - **Asistanla süre (T_asistan):** Mesaj müşteri ekranından gönderildiği an (yapay zeka bekleme süresi **dahil**) → esnaf panelinde "Onayla ve gönder"e basıldığı an.
-- **Hız kazancı** = 1 − (ΣT_asistan / ΣT_elle). Hedef ≥ 0,50. Ek olarak mesaj başına medyan süreler raporlanır.
+- **Süre azalması** = 1 − (ΣT_asistan / ΣT_elle). Hedef ≥ 0,50. Ek olarak mesaj başına medyan süreler raporlanır.
 
 ## 2. Mesaj seçimi (20 mesaj, test setinden)
 
@@ -43,8 +43,12 @@ Mesajlar her iki koşulda **aynı sırayla** işlenir. Mesaj zamanı olarak test
 
 - **Uygulayan:** Test setini etiketlemeyen bir ekip üyesi (öneri: proje yöneticisi). Analist etiketleri bildiği için elle koşulda avantajlıdır; uygulayamaz, yalnız kronometre ve kayıt tutar.
 - **Elle koşul malzemesi:** İlgili profilin çıktısı (katalog, SSS, kurallar; `veri/profiller/*.json`'dan okunur hale getirilmiş tek sayfa), mesaj kartları (her kartta yalnız `zaman` ve `metin`), boş işleme formu (§6), düz metin düzenleyici (cevap metni için).
-- **Asistanla koşul malzemesi:** Esnaf Asistanı, aynı profiller, API anahtarı girili, örnek veriler yüklü; mesajlar ayrı bir ekip üyesi tarafından müşteri ekranından yapıştırılır.
+- **Asistanla koşul malzemesi:** Esnaf Asistanı, aynı profiller, API anahtarı girili, görüşme geçmişi boş, öğrenme kapalı; mesajlar ayrı bir ekip üyesi tarafından müşteri ekranından yapıştırılır.
 - **Kronometre:** Telefon kronometresi (tur özelliği) veya ekran kaydı zaman damgası; saniye çözünürlüğü.
+
+Her mesaj için ayrı bir deneme müşterisi açın. İki profili başlangıç hallerinde kullanın. Deney boyunca sürümü, modeli ve profilleri değiştirmeyin. Her turda tarih, uygulayan, başlangıç saati, sürüm ve varsa yedek model kullanımını kaydedin. Göreli tarihleri her koşulun gerçek mesaj gününe göre kontrol edin.
+
+**Takvim kontrolü.** G3 tek güne planlandı. Testi uygulayacak kişinin etiketleme görevinden bağımsız olduğunu ve çalışma kapasitesini önceden kontrol edin. Bir günlük ara için ilk oturumu önceki iş gününe taşıyıp planı yeniden dengeleyin. Aynı gün yapılırsa iki oturum arasındaki süreyi ve olası öğrenme etkisini rapora yazın.
 
 ## 4. Uygulama adımları
 
@@ -68,11 +72,11 @@ Hız, kaliteden ödün verilerek kazanılmamalıdır. Her iki koşulun çıktıs
 | Ölçüt | Nasıl |
 |---|---|
 | Tür doğru mu | `beklenen.tur` ile eşleşme |
-| Alan doğruluğu | Sözleşme §5 kuralı (urun içerme, adet sayısal, tarih dize eşitliği) |
+| Alan doğruluğu | Sözleşme §5 kuralı (ürün adında normalleştirilmiş tam eşleşme, adette sayısal eşitlik, tarihte aynı gün. Saat ayrıca incelenir) |
 | Cevapta yanlış/uydurma bilgi | Profilde olmayan fiyat, ürün, söz: var/yok (iki ekip üyesi bağımsız değerlendirir, ayrışmada tartışarak karar) |
 | Ton uyumu | Profil tonuna uygun: evet/hayır |
 
-Asistanla koşulda doğruluk elle koşuldan 10 puandan fazla düşükse, hız kazancı raporda bu uyarıyla birlikte verilir.
+Asistanla koşulda doğruluk elle koşuldan 10 puandan fazla düşükse, süre azalması raporda bu uyarıyla birlikte verilir.
 
 ## 6. Kayıt tablosu (boş şablon)
 
@@ -111,7 +115,7 @@ Uygulayan: [doldurulacak] · Kayıt tutan: [doldurulacak] · Elle koşul tarihi:
 | Alan doğruluğu | [doldurulacak] | [doldurulacak] |
 | Uydurma bilgi içeren cevap sayısı | [doldurulacak] | [doldurulacak] |
 | Esnafın düzelttiği öneri sayısı | – | [doldurulacak] |
-| **Hız kazancı** 1 − ΣT_asistan/ΣT_elle | [doldurulacak] (hedef ≥ %50) | |
+| **Süre azalması** 1 − ΣT_asistan/ΣT_elle | [doldurulacak] (hedef ≥ %50) | |
 
 ## 7. Geçerlilik notları (raporda belirtilecek)
 

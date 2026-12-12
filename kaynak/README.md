@@ -3,7 +3,7 @@
 Küçük işletmeye mesajla gelen talepleri (sipariş, soru, şikâyet, iade, diğer + işletmeye özgü türler) yapay zekâ ile
 sınıflandıran, bilgileri çıkaran, eksik bilgiyi bulan ve cevap öneren tek dosyalık web uygulaması. Cevabı her zaman
 esnaf onaylar. Yanıtlanan talebin işi (ör. sipariş hazırlığı) ilgili birime aktarılır ve **Görevler** panosunda
-izlenir; böylece hiçbir iş unutulmaz. Sunucu yoktur: uygulama tek bir HTML dosyasıdır, veriler kullanıcının seçtiği klasördeki JSON
+izlenir. Varsayılan birimi olan yanıtlanmış taleplerde bekleyen aktarımlar işaretlenir. Sunucu yoktur: uygulama tek bir HTML dosyasıdır, veriler kullanıcının seçtiği klasördeki JSON
 dosyasında durur, yapay zekâ isteği tarayıcıdan doğrudan sağlayıcıya gider.
 
 Yapay zekâ sağlayıcısı seçilebilir:
@@ -115,7 +115,11 @@ anahtar girildikten sonra talep detayında **Yeniden Dene** ile analiz edilir.
 **Test Ölçümü** profilin test setini çalıştırır; doğruluk, süre, token ve tahmini maliyeti `olcumler[]`'e yazar
 (Gemini'de maliyet "0 $ (ücretsiz katman)"). Sonuçlar her örnekten sonra kaydedilir, bu yüzden yarıda kalan ölçüm
 kaybolmaz. Ölçüm **Durdur**'la, günlük sınırla, ağ hatasıyla ya da pencere kapanarak yarıda kalırsa kayıt "Kısmi"
-olarak görünür. **Devam Et** yalnız kalan örnekleri gönderir.
+olarak görünür. **Devam Et** aynı sürümde kalan örnekleri gönderir. Ara verirken profili değiştirdiyseniz yeni ölçüm başlatın.
+
+**0.4.5** sürümünde sınırlı ölçüm denemedir. Rapor için tam setin tüm kimliklerini birer kez başarıyla içeren iki kayıt gerekir. [Doğrulama eki](../teslim/Esnaf_Asistani_Dogrulama.html) içindeki test etiketleri bu sürüme aittir. Test seti veya puanlama kuralı değişirse eki de güncelleyin.
+
+Örnek yükleme ve sıfırlama için önce başarılı kayıt ve yedek gerekir. Kimlik çakışırsa yükleme iptal edilir. Cevabı profile kaydetmek için gönderimden önce kutuyu işaretleyin. Birden çok tutar geçen metinde katalog aynı kalır. Gösterilen tek tutarın ilgili ürün fiyatı olduğunu onaydan önce kontrol edin.
 
 Üst çubuktaki seçiciden aktif işletme profili değiştirilir. Yanındaki çip etkin modeli gösterir; açık/koyu tema
 düğmesi sağ üsttedir.
@@ -177,14 +181,14 @@ değiştirilebilir).
 
 ```bash
 # 1) Anthropic SDK'yı tarayıcı paketine çevir (yalnız SDK sürümü değişince; çıktı kaynak/lib/anthropic-sdk.js)
-cd kaynak/paketle && npm ci && npm run paketle
+(cd kaynak/paketle && npm ci && npm run paketle)
 
 # 2) Tek HTML'i üret: proje kökünde esnafasistani.html; kopyaları masaüstündeki KobiYapayZekaProjesi klasörüne
 #    (Windows'ta OneDrive'a yönlendirilmiş masaüstü dahil) ve kurulum/Windows/ paketine
-python3 kaynak/build.py
+python3 kaynak/build.py --yerel  # masaüstüne de kopyalamak için --yerel seçeneğini kaldırın
 
 # 3) Testler (önce paketleme yapar; --agsiz internet gerektiren gerçek ağ testini atlar)
-cd kaynak/test && npm ci && node hepsini-calistir.mjs
+(cd kaynak/test && npm ci && node hepsini-calistir.mjs --agsiz)
 ```
 
 Yapı:
@@ -223,6 +227,8 @@ Testler (`test/`, yerel Chrome + playwright-core; klasör seçici OPFS ile takli
 
 | Betik | Ne doğrular |
 |---|---|
+| `kritik-akislar.mjs` | Dağıtım dosyasında kimlik çakışması, ardışık mesajlar, tarih, fiyat, adet, görev ve ölçüm kontrolleri |
+| `ogrenme-akisi.mjs` | Profil onayı, çoklu tutar ve öğrenilen kayıtları geri alma |
 | `windows-denetim.py` | Windows paketi (statik): CRLF, kodlama, tırnak/parantez/% dengesi, PowerShell 5.1 uyumu, yalnız html kopyalanması; build.py'nin OneDrive masaüstü bulması (taklit) |
 | `birim.mjs` | Node'da istem, şema, yanıt doğrulama, ölçüm karşılaştırması; Gemini istemcisi sahte fetch ile: gövde, başlık, hata kodları, 429/retryDelay, günlük kota, hız sınırı, Devam Et |
 | `uctan-uca.mjs gemini` / `uctan-uca.mjs anthropic` | Sahte API ile tam akış (her sağlayıcı için): anahtar, bağlantı testi ve model listesi, mesaj → talep → onay → cevap telefonda, istek gövdesi, İşlenemedi + Yeniden Dene, 429, ret/SAFETY, Test Ölçümü (Gemini'de hız sınırı, 429 sonrası yeniden deneme, durdurma + Devam Et), dosya ve yedek |

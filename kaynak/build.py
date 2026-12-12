@@ -26,7 +26,7 @@ KLASOR_ADI = "KobiYapayZekaProjesi"
 # Windows teslim paketi: esnafasistani.html + "Esnaf Asistani Kurulum.bat" + OKUBENI-Windows.txt (zip'lenip gönderilir)
 WINDOWS_PAKETI = PROJ / "kurulum" / "Windows"
 # Her dağıtımda artırılır: hata düzeltmesi son hane, yeni özellik orta hane.
-VERSION = "0.4.4"
+VERSION = "0.4.5"
 # Yapay zeka çağrıları yalnız bu adreslere gidebilir (içerik güvenlik ilkesi connect-src). Başka adres eklenmez.
 API_ADRESLERI = ["https://api.anthropic.com", "https://generativelanguage.googleapis.com"]
 
@@ -150,7 +150,10 @@ def main():
     print(f"{OUT.name} oluşturuldu: {OUT.stat().st_size / 1024:,.0f} KB (sürüm {VERSION}, SDK {sdk_surum}, {build})")
     print("Gömülü veri kaynağı: " + ", ".join(f"{k}={v}" for k, v in gomulu["kaynak"].items())
           + f" · {len(gomulu['profiller'])} profil, {sum(len(t.get('ornekler', [])) for t in gomulu['testSeti'].values())} test örneği")
-    for hedef in (masaustu() / KLASOR_ADI, WINDOWS_PAKETI):
+    hedefler = [WINDOWS_PAKETI]
+    if "--yerel" not in sys.argv:
+        hedefler.append(masaustu() / KLASOR_ADI)
+    for hedef in hedefler:
         try:
             hedef.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(OUT, hedef / OUT_NAME)
